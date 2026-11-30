@@ -6,6 +6,9 @@ REASONS = {"incomplete_translation": "対訳に主語か目的語が無い", "be
 
 
 def _fmt_role(rec, name):
+    if rec["status"] == "claimed":
+        position = rec["triple"][name]
+        return f"`{rec['tokens'][position]}`@{position}"
     role = (rec.get("roles") or {}).get(name) or {}
     if role.get("absent_in_translation"):
         return "（対訳に無し）"

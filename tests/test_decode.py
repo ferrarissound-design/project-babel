@@ -266,3 +266,12 @@ def test_cli_decode_writes_json_and_markdown(tmp_path):
     res = json.loads(out.read_text(encoding="utf-8"))
     assert res["schema"] == "babel-decode-v2"
     assert out.with_suffix(".md").exists()
+
+
+def test_markdown_claim_displays_the_joint_triple_even_if_marginals_disagree():
+    from babel.decode.report import _fmt_role
+
+    row = {"status": "claimed", "tokens": ["ka", "mi"], "triple": {"subject": 1},
+           "roles": {"subject": {"candidates": [{"position": 0, "token": "ka", "p": 0.6}]}}}
+    assert _fmt_role(row, "subject") == "`mi`@1"
+    assert _fmt_role(dict(row, status="undetermined"), "subject") == "`ka`@0（0.60）"

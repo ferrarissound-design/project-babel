@@ -70,7 +70,7 @@ def read_ledger(root: Path = ROOT):
 
 def predict(root: Path = ROOT, commit: str = "unknown"):
     from babel.decipher.engine import VERSION, decipher
-    made, ledger, fp = [], read_ledger(root), engine_fingerprint()
+    made, ledger, fp = [], _verified_ledger(root), engine_fingerprint()
     inbox = root / "inbox"
     for folder in sorted(p for p in inbox.iterdir() if p.is_dir()) if inbox.exists() else []:
         src = next((folder / n for n in ("corpus.json", "corpus.txt") if (folder / n).exists()), None)
@@ -102,7 +102,19 @@ def predict(root: Path = ROOT, commit: str = "unknown"):
 
 def verify(root: Path = ROOT):
     """台帳と予測ファイルの整合性。問題のリストを返す（空なら正常）。"""
-    problems, ledger = [], read_ledger(root)
+    return _ledger_problems(root, read_ledger(root))
+
+
+def _verified_ledger(root: Path):
+    ledger = read_ledger(root)
+    problems = _ledger_problems(root, ledger)
+    if problems:
+        raise RuntimeError("外部予測の台帳を検証できない。\n" + "\n".join(problems))
+    return ledger
+
+
+def _ledger_problems(root: Path, ledger: list):
+    problems = []
     seen = {}
     for e in ledger:
         f = root / e["file"]
@@ -128,14 +140,17 @@ def verify(root: Path = ROOT):
 def score_all(root: Path = ROOT):
     from babel.evaluate.score import score
     out = []
-    for e in read_ledger(root):
+    for e in _verified_ledger(root):
         ans = root / "answers" / e["name"] / "answer.json"
         if not ans.exists():
             continue
         # 採点方式ごとに別ファイルにする。過去の方式の採点ファイルは上書きしない（attempt-NNN.json は方式1のまま残る）
         from babel.evaluate.score import SCORING_VERSION
         dst = root / "scores" / e["name"] / f"attempt-{e['attempt']:03d}.scoring-v{SCORING_VERSION}.json"
-        pred = json.loads((root / e["file"]).read_text(encoding="utf-8"))
+        prediction_bytes = (root / e["file"]).read_bytes()
+        if hashlib.sha256(prediction_bytes).hexdigest() != e["sha256"]:
+            raise RuntimeError(f"採点対象の予測ファイルが台帳と一致しない: {e['file']}")
+        pred = json.loads(prediction_bytes)
         gold = json.loads(ans.read_text(encoding="utf-8"))
         folder = root / "inbox" / e["name"]
         src = next((folder / n for n in ("corpus.json", "corpus.txt") if (folder / n).exists()), None)

@@ -1,4 +1,6 @@
 import json
+import os
+from unittest import TestCase
 
 from babel import external
 from babel.generator.corpus import build_corpus
@@ -78,3 +80,36 @@ def test_editing_corpus_after_prediction_is_detected_and_blocks_scoring(tmp_path
         raise AssertionError("変更されたコーパスで採点してしまった")
     except RuntimeError:
         pass
+
+
+def test_invalid_ledger_blocks_scoring_before_any_score_is_replaced(tmp_path):
+    secret = _setup(tmp_path)
+    inbox = tmp_path / "inbox"
+    later = inbox / "second"
+    later.mkdir()
+    (later / "corpus.json").write_bytes((inbox / "mystery" / "corpus.json").read_bytes())
+    attempts = external.predict(tmp_path)
+    for entry in attempts:
+        ans = tmp_path / "answers" / entry["name"]
+        ans.mkdir(parents=True)
+        (ans / "answer.json").write_text(json.dumps(secret), encoding="utf-8")
+    external.score_all(tmp_path)
+    first_score, = (tmp_path / "scores" / "mystery").glob("*.json")
+    os.utime(first_score, (1, 1))
+    before = first_score.stat().st_mtime_ns
+    changed = tmp_path / attempts[1]["file"]
+    changed.write_bytes(changed.read_bytes() + b" ")
+    with TestCase().assertRaisesRegex(RuntimeError, "書き換え"):
+        external.score_all(tmp_path)
+    assert first_score.stat().st_mtime_ns == before
+
+
+def test_changed_corpus_cannot_append_an_invalid_attempt(tmp_path):
+    _setup(tmp_path)
+    external.predict(tmp_path)
+    corpus = tmp_path / "inbox" / "mystery" / "corpus.json"
+    corpus.write_bytes(corpus.read_bytes() + b" ")
+    with TestCase().assertRaisesRegex(RuntimeError, "コーパス"):
+        external.predict(tmp_path)
+    assert len(external.read_ledger(tmp_path)) == 1
+    assert not (tmp_path / "predictions" / "mystery" / "attempt-002.json").exists()

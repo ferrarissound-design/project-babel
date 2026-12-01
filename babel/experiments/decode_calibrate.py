@@ -23,11 +23,20 @@ GRID = [round(0.05 * k, 2) for k in range(2, 20)]
 
 
 def collect(dev):
+    if dev.get("phase") != "dev":
+        raise ValueError("calibration requires a development split (phase=dev)")
     data = defaultdict(list)    # (code, seed, mismatch) -> [(feat, label)]
+    seen = set()
     for row in dev["rows"]:
+        key = (row["code"], row["seed"], row["mismatch"])
+        if row.get("phase") != "dev":
+            raise ValueError(f"calibration row {key} requires phase=dev")
+        if key in seen:
+            raise ValueError(f"duplicate calibration condition: {key}")
+        seen.add(key)
         for conf, ok, meta in row["curve"]:
             if meta is not None:
-                data[(row["code"], row["seed"], row["mismatch"])].append((meta, ok))
+                data[key].append((meta, ok))
     return data
 
 

@@ -1,0 +1,44 @@
+[
+  {
+    "code": "ja_pud",
+    "baseline_sha256": "06f874ca7ac027793fa9456624982c8443ab24b954182aa0e86c653005b52215",
+    "eligible": 213,
+    "baseline_claimed": 1,
+    "baseline_correct": 0,
+    "candidates": 35,
+    "correct": 29,
+    "wrong": 6,
+    "predictions_sha256": "ecbb640457b89692e001de8c2e84cde02a28f96fbeac49e474f528bb92020510",
+    "ja_gsd": {
+      "source_sha256": "980d24fb9b245880454c088938b8417c13066b169b4f9246a060e2ef8be0c2ac",
+      "sentences": 542,
+      "with_triples": 67,
+      "candidates": 7,
+      "correct": 3,
+      "wrong": 4,
+      "predictions_sha256": "a980ff33241f67fcfbef43e7abffe72cb43c888313f6dfbbe7c30e3047405042"
+    }
+  },
+  {
+    "code": "ko_pud",
+    "baseline_sha256": "e715859e55e51e13db54272e364739062ab0195274ac013bde5a1fcf86130e73",
+    "eligible": 213,
+    "baseline_claimed": 1,
+    "baseline_correct": 0,
+    "candidates": 0,
+    "correct": 0,
+    "wrong": 0,
+    "predictions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  {
+    "code": "hi_pud",
+    "baseline_sha256": "1f4f04f012b2be9994ff5949028adfb8b41a4e4a46555c83e59ecda784284d6a",
+    "eligible": 213,
+    "baseline_claimed": 0,
+    "baseline_correct": 0,
+    "candidates": 0,
+    "correct": 0,
+    "wrong": 0,
+    "predictions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+]

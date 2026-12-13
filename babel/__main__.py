@@ -23,6 +23,7 @@ def main(argv=None):
     dc.add_argument("public", help="public コーパス JSON（documents[, parallel]）")
     dc.add_argument("--out", required=True, help="出力 JSON（同名の .md も書く）")
     dc.add_argument("--threshold", type=float, help="主張する確信度の下限（既定は較正器の設定、未較正時は0.5）")
+    dc.add_argument("--case-patterns", action="store_true", help="役割の直後に反復する記号から主語・目的語・述語の順の候補を別記")
     dc.add_argument("--smooth-grammar", action="store_true", help="出現例の少ない文法特徴の影響を抑える（対訳の判定閾値0.5）")
     anchors = dc.add_mutually_exclusive_group()
     anchors.add_argument("--review-anchors", action="store_true", help="照合の重みを増やして再推定し、保留文の確認候補を別記する")
@@ -136,6 +137,8 @@ def main(argv=None):
         from babel.decode.engine import decode
         from babel.decode.report import render
         cfg = {"restarts": tuple(int(x) for x in a.restarts.split(","))}
+        if a.case_patterns:
+            cfg["case_patterns"] = True
         if a.smooth_grammar:
             cfg.update(feature_smoothing=100.0, claim_threshold=0.5)
         if a.threshold is not None:

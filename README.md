@@ -70,6 +70,8 @@ python -m babel.experiments.decode_compare --phase dev --new v2=results/decode_v
 出現例の少ない文法特徴の影響を抑えて試すには `python -m babel decode corpus.json --smooth-grammar --out out/result.json` を使う。
 [候補の読み方と8言語での検証結果](docs/ROLE_HINTS.md)
 
+主語と目的語の直後にそれぞれ特有の記号が繰り返し現れる言語では、`--case-patterns --no-anchors` で[語順の追加候補](docs/CASE_PATTERNS.md)を確認できる。
+
 固有名詞や借用語の誤対応を抑えたい場合は `decode` に `--strict-anchors` を追加する。
 文字対応の学習後、事後確率が 0.99 以上の対応だけを役割推定に使う。正しい候補も減る可能性がある。
 この値は文全体の正解率を表さない。`--no-anchors` とは併用できない。

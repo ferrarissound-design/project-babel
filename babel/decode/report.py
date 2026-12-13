@@ -96,6 +96,23 @@ def render(result, max_sentences=40):
             t = rec["triple_tokens"]
             lines.append(f"- {rec['doc']}#{rec['sent']}: 主語候補 `{t['subject']}`・述語候補 `{t['predicate']}`・"
                          f"目的語候補 `{t['object']}`（{rec.get('calibrated_confidence', rec['confidence']):.2f}）")
+    if "case_patterns" in result:
+        patterns = result["case_patterns"]
+        lines += ["", "## 反復する記号から推定した語順の候補", "",
+                  "主語・目的語・述語の順を仮定した確認用の候補です。通常の回答と語順集計には含めません。"]
+        profile = patterns["pattern"]
+        if profile:
+            subject, obj = profile["markers"]
+            lines.append(f"全体で推定した主語直後の記号は `{subject}`、目的語直後の記号は `{obj}` です。")
+        else:
+            lines.append("コーパス全体では十分に反復する記号の組が見つかりませんでした。")
+        for field, title in (("predictions", "対訳あり・保留"), ("untranslated", "対訳なし・構造仮説")):
+            rows = patterns[field]
+            lines += ["", f"### {title}（全{len(rows)}件、最大{max_sentences}件を表示）", ""]
+            for row in rows[:max_sentences]:
+                parts = [f"{label} `{row['triple_tokens'][k]}`@{row['triple'][k]}（直後 `{row['following'][k]}`）"
+                         for k, label in (("subject", "主語"), ("object", "目的語"), ("predicate", "述語"))]
+                lines.append(f"- {row['doc']}#{row['sent']} " + "、".join(parts))
     if "anchor_review" in result:
         candidates = result["anchor_review"]["candidates"]
         lines += ["", f"## 保留文の確認候補（全{len(candidates)}件、最大{max_sentences}件を表示）", "",

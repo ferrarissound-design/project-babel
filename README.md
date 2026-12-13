@@ -68,6 +68,7 @@ python -m babel.experiments.decode_compare --phase dev --new v2=results/decode_v
 固有名詞や借用語の誤対応を抑えたい場合は `decode` に `--strict-anchors` を追加する。
 文字対応の学習後、事後確率が 0.99 以上の対応だけを役割推定に使う。正しい候補も減る可能性がある。
 この値は文全体の正解率を表さない。`--no-anchors` とは併用できない。
+[スペイン語・フランス語の開発データでの比較](docs/ANCHORS_DEV.md)では、厳格設定で誤答と正解がともに減った。
 
 ## 実行方法
 

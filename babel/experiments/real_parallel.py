@@ -8,6 +8,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+import tempfile
 import time
 import unicodedata
 import urllib.request
@@ -42,7 +43,13 @@ def fetch(repo, code):
     if not path.exists():
         url = f"https://raw.githubusercontent.com/UniversalDependencies/{repo}/{rl.UD_TAG}/{code}-ud-test.conllu"
         with urllib.request.urlopen(url, timeout=120) as r:
-            path.write_bytes(r.read())
+            data = r.read()
+        # Concurrent evaluation workers may request the same English corpus.
+        # Publish only complete files so another worker cannot hash a partial write.
+        with tempfile.TemporaryDirectory(dir=CACHE) as tmp:
+            staged = Path(tmp) / path.name
+            staged.write_bytes(data)
+            staged.replace(path)
     return path, hashlib.sha256(path.read_bytes()).hexdigest()
 
 

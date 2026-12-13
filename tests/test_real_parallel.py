@@ -84,3 +84,23 @@ def test_gold_verb_rel(tmp_path):
     assert g["value"] == "final" and g["n"] == 2          # 動詞のあとに助動詞があっても、主語・目的語より後なら final
     en = _write(tmp_path, "en.conllu", EN)
     assert rp.gold_verb_rel(en)["value"] == "medial"       # SVO
+
+
+def test_fetch_publishes_only_complete_files(tmp_path, monkeypatch):
+    from io import BytesIO
+    from pathlib import Path
+
+    monkeypatch.setattr(rp, "CACHE", tmp_path)
+    monkeypatch.setattr(rp.urllib.request, "urlopen", lambda url, timeout: BytesIO(EN.encode()))
+    original = Path.write_bytes
+
+    def interrupted_write(path, data):
+        original(path, data[:8])
+        assert not list(tmp_path.glob("*.conllu"))
+        return original(path, data)
+
+    monkeypatch.setattr(Path, "write_bytes", interrupted_write)
+    cached, digest = rp.fetch(*rp.SOURCE)
+    assert cached.read_text() == EN
+    assert digest == rp.hashlib.sha256(EN.encode()).hexdigest()
+    assert list(tmp_path.iterdir()) == [cached]

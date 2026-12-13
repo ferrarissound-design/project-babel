@@ -21,6 +21,7 @@ per-language results check.
 from __future__ import annotations
 
 import math
+import unicodedata
 from collections import defaultdict
 
 MIN_CONCEPT = 4
@@ -32,15 +33,29 @@ NULL_SHIFT = 7          # translations moved to another sentence give the chance
 NULL_QUANTILE = 0.99
 
 
+def _anchor_word(word):
+    """Strip edge punctuation only, keeping token indices and internal separators intact."""
+    if word == LACUNA:
+        return word
+    start, end = 0, len(word)
+    while start < end and unicodedata.category(word[start]).startswith("P"):
+        start += 1
+    while end > start and unicodedata.category(word[end - 1]).startswith("P"):
+        end -= 1
+    return word[start:end]
+
+
 class NameAnchors:
     def __init__(self, sentences, occurrences, iterations=6, prior=0.15, smoothing=2.0, null_control=True):
         """occurrences: [(item_index, role, concept, sentence_index)]."""
-        self.sentences = sentences
+        self.sentences = [[_anchor_word(w) for w in sent] for sent in sentences]
         self.occ = [o for o in occurrences if o[2] and len(o[2]) >= MIN_CONCEPT and o[2].isalpha()]
         self.iterations, self.prior, self.smoothing = iterations, prior, smoothing
         sym = defaultdict(float)
-        for s in sentences:
+        for s in self.sentences:
             for w in s:
+                if w == LACUNA:
+                    continue
                 for x in w:
                     sym[x] += 1
         tot = sum(sym.values()) or 1.0

@@ -207,11 +207,23 @@ def test_anchor_gate_finds_shared_names_and_stays_silent_on_unrelated_strings():
     a = NameAnchors(sents, occ).fit()
     found = {key for key, p in a.posterior.items() if p >= 0.5}
     assert len(found & gold) >= 0.7 * len(gold) and len(found - gold) <= 0.05 * len(gold)
+    # Edge punctuation should change neither the selected positions nor the shadow control.
+    quoted = [[f"「{w}」。" for w in sent] for sent in sents]
+    wrapped = NameAnchors(quoted, occ).fit()
+    assert wrapped.posterior == a.posterior
+    assert wrapped.null_threshold == a.null_threshold
+    assert quoted[0][0].startswith("「")
     # unrelated strings: concepts that never appear in the sentence
     occ2 = [(i, "S", names[(i + 7) % len(names)] + "x", i) for i in range(200)]
     sents2 = [[noise() for _ in range(6)] for _ in range(200)]
     b = NameAnchors(sents2, occ2).fit()
     assert sum(p >= 0.5 for p in b.posterior.values()) <= 4
+
+
+def test_anchor_punctuation_preserves_gaps_and_internal_separators():
+    anchors = NameAnchors([["…", "[…]", "a-bcd", "‘abcd,’"]], [])
+    assert anchors._candidates("abcd", anchors.sentences[0]) == [3]
+    assert set(anchors.p_sym) == set("abcd-")
 
 
 def test_rows_for_the_shared_scorer_and_markdown_report():

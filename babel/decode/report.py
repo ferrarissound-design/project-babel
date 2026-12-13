@@ -96,6 +96,29 @@ def render(result, max_sentences=40):
             t = rec["triple_tokens"]
             lines.append(f"- {rec['doc']}#{rec['sent']}: 主語候補 `{t['subject']}`・述語候補 `{t['predicate']}`・"
                          f"目的語候補 `{t['object']}`（{rec.get('calibrated_confidence', rec['confidence']):.2f}）")
+    if "order_patterns" in result:
+        patterns = result["order_patterns"]
+        lines += ["", "## 語順と目印の探索", "", "S は主語、V は述語、O は目的語です。保留文の最有力候補も集計した仮説です。",
+                  "、".join(f"{k} {v}票" for k, v in patterns["votes"].items()), ""]
+        if patterns["order"]:
+            lines.append(f"最多の語順は **{patterns['order']}** です（{patterns['votes'][patterns['order']]} / {patterns['training_sentences']}文）。")
+        else:
+            lines.append("語順は判定保留です。40文以上の候補と60%以上の一致が必要です。")
+        profile = patterns["pattern"]
+        sides = {"before": "直前", "after": "直後"}
+        if profile:
+            subject, obj = profile["markers"]
+            lines.append(f"目印は主語の{sides[profile['side']]}の `{subject}` と目的語の{sides[profile['side']]}の `{obj}` です。")
+        else:
+            lines.append("全体で共通する目印は特定できませんでした。")
+        labels = {"subject": "主語", "predicate": "述語", "object": "目的語"}
+        for field, title in (("predictions", "対訳あり・保留"), ("untranslated", "対訳なし・構造仮説")):
+            rows = patterns[field]
+            lines += ["", f"### {title}（全{len(rows)}件、最大{max_sentences}件を表示）", ""]
+            for row in rows[:max_sentences]:
+                parts = [f"{labels[k]} `{row['triple_tokens'][k]}`@{pos}（{sides[row['side']]} `{row['neighbours'][k]}`）"
+                         for k, pos in sorted(row["triple"].items(), key=lambda pair: pair[1])]
+                lines.append(f"- {row['doc']}#{row['sent']} {row['order']} " + "、".join(parts))
     if "case_patterns" in result:
         patterns = result["case_patterns"]
         lines += ["", "## 反復する記号から推定した語順の候補", "",

@@ -25,7 +25,7 @@ from collections import Counter, defaultdict
 from babel.decipher.morph import Morphology
 from babel.decipher.segment import unigram_segment
 
-from . import calibration, case_patterns
+from . import calibration, case_patterns, order_patterns
 from .anchors import NameAnchors
 from .hints import supported_roles
 from .model import DEFAULTS, LACUNA, ROLES, UNKNOWN, Corpus, RoleModel
@@ -321,14 +321,17 @@ def decode(public: dict, config: dict | None = None, hypotheses: bool = True) ->
                           if d.anchors.null_threshold not in (None, float("inf")) else None,
                           "examples": [{"concept": c, "token": w, "p": round(p, 3)} for p, c, w in pairs[:15]],
                           "basis": "letter/symbol correspondence learned from translations (names, loanwords)"}
-    if d.cfg.get("case_patterns"):
-        patterns = case_patterns.predict(grounded)
+    for flag, method, key, prefix in (("case_patterns", case_patterns, "case_patterns", "case"),
+                                      ("discover_order", order_patterns, "order_patterns", "order")):
+        if not d.cfg.get(flag):
+            continue
+        patterns = method.predict(grounded)
         translated = set(d.item_keys)
         unseen = ((key, words) for key, words in zip(d.keys, d.sentences, strict=True) if key not in translated)
-        patterns["untranslated"] = case_patterns.transfer(patterns["pattern"], unseen) if hypotheses else []
-        out["case_patterns"] = patterns
-        out["summary"]["case_candidates"] = len(patterns["predictions"])
-        out["summary"]["case_untranslated"] = len(patterns["untranslated"])
+        patterns["untranslated"] = method.transfer(patterns["pattern"], unseen) if hypotheses else []
+        out[key] = patterns
+        out["summary"][prefix + "_candidates"] = len(patterns["predictions"])
+        out["summary"][prefix + "_untranslated"] = len(patterns["untranslated"])
     if d.cfg.get("review_anchors"):
         out["anchor_review"] = {"anchor_strength": 300, "candidates": []}
         if d.trained and d.anchors and d.anchors.posterior and reasons["below_threshold"]:

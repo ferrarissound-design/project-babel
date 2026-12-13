@@ -1,0 +1,156 @@
+[
+  {
+    "code": "ja_pud",
+    "baseline_sha256": "06f874ca7ac027793fa9456624982c8443ab24b954182aa0e86c653005b52215",
+    "eligible": 213,
+    "baseline_claimed": 1,
+    "baseline_correct": 0,
+    "candidates": 35,
+    "correct": 29,
+    "wrong": 6,
+    "predictions_sha256": "f0417cf4a38470a290a067a911e28bc94c6a9e8b2a1d14fea5f5bb740b166921",
+    "reference_triples": {
+      "SVO": 0,
+      "SOV": 140,
+      "VSO": 0,
+      "VOS": 0,
+      "OSV": 3,
+      "OVS": 0
+    },
+    "order": "SOV",
+    "votes": {
+      "SVO": 20,
+      "SOV": 168,
+      "VSO": 0,
+      "VOS": 1,
+      "OSV": 12,
+      "OVS": 7
+    },
+    "side": "after",
+    "ja_gsd": {
+      "source_sha256": "980d24fb9b245880454c088938b8417c13066b169b4f9246a060e2ef8be0c2ac",
+      "sentences": 542,
+      "with_triples": 67,
+      "candidates": 7,
+      "correct": 3,
+      "wrong": 4,
+      "predictions_sha256": "de0a5421600be0d3ce7111cd5ea623e59f6fe244b61ac986ee5cd027bed41b98"
+    }
+  },
+  {
+    "code": "ko_pud",
+    "baseline_sha256": "e715859e55e51e13db54272e364739062ab0195274ac013bde5a1fcf86130e73",
+    "eligible": 213,
+    "baseline_claimed": 1,
+    "baseline_correct": 0,
+    "candidates": 0,
+    "correct": 0,
+    "wrong": 0,
+    "predictions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "reference_triples": {
+      "SVO": 0,
+      "SOV": 63,
+      "VSO": 0,
+      "VOS": 0,
+      "OSV": 0,
+      "OVS": 0
+    },
+    "order": null,
+    "votes": {
+      "SVO": 94,
+      "SOV": 43,
+      "VSO": 4,
+      "VOS": 3,
+      "OSV": 26,
+      "OVS": 12
+    },
+    "side": null
+  },
+  {
+    "code": "hi_pud",
+    "baseline_sha256": "1f4f04f012b2be9994ff5949028adfb8b41a4e4a46555c83e59ecda784284d6a",
+    "eligible": 213,
+    "baseline_claimed": 0,
+    "baseline_correct": 0,
+    "candidates": 0,
+    "correct": 0,
+    "wrong": 0,
+    "predictions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "reference_triples": {
+      "SVO": 1,
+      "SOV": 181,
+      "VSO": 0,
+      "VOS": 0,
+      "OSV": 8,
+      "OVS": 0
+    },
+    "order": null,
+    "votes": {
+      "SVO": 41,
+      "SOV": 105,
+      "VSO": 1,
+      "VOS": 1,
+      "OSV": 11,
+      "OVS": 20
+    },
+    "side": null
+  },
+  {
+    "code": "es_pud",
+    "baseline_sha256": "4b7785d1be98f31c3163a6c62605d98eddd200402889a02baa782bc3278dd795",
+    "eligible": 213,
+    "baseline_claimed": 2,
+    "baseline_correct": 0,
+    "candidates": 0,
+    "correct": 0,
+    "wrong": 0,
+    "predictions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "reference_triples": {
+      "SVO": 143,
+      "SOV": 4,
+      "VSO": 0,
+      "VOS": 0,
+      "OSV": 2,
+      "OVS": 3
+    },
+    "order": "SVO",
+    "votes": {
+      "SVO": 157,
+      "SOV": 10,
+      "VSO": 15,
+      "VOS": 8,
+      "OSV": 4,
+      "OVS": 9
+    },
+    "side": null
+  },
+  {
+    "code": "de_pud",
+    "baseline_sha256": "1bc83aa1dcc187c9c8df36d96abd7afc4a8073e8469f36df7d7972367a1827c2",
+    "eligible": 213,
+    "baseline_claimed": 4,
+    "baseline_correct": 3,
+    "candidates": 0,
+    "correct": 0,
+    "wrong": 0,
+    "predictions_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "reference_triples": {
+      "SVO": 87,
+      "SOV": 76,
+      "VSO": 38,
+      "VOS": 4,
+      "OSV": 10,
+      "OVS": 2
+    },
+    "order": "SVO",
+    "votes": {
+      "SVO": 125,
+      "SOV": 17,
+      "VSO": 31,
+      "VOS": 8,
+      "OSV": 6,
+      "OVS": 9
+    },
+    "side": null
+  }
+]

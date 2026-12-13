@@ -1,0 +1,69 @@
+{
+  "language_id": "dorabella-1897-20261213",
+  "level": "C",
+  "has_word_boundaries": false,
+  "documents": [
+    {
+      "id": "dorabella",
+      "meta": {
+        "source": "https://github.com/cjager13/Dorabella-cipher-tests/blob/main/Dorabella_transcription.csv",
+        "transcription": "Neutral glyph IDs: A-H=1 arc, I-P=2 arcs, Q-X=3 arcs, each in direction 1-8; no plaintext implied.",
+        "uncertain_positions": [
+          {
+            "position": 10,
+            "primary": "J",
+            "alternate": "K"
+          },
+          {
+            "position": 23,
+            "primary": "E",
+            "alternate": "D"
+          },
+          {
+            "position": 24,
+            "primary": "B",
+            "alternate": "A"
+          },
+          {
+            "position": 25,
+            "primary": "J",
+            "alternate": "K"
+          },
+          {
+            "position": 34,
+            "primary": "A",
+            "alternate": "B"
+          },
+          {
+            "position": 67,
+            "primary": "D",
+            "alternate": "E"
+          },
+          {
+            "position": 78,
+            "primary": "E",
+            "alternate": "D"
+          },
+          {
+            "position": 85,
+            "primary": "E",
+            "alternate": "D"
+          },
+          {
+            "position": 86,
+            "primary": "C",
+            "alternate": "B"
+          }
+        ],
+        "punctuation": "Dot after glyph 65 omitted; original line breaks retained."
+      },
+      "sentences": [
+        "KWLSCMASFJTPHDPUPPMWWPEBJBETX",
+        "APHMASFNSLPPLMEHAPTPMIXHDBFFBTX",
+        "LXMIXLDIQEXLPMIHXESWEXMSECS"
+      ]
+    }
+  ],
+  "known": [],
+  "parallel": []
+}

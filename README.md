@@ -65,6 +65,10 @@ python -m babel.experiments.decode_compare --phase dev --new v2=results/decode_v
 **構造仮説**（`basis: "structure"`、意味は主張しない）を出し、対訳つきの文の結果（`basis: "translation"`）と区別する。
 対訳が 20 文未満なら役割は主張しない。
 
+固有名詞や借用語の誤対応を抑えたい場合は `decode` に `--strict-anchors` を追加する。
+文字対応の学習後、事後確率が 0.99 以上の対応だけを役割推定に使う。正しい候補も減る可能性がある。
+この値は文全体の正解率を表さない。`--no-anchors` とは併用できない。
+
 ## 実行方法
 
 ```bash

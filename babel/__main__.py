@@ -23,7 +23,9 @@ def main(argv=None):
     dc.add_argument("public", help="public コーパス JSON（documents[, parallel]）")
     dc.add_argument("--out", required=True, help="出力 JSON（同名の .md も書く）")
     dc.add_argument("--threshold", type=float, help="主張する確信度の下限（既定 0.5）")
-    dc.add_argument("--no-anchors", action="store_true", help="固有名詞・借用語のアンカーを使わない")
+    anchors = dc.add_mutually_exclusive_group()
+    anchors.add_argument("--strict-anchors", action="store_true", help="事後確率が0.99以上のアンカーだけを使う")
+    anchors.add_argument("--no-anchors", action="store_true", help="固有名詞・借用語のアンカーを使わない")
     dc.add_argument("--no-calibration", action="store_true", help="較正器を使わず生の事後確率で判定する")
     dc.add_argument("--no-hypotheses", action="store_true", help="対訳のない文に構造仮説を出さない")
     dc.add_argument("--restarts", default="1,2,3", help="EM の再起動（処理順のシード、カンマ区切り）")
@@ -134,6 +136,8 @@ def main(argv=None):
         cfg = {"restarts": tuple(int(x) for x in a.restarts.split(","))}
         if a.threshold is not None:
             cfg["claim_threshold"] = cfg["hypothesis_threshold"] = a.threshold
+        if a.strict_anchors:
+            cfg["strict_anchors"] = True
         if a.no_anchors:
             cfg["use_anchors"] = False
         if a.no_calibration:

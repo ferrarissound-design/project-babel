@@ -266,16 +266,31 @@ def test_calibration_round_trip_and_feature_list_guard(tmp_path):
     assert calibration.load(tmp_path / "missing.json") is None
 
 
+def test_strict_anchors_filter_before_role_inference(monkeypatch):
+    def fake_fit(self):
+        self.posterior = {(0, "S", 0): 0.989, (1, "S", 1): 0.99}
+        return self
+
+    monkeypatch.setattr(NameAnchors, "fit", fake_fit)
+    public, _ = toy_language(n_sent=2)
+    assert Decoder(public).fit().items[0]["anchor"] == {"S": {0: 0.989}}
+    strict = Decoder(public, {"strict_anchors": True}).fit()
+    assert strict.items[0]["anchor"] == {}
+    assert strict.items[1]["anchor"] == {"S": {1: 0.99}}
+    assert strict.anchors.posterior == {(1, "S", 1): 0.99}
+
+
 def test_cli_decode_writes_json_and_markdown(tmp_path):
     public, _ = toy_language(n_sent=60)
     src = tmp_path / "corpus.json"
     src.write_text(json.dumps(public), encoding="utf-8")
     out = tmp_path / "out" / "result.json"
-    r = subprocess.run([sys.executable, "-m", "babel", "decode", str(src), "--out", str(out), "--restarts", "1"],
+    r = subprocess.run([sys.executable, "-m", "babel", "decode", str(src), "--out", str(out), "--restarts", "1", "--strict-anchors"],
                        cwd=ROOT, capture_output=True, text=True, check=True)
     summary = json.loads(r.stdout)
     assert summary["translated"] == 60
     res = json.loads(out.read_text(encoding="utf-8"))
+    assert res["config"]["strict_anchors"] is True
     assert res["schema"] == "babel-decode-v2"
     assert out.with_suffix(".md").exists()
 

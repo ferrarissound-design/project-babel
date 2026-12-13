@@ -32,7 +32,7 @@ from .model import DEFAULTS, LACUNA, ROLES, UNKNOWN, Corpus, RoleModel
 VERSION = "2.0.0"
 SCHEMA = "babel-decode-v2"
 DECODE_DEFAULTS = dict(DEFAULTS, claim_threshold=None, hypothesis_threshold=None, min_translated=20,
-                       use_anchors=True, restarts=(1, 2, 3), calibration="auto")
+                       use_anchors=True, strict_anchors=False, restarts=(1, 2, 3), calibration="auto")
 ROLE_NAMES = {"S": "subject", "V": "predicate", "O": "object"}
 
 
@@ -114,6 +114,9 @@ class Decoder:
             occ = [(k, r, it[r], it["sent"]) for k, it in enumerate(self.items) for r in ROLES
                    if it.get(r) not in (None, UNKNOWN)]
             self.anchors = NameAnchors(self.sentences, occ).fit()
+            if self.cfg["strict_anchors"]:
+                # Filter only after fitting, preserving EM and the shifted null control.
+                self.anchors.posterior = {k: p for k, p in self.anchors.posterior.items() if p >= 0.99}
             for it in self.items:
                 it["anchor"] = {}
             for (k, r, j), p in self.anchors.posterior.items():

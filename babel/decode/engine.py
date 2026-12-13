@@ -311,7 +311,21 @@ def decode(public: dict, config: dict | None = None, hypotheses: bool = True) ->
                           if d.anchors.null_threshold not in (None, float("inf")) else None,
                           "examples": [{"concept": c, "token": w, "p": round(p, 3)} for p, c, w in pairs[:15]],
                           "basis": "letter/symbol correspondence learned from translations (names, loanwords)"}
+    if d.cfg.get("review_anchors"):
+        out["anchor_review"] = {"anchor_strength": 300, "candidates": []}
+        if d.trained and d.anchors and d.anchors.posterior and reasons["below_threshold"]:
+            review = Decoder(public, dict(d.cfg, review_anchors=False, anchor_strength=300)).fit()
+            out["anchor_review"]["fit_seconds"] = review.fit_seconds
+            out["anchor_review"]["candidates"] = _review_candidates(grounded, review.grounded())
     return out
+
+
+def _review_candidates(original, stronger):
+    """Keep exploratory predictions separate from claims and their statistics."""
+    pending = {(r["doc"], r["sent"]) for r in original if r["reason_code"] == "below_threshold"}
+    return [{"doc": r["doc"], "sent": r["sent"], "triple": r["triple"], "triple_tokens": r["triple_tokens"],
+             "score": r.get("calibrated_confidence", r["confidence"])}
+            for r in stronger if r["status"] == "claimed" and (r["doc"], r["sent"]) in pending]
 
 
 __all__ = ["Decoder", "decode", "VERSION", "SCHEMA", "UNKNOWN"]

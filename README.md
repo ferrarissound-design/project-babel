@@ -55,6 +55,7 @@ tests/              テスト
 export PYTHONHASHSEED=0
 python -m babel generate --family KES --seed 0 --level A --out data
 python -m babel decode data/KES-0-A/public/corpus.json --out out/kes.json      # out/kes.json と out/kes.md
+python -m babel decode corpus.json --out out/review.json --review-anchors  # 保留文の候補を別記（JSON の anchor_review と Markdown）
 python -m babel decode corpus.json --out out/x.json --no-anchors --threshold 0.7  # アンカーなし・より厳しく
 # 実在言語（PUD を換字）での再現: 開発側の測定 → 比較表
 python -m babel.experiments.decode_eval --phase dev --seeds 0,1,2 --mismatch both --tag dev --out results/decode_v2/dev.json

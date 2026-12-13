@@ -22,3 +22,27 @@ export PYTHONHASHSEED=0
 python -m babel.experiments.decode_eval --phase dev --codes es_pud,fr_pud --jobs 2 --tag normal --out .cache/normal.json
 python -m babel.experiments.decode_eval --phase dev --codes es_pud,fr_pud --jobs 2 --tag strict --config '{"strict_anchors":true}' --out .cache/strict.json
 ```
+
+## 保留文の追加候補を調べる
+
+`--review-anchors` は通常の推定を残し、照合の重み（anchor_strength）を30から300に変えた再推定でしきい値を超えた保留文を確認用に列挙する。主語・述語・目的語は同じ組から取り出し、位置は0から数える。追加候補は通常の主張・語順集計には含めない。2回の推定が必要になるため、実行時間はおおむね倍になる。厳格設定やアンカーなしの設定とは併用できない。
+
+通常設定と重み300の推定を文ごとに比較した。しきい値は両方とも0.45。データは上と同じ開発用分割で、イタリア語・ポルトガル語を追加した。各言語213文。前者2言語で重みを試し、後者2言語でも同じ重みを評価した。既存の較正器は4言語とも開発時に利用しており、重み300専用の再較正はしていない。
+
+|言語|通常の保留|追加候補|うち正解|うち誤答|
+|---|---:|---:|---:|---:|
+|スペイン語|169|14|6|8|
+|フランス語|176|18|9|9|
+|イタリア語|172|11|6|5|
+|ポルトガル語|144|10|3|7|
+|合計|661|53|24|29|
+
+追加候補の適合率は45.3%。自動採用すると通常回答の適合率（129/191、67.5%）を下げるため、目視確認用とする。4言語はすべてロマンス諸語で、異なる文字体系での効果は未確認。[文ごとの判定変化の集計](../results/decode_v2/anchor-review-dev.json)は解読器 8b00475 の予測から作成した。重み300で通常回答が変化した場合も集計に記録したが、確認用一覧には含めない。
+
+```bash
+export PYTHONHASHSEED=0
+codes=es_pud,fr_pud,it_pud,pt_pud
+python -m babel.experiments.decode_eval --codes "$codes" --jobs 2 --tag normal
+python -m babel.experiments.decode_eval --codes "$codes" --jobs 2 --tag stronger --config '{"anchor_strength":300}'
+python -m babel.experiments.decode_paired normal stronger --codes "$codes" --out .cache/paired.json
+```

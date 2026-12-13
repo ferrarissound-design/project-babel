@@ -302,3 +302,36 @@ def test_markdown_claim_displays_the_joint_triple_even_if_marginals_disagree():
            "roles": {"subject": {"candidates": [{"position": 0, "token": "ka", "p": 0.6}]}}}
     assert _fmt_role(row, "subject") == "`mi`@1"
     assert _fmt_role(dict(row, status="undetermined"), "subject") == "`ka`@0（0.60）"
+
+
+def test_review_keeps_existing_claims_and_counts(monkeypatch):
+    public, _ = toy_language(n_sent=20)
+
+    def fit(self):
+        self._tokenize()
+        self._items()
+        self.trained = True
+        self.models = []
+        self.anchors = NameAnchors([], [])
+        self.anchors.posterior = {(0, "S", 1): 1.0}
+        self.fit_seconds = 1
+        return self
+
+    def grounded(self):
+        records = []
+        for i in range(2):
+            claimed = i == 0 or self.cfg["anchor_strength"] == 300
+            records.append(dict(doc="a", sent=i, status="claimed" if claimed else "undetermined",
+                                reason_code="claimed" if claimed else "below_threshold", reason="", tokens=["a", "b", "c"],
+                                roles={}, confidence=0.7, triple=dict(subject=0, predicate=1, object=2) if claimed else None,
+                                triple_tokens=dict(subject="a", predicate="b", object="c")))
+        return records
+
+    monkeypatch.setattr(Decoder, "fit", fit)
+    monkeypatch.setattr(Decoder, "grounded", grounded)
+    monkeypatch.setattr(Decoder, "structure_report", lambda self: {})
+    normal = decode(public, hypotheses=False)
+    reviewed = decode(public, {"review_anchors": True}, hypotheses=False)
+    assert reviewed["sentences"] == normal["sentences"]
+    assert reviewed["summary"] == normal["summary"]
+    assert [r["sent"] for r in reviewed["anchor_review"]["candidates"]] == [1]

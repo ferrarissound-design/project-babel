@@ -1,0 +1,163 @@
+[
+  {
+    "code": "es_pud",
+    "mismatch": false,
+    "phase": "dev",
+    "public_sha256": "f43dea42db60937d1135f750c515db56b1fd755bc7a4378fedd565f3f4e6ad20",
+    "runs": [
+      {
+        "config": {},
+        "counts": {
+          "abstain": 169,
+          "correct": 24,
+          "wrong": 20
+        },
+        "predictions_sha256": "63c20d64d94d7c3f611e83ca2f0b282f012d8a37789bb8891beb3e50e7409b18",
+        "tag": "normal"
+      },
+      {
+        "config": {
+          "anchor_strength": 300
+        },
+        "counts": {
+          "abstain": 156,
+          "correct": 30,
+          "wrong": 27
+        },
+        "predictions_sha256": "a50bd3a2b88e59cd70324dda8fbaa2a121bc939545e477675bd689cb021a0711",
+        "tag": "stronger"
+      }
+    ],
+    "seed": 0,
+    "split_sha256": "3e3d1b92477e6e0942d2e758936200696933fd57bb9502d76047efc7e1df2d3e",
+    "transitions": {
+      "abstain->abstain": 155,
+      "abstain->correct": 6,
+      "abstain->wrong": 8,
+      "correct->correct": 24,
+      "wrong->abstain": 1,
+      "wrong->wrong": 19
+    }
+  },
+  {
+    "code": "fr_pud",
+    "mismatch": false,
+    "phase": "dev",
+    "public_sha256": "9c174a9af3a65d3e08ab0d05ecd952ecba653d33ac45d5cccabe374707db0d5f",
+    "runs": [
+      {
+        "config": {},
+        "counts": {
+          "abstain": 176,
+          "correct": 24,
+          "wrong": 13
+        },
+        "predictions_sha256": "0a17a183e2dc73e4d91530dad1216b6bb2ffb3a490621d88be486ab6d2a3d017",
+        "tag": "normal"
+      },
+      {
+        "config": {
+          "anchor_strength": 300
+        },
+        "counts": {
+          "abstain": 159,
+          "correct": 32,
+          "wrong": 22
+        },
+        "predictions_sha256": "5227e367de26e3bf1d12ea186643cc9c314705be8b52502e557c52f95df2a418",
+        "tag": "stronger"
+      }
+    ],
+    "seed": 0,
+    "split_sha256": "3e3d1b92477e6e0942d2e758936200696933fd57bb9502d76047efc7e1df2d3e",
+    "transitions": {
+      "abstain->abstain": 158,
+      "abstain->correct": 9,
+      "abstain->wrong": 9,
+      "correct->abstain": 1,
+      "correct->correct": 23,
+      "wrong->wrong": 13
+    }
+  },
+  {
+    "code": "it_pud",
+    "mismatch": false,
+    "phase": "dev",
+    "public_sha256": "510837c5c3227088fea382f108a453c07150e800ceb434ffee074c8729aa1866",
+    "runs": [
+      {
+        "config": {},
+        "counts": {
+          "abstain": 172,
+          "correct": 27,
+          "wrong": 14
+        },
+        "predictions_sha256": "84e5452cc4d3a32caf7ac1b0637a7acea88ab260a487d45bd075c0cabbd499fd",
+        "tag": "normal"
+      },
+      {
+        "config": {
+          "anchor_strength": 300
+        },
+        "counts": {
+          "abstain": 164,
+          "correct": 34,
+          "wrong": 15
+        },
+        "predictions_sha256": "2f64c0b295c21fe2b62968e447c2bebd54cf16ba8c216e7f858128b06a05a1b1",
+        "tag": "stronger"
+      }
+    ],
+    "seed": 0,
+    "split_sha256": "3e3d1b92477e6e0942d2e758936200696933fd57bb9502d76047efc7e1df2d3e",
+    "transitions": {
+      "abstain->abstain": 161,
+      "abstain->correct": 6,
+      "abstain->wrong": 5,
+      "correct->correct": 27,
+      "wrong->abstain": 3,
+      "wrong->correct": 1,
+      "wrong->wrong": 10
+    }
+  },
+  {
+    "code": "pt_pud",
+    "mismatch": false,
+    "phase": "dev",
+    "public_sha256": "f07b7dd66075e8bebf2eaed5cc32e13e3f315942f4c2c596249ca813d86f7ef3",
+    "runs": [
+      {
+        "config": {},
+        "counts": {
+          "abstain": 144,
+          "correct": 54,
+          "wrong": 15
+        },
+        "predictions_sha256": "d579939e98870a223c193fd8b198192fc124347ee4b60891108bca053e904338",
+        "tag": "normal"
+      },
+      {
+        "config": {
+          "anchor_strength": 300
+        },
+        "counts": {
+          "abstain": 138,
+          "correct": 57,
+          "wrong": 18
+        },
+        "predictions_sha256": "b16e6da8ae7652f04ae623487e46da4d6012e57d38627d7f8d224970e40cd4df",
+        "tag": "stronger"
+      }
+    ],
+    "seed": 0,
+    "split_sha256": "3e3d1b92477e6e0942d2e758936200696933fd57bb9502d76047efc7e1df2d3e",
+    "transitions": {
+      "abstain->abstain": 134,
+      "abstain->correct": 3,
+      "abstain->wrong": 7,
+      "correct->correct": 54,
+      "wrong->abstain": 4,
+      "wrong->wrong": 11
+    }
+  }
+]

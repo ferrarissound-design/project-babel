@@ -87,6 +87,13 @@ def render(result, max_sentences=40):
             t = rec["triple_tokens"]
             lines.append(f"- {rec['doc']}#{rec['sent']}: 主語候補 `{t['subject']}`・述語候補 `{t['predicate']}`・"
                          f"目的語候補 `{t['object']}`（{rec.get('calibrated_confidence', rec['confidence']):.2f}）")
+    if "anchor_review" in result:
+        candidates = result["anchor_review"]["candidates"]
+        lines += ["", f"## 保留文の確認候補（全{len(candidates)}件、最大{max_sentences}件を表示）", "",
+                  "照合の重みを増やした再推定です。主張数には含めません。スコアはこの設定で再較正していません。", ""]
+        for rec in candidates[:max_sentences]:
+            positions = " / ".join(f"`{rec['triple_tokens'][role]}`@{rec['triple'][role]}" for role in ("subject", "predicate", "object"))
+            lines.append(f"- {rec['doc']}#{rec['sent']} 主語 / 述語 / 目的語 {positions}（スコア {rec['score']:.2f}）")
     if result.get("warnings"):
         lines += ["", "## 警告", ""] + [f"- {w}" for w in result["warnings"]]
     return "\n".join(lines) + "\n"

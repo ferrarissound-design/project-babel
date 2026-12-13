@@ -46,3 +46,23 @@ python -m babel.experiments.decode_eval --codes "$codes" --jobs 2 --tag normal
 python -m babel.experiments.decode_eval --codes "$codes" --jobs 2 --tag stronger --config '{"anchor_strength":300}'
 python -m babel.experiments.decode_paired normal stronger --codes "$codes" --out .cache/paired.json
 ```
+
+## 確認候補の優先順
+
+再推定で選んだ主語・述語・目的語のうち、文字対応の事後確率（出力の `evidence` 内の `anchor`）が0.5以上の役割を `supported_roles` に記録する。2役以上なら `priority: true` として先に表示し、各グループ内では元の文順を保つ。証拠が欠けた役割は数えない。保留の判定と候補の総数は変えない。
+
+言語ごとに優先候補の件数だけ先頭から確認したときの正解数を比較した。通常設定で保留され、再推定で回答が出た文だけが対象。以下は開発用分割の結果である。
+
+|言語|全候補|確認件数|元の文順で正解|優先順で正解|
+|---|---:|---:|---:|---:|
+|スペイン語|14|9|4|4|
+|フランス語|18|10|5|8|
+|イタリア語|11|5|3|3|
+|ポルトガル語|10|5|2|2|
+|ドイツ語|10|5|4|3|
+|スウェーデン語|7|4|1|2|
+|合計|70|38|19|22|
+
+最初の4言語で基準を選んだ。増加分はフランス語の影響が大きい。基準を固定してから確認したドイツ語とスウェーデン語の合計は両方式とも9件中5件だった。既存の較正器は6言語を学習に利用している。未知言語での有効性は未確認。
+
+[判定の内訳と入力ハッシュ](../results/decode_v2/review-priority-dev.json)を再現するには、上の手順で `codes=es_pud,fr_pud,it_pud,pt_pud,de_pud,sv_pud` とする。

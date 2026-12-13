@@ -335,3 +335,34 @@ def test_review_keeps_existing_claims_and_counts(monkeypatch):
     assert reviewed["sentences"] == normal["sentences"]
     assert reviewed["summary"] == normal["summary"]
     assert [r["sent"] for r in reviewed["anchor_review"]["candidates"]] == [1]
+
+
+def test_review_priority_is_stable_and_uses_evidence_for_selected_roles():
+    from babel.decode.engine import _review_candidates
+
+    original = [dict(doc="a", sent=i, reason_code="below_threshold") for i in range(4)]
+    stronger = [dict(r, status="claimed", confidence=0.9, triple={}, triple_tokens={}) for r in original]
+    stronger[1]["evidence"] = {"subject": {"anchor": 0.5}, "object": {"anchor": 0.9}}
+    stronger[2]["evidence"] = {"subject": {"anchor": 0.499}, "predicate": {"anchor": 1.0}}
+    stronger[3]["evidence"] = dict(stronger[1]["evidence"], predicate={"anchor": 1.0})
+    ranked = _review_candidates(original, stronger)
+    assert [r["sent"] for r in ranked] == [1, 3, 0, 2]
+    assert [r["priority"] for r in ranked] == [True, True, False, False]
+    assert ranked[0]["supported_roles"] == ["subject", "object"]
+    assert ranked[2]["supported_roles"] == []
+
+
+def test_review_markdown_limits_after_prioritizing():
+    from babel.decode.engine import _review_candidates
+
+    public, _ = toy_language(n_sent=2)
+    result = decode(public, hypotheses=False)
+    original = [dict(doc="review", sent=i, reason_code="below_threshold") for i in range(2)]
+    stronger = [dict(r, status="claimed", confidence=0.8, triple=dict(subject=0, predicate=1, object=2),
+                     triple_tokens=dict(subject="ka", predicate="to", object="mi")) for r in original]
+    stronger[1]["evidence"] = {"subject": {"anchor": 0.9}, "predicate": {"anchor": 0.7}}
+    result["anchor_review"] = {"candidates": _review_candidates(original, stronger)}
+    md = render(result, max_sentences=1)
+    assert "優先確認は1件" in md and "照合あり 主語・述語" in md
+    assert "review#1" in md and "review#0" not in md
+    assert "review#0" in render(result, max_sentences=2)

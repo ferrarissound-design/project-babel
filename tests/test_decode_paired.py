@@ -18,3 +18,17 @@ def test_labels_follow_guesses_even_when_abstaining():
         outcomes(rows, curve, dict(counts, wrong=2))
     with pytest.raises(ValueError, match="Duplicate"):
         outcomes(rows + [rows[1]], curve, counts)
+
+
+def test_review_groups_exclude_prior_claims_and_missing_guesses():
+    from babel.experiments.decode_paired import review_counts
+
+    triple = [0, 1, 2]
+    original = [dict(doc="a", sent=i, source_full=True, selected=triple if i == 0 else None,
+                     best=None if i == 1 else triple) for i in range(4)]
+    stronger = [dict(r, selected=triple, meta={"s_anchor": 0.5, "v_anchor": 0.499, "o_anchor": 1.0}) for r in original]
+    stronger[-1]["meta"] = None
+    counts, baseline = review_counts(original, stronger, {("a", 2): "correct", ("a", 3): "wrong"})
+    assert baseline == 1
+    assert counts["2"]["correct"] == counts["0"]["wrong"] == 1
+    assert sum(sum(row.values()) for row in counts.values()) == 2

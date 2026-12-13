@@ -36,12 +36,29 @@ def outcomes(rows, curve, metrics):
     return states
 
 
+def review_counts(original, stronger, after):
+    """Group review-only predictions by the number of supported roles in the second fit."""
+    pending = {(r["doc"], int(r["sent"])) for r in original
+               if r["source_full"] and r["best"] and r["selected"] is None}
+    counts = {str(i): {"correct": 0, "wrong": 0} for i in range(4)}
+    order = []
+    for row in stronger:
+        key = row["doc"], int(row["sent"])
+        if key in pending and row["selected"] is not None:
+            meta = row["meta"] or {}
+            support = sum(meta.get(f"{r}_anchor", 0) >= 0.5 for r in "svo")
+            counts[str(support)][after[key]] += 1
+            order.append(after[key])
+    size = sum(sum(counts[k].values()) for k in ("2", "3"))
+    return counts, order[:size].count("correct")
+
+
 def compare(code, tags, seed=0, mismatch=False):
     manifest = json.loads(rr.MANIFEST.read_text())
     public, meta, _ = rr.build_input(code, "dev", seed, mismatch, manifest)
     expected = dict(code=code, phase="dev", seed=seed, mismatch=mismatch,
                     public_sha256=rr.digest(public), split_sha256=manifest["membership_sha256"])
-    runs, states = [], []
+    runs, states, predictions = [], [], []
     for tag in tags:
         path = de.LOCK / tag / "dev" / f"{code}-{seed}-{int(mismatch)}.json"
         raw = path.read_bytes()
@@ -50,6 +67,7 @@ def compare(code, tags, seed=0, mismatch=False):
             raise ValueError(f"Input mismatch for {path}")
         metrics, curve = de.grade(code, seed, mismatch, path, meta, "dev")
         state = outcomes(lock["rows"], curve, metrics)
+        predictions.append(lock["rows"])
         states.append(state)
         runs.append(dict(tag=tag, config=lock["config"], predictions_sha256=hashlib.sha256(raw).hexdigest(),
                          counts=Counter(state.values())))
@@ -57,7 +75,9 @@ def compare(code, tags, seed=0, mismatch=False):
     if before.keys() != after.keys():
         raise ValueError("Eligible sentence sets differ")
     transitions = Counter(f"{v}->{after[k]}" for k, v in before.items())
-    return dict(**expected, runs=runs, transitions=transitions)
+    counts, baseline = review_counts(*predictions, after)
+    return dict(**expected, runs=runs, transitions=transitions, review_by_role_count=counts,
+                original_order_correct_at_priority_count=baseline)
 
 
 if __name__ == "__main__":

@@ -323,9 +323,18 @@ def decode(public: dict, config: dict | None = None, hypotheses: bool = True) ->
 def _review_candidates(original, stronger):
     """Keep exploratory predictions separate from claims and their statistics."""
     pending = {(r["doc"], r["sent"]) for r in original if r["reason_code"] == "below_threshold"}
-    return [{"doc": r["doc"], "sent": r["sent"], "triple": r["triple"], "triple_tokens": r["triple_tokens"],
-             "score": r.get("calibrated_confidence", r["confidence"])}
-            for r in stronger if r["status"] == "claimed" and (r["doc"], r["sent"]) in pending]
+    candidates = []
+    for r in stronger:
+        if r["status"] != "claimed" or (r["doc"], r["sent"]) not in pending:
+            continue
+        evidence = r.get("evidence") or {}
+        supported = [role for role in ("subject", "predicate", "object")
+                     if evidence.get(role, {}).get("anchor", 0.0) >= 0.5]
+        candidates.append({"doc": r["doc"], "sent": r["sent"], "triple": r["triple"], "triple_tokens": r["triple_tokens"],
+                           "score": r.get("calibrated_confidence", r["confidence"]),
+                           "supported_roles": supported, "priority": len(supported) >= 2})
+    # Keep corpus order within each tier. The stronger run's score is not recalibrated.
+    return sorted(candidates, key=lambda row: not row["priority"])
 
 
 __all__ = ["Decoder", "decode", "VERSION", "SCHEMA", "UNKNOWN"]

@@ -91,9 +91,18 @@ def render(result, max_sentences=40):
         candidates = result["anchor_review"]["candidates"]
         lines += ["", f"## 保留文の確認候補（全{len(candidates)}件、最大{max_sentences}件を表示）", "",
                   "照合の重みを増やした再推定です。主張数には含めません。スコアはこの設定で再較正していません。", ""]
+        if candidates and "priority" in candidates[0]:
+            count = sum(r["priority"] for r in candidates)
+            lines += [f"優先確認は{count}件です。文字の対応が2役以上で照合スコア0.5以上の候補を先に表示します。", ""]
         for rec in candidates[:max_sentences]:
             positions = " / ".join(f"`{rec['triple_tokens'][role]}`@{rec['triple'][role]}" for role in ("subject", "predicate", "object"))
-            lines.append(f"- {rec['doc']}#{rec['sent']} 主語 / 述語 / 目的語 {positions}（スコア {rec['score']:.2f}）")
+            if "supported_roles" in rec:
+                labels = {"subject": "主語", "predicate": "述語", "object": "目的語"}
+                roles = "・".join(labels[r] for r in rec["supported_roles"]) or "なし"
+                prefix = ("**優先確認** " if rec["priority"] else "") + f"（照合あり {roles}）"
+            else:
+                prefix = ""
+            lines.append(f"- {prefix}{rec['doc']}#{rec['sent']} 主語 / 述語 / 目的語 {positions}（スコア {rec['score']:.2f}）")
     if result.get("warnings"):
         lines += ["", "## 警告", ""] + [f"- {w}" for w in result["warnings"]]
     return "\n".join(lines) + "\n"

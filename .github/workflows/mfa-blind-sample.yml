@@ -1,0 +1,35 @@
+name: MFA blind sample analysis
+on:
+  push:
+    branches: [research/mfa-20261213]
+    paths: ["experiments/mfa-20261213/corpus.json"]
+permissions:
+  contents: write
+concurrency:
+  group: mfa-blind-sample
+  cancel-in-progress: false
+env:
+  PYTHONHASHSEED: "0"
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run frozen BABEL structure and decode v2
+        run: |
+          mkdir -p experiments/mfa-20261213/results
+          python -m babel analyze experiments/mfa-20261213/corpus.json --out experiments/mfa-20261213/results/structure.json --permutations 999
+          python -m babel decode experiments/mfa-20261213/corpus.json --no-anchors --discover-order --out experiments/mfa-20261213/results/decode-v2.json
+          python -m babel analyze results/robust/real-img4494/inputs/v3-continuous.json --out experiments/mfa-20261213/results/prior-img4494-structure.json --permutations 999
+          python -m babel decode results/robust/real-img4494/inputs/v3-continuous.json --no-anchors --discover-order --out experiments/mfa-20261213/results/prior-img4494-decode-v2.json
+      - name: Commit results to research branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/mfa-20261213/results
+          git commit -m "Record blind alien sample structure and decode results"
+          git push

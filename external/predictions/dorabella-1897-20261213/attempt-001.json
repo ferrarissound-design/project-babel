@@ -1,0 +1,946 @@
+{
+ "classes": {
+  "groups": {},
+  "labels": {},
+  "verb_confidence": 0.0,
+  "verb_group": null
+ },
+ "engine": {
+  "config": {
+   "abstain": true,
+   "affix_null_alpha": 0.025,
+   "align_method": "em",
+   "claim_threshold": 0.5,
+   "morph_method": "paradigm",
+   "null_gates": true,
+   "pos_constraint": true,
+   "segmentation": "transductive",
+   "segmenter": "unigram",
+   "use_em": true,
+   "use_metadata": true,
+   "use_morph": true,
+   "use_numeral_solver": true,
+   "use_variants": true,
+   "v15_gates": true,
+   "v16_gates": true,
+   "v17_gates": true,
+   "v18_gates": true
+  },
+  "name": "babel-decipher",
+  "version": "1.8.0"
+ },
+ "frequency": {
+  "tokens": 22,
+  "top_chars": [
+   [
+    "P",
+    11
+   ],
+   [
+    "M",
+    8
+   ],
+   [
+    "X",
+    8
+   ],
+   [
+    "S",
+    7
+   ],
+   [
+    "E",
+    7
+   ],
+   [
+    "L",
+    6
+   ],
+   [
+    "H",
+    5
+   ],
+   [
+    "W",
+    4
+   ],
+   [
+    "A",
+    4
+   ],
+   [
+    "F",
+    4
+   ],
+   [
+    "T",
+    4
+   ],
+   [
+    "B",
+    4
+   ],
+   [
+    "I",
+    4
+   ],
+   [
+    "D",
+    3
+   ],
+   [
+    "C",
+    2
+   ]
+  ],
+  "top_words": [
+   [
+    "KWL",
+    1
+   ],
+   [
+    "SCMASFJTP",
+    1
+   ],
+   [
+    "HDP",
+    1
+   ],
+   [
+    "UP",
+    1
+   ],
+   [
+    "PM",
+    1
+   ],
+   [
+    "WWP",
+    1
+   ],
+   [
+    "EBJBE",
+    1
+   ],
+   [
+    "TX",
+    1
+   ],
+   [
+    "AP",
+    1
+   ],
+   [
+    "HMASFNS",
+    1
+   ],
+   [
+    "LP",
+    1
+   ],
+   [
+    "PL",
+    1
+   ],
+   [
+    "ME",
+    1
+   ],
+   [
+    "HAP",
+    1
+   ],
+   [
+    "TPMIX",
+    1
+   ]
+  ],
+  "types": 22,
+  "word_entropy_bits": 4.459
+ },
+ "hypotheses": [
+  {
+   "alternatives": {},
+   "confidence": 0.0,
+   "evidence": "動詞クラスが1つだけ現れる文 0 文での位置",
+   "status": "保留（判定不能）",
+   "topic": "動詞の位置",
+   "value": null
+  },
+  {
+   "alternatives": {
+    "prefix": 0,
+    "suffix": 0
+   },
+   "confidence": 0.0,
+   "evidence": "接頭辞・接尾辞として解析された語の延べ数",
+   "status": "保留（判定不能）",
+   "topic": "接辞の付く側",
+   "value": null
+  },
+  {
+   "alternatives": {},
+   "confidence": 0.0,
+   "evidence": "意味の手がかりがなく、主語と目的語を区別できない",
+   "status": "保留（判定不能）",
+   "topic": "主語と目的語の順序",
+   "value": null
+  },
+  {
+   "alternatives": {},
+   "confidence": 0.0,
+   "evidence": "意味の手がかりがなく、主語と目的語を区別できない",
+   "status": "保留（判定不能）",
+   "topic": "形容詞と名詞の順序",
+   "value": null
+  },
+  {
+   "alternatives": {},
+   "confidence": 0.0,
+   "evidence": "合計行 0 行",
+   "status": "保留（判定不能）",
+   "topic": "数詞と名詞の順序",
+   "value": null
+  },
+  {
+   "alternatives": {},
+   "confidence": 0.0,
+   "evidence": "合計の方程式 0 本（冗長 0、棄却 0）合計行を示す標識が見つからず、対訳にも数量の手がかりがない",
+   "status": "保留（判定不能）",
+   "topic": "数詞の基数",
+   "value": null
+  }
+ ],
+ "input_warnings": [],
+ "language_id": "dorabella-1897-20261213",
+ "level": "C",
+ "lexicon": [
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "AP"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "AP"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "CS"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "CS"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "DIQEXLPMIHX"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "DIQEXLPMIHX"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "EBJBE"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "EBJBE"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "ES"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "ES"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "HAP"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "HAP"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "HDBFFBTX"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "HDBFFBTX"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "HDP"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "HDP"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "HMASFNS"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "HMASFNS"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "KWL"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "KWL"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "LP"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "LP"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "LXMIXL"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "LXMIXL"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "ME"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "ME"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "PL"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "PL"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "PM"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "PM"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "SCMASFJTP"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "SCMASFJTP"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "SE"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "SE"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "TPMIX"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "TPMIX"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "TX"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "TX"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "UP"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "UP"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "WEXM"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "WEXM"
+  },
+  {
+   "alternatives": [],
+   "candidate": null,
+   "compound": [],
+   "confidence": 0.0,
+   "count": 1,
+   "evidence": 0,
+   "forms": [
+    "WWP"
+   ],
+   "meaning": null,
+   "polysemy_candidate": false,
+   "pos": "X",
+   "reason": "意味に結びつく証拠がない",
+   "status": "undetermined",
+   "stem": "WWP"
+  }
+ ],
+ "morphology": {
+  "affixes": [],
+  "allomorph_candidates": [],
+  "compounds": 0
+ },
+ "numerals": {
+  "base": null,
+  "confidence": 0.0,
+  "equations": 0,
+  "list_documents": 0,
+  "reason": "合計行を示す標識が見つからず、対訳にも数量の手がかりがない",
+  "redundant": 0,
+  "rejected": 0,
+  "relative": null,
+  "status": "undetermined",
+  "sum_marker": null,
+  "values": {}
+ },
+ "relatedness": {},
+ "segmentation_used": "transductive",
+ "split_used": {
+  "heldout": [],
+  "status": "unspecified",
+  "train": 1
+ },
+ "structure": {
+  "adj_noun": {
+   "confidence": 0.0,
+   "n": 0,
+   "reason": "意味の手がかりがなく、主語と目的語を区別できない",
+   "value": null
+  },
+  "affix_position": {
+   "confidence": 0.0,
+   "support": {
+    "prefix": 0,
+    "suffix": 0
+   },
+   "value": null
+  },
+  "num_noun": {
+   "confidence": 0.0,
+   "n": 0,
+   "value": null
+  },
+  "numeral_base": {
+   "alternatives": {},
+   "confidence": 0.0,
+   "value": null
+  },
+  "so_order": {
+   "confidence": 0.0,
+   "n": 0,
+   "reason": "意味の手がかりがなく、主語と目的語を区別できない",
+   "value": null
+  },
+  "sum_marker": {
+   "note": "合計行を示す機能語（算術的に検証できる機能であり、実世界の意味の主張ではない）",
+   "value": null
+  },
+  "verb_candidate_position": {
+   "n": 0,
+   "note": "動詞であることの根拠はない。対訳なしでは、このクラスが動詞かどうかを確かめられない",
+   "shares": {},
+   "top": null
+  },
+  "verb_position": {
+   "alternatives": {},
+   "confidence": 0.0,
+   "n": 0,
+   "reason": "対訳による動詞の位置の証拠がない（V1）",
+   "value": null
+  }
+ },
+ "summary": {
+  "claim_threshold": 0.5,
+  "claimed": 0,
+  "stems": 22,
+  "undetermined": 22
+ },
+ "tokens": {
+  "dorabella": [
+   [
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "KWL",
+     "pos": "X",
+     "s": "KWL",
+     "stem": "KWL"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "SCMASFJTP",
+     "pos": "X",
+     "s": "SCMASFJTP",
+     "stem": "SCMASFJTP"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "HDP",
+     "pos": "X",
+     "s": "HDP",
+     "stem": "HDP"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "UP",
+     "pos": "X",
+     "s": "UP",
+     "stem": "UP"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "PM",
+     "pos": "X",
+     "s": "PM",
+     "stem": "PM"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "WWP",
+     "pos": "X",
+     "s": "WWP",
+     "stem": "WWP"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "EBJBE",
+     "pos": "X",
+     "s": "EBJBE",
+     "stem": "EBJBE"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "TX",
+     "pos": "X",
+     "s": "TX",
+     "stem": "TX"
+    }
+   ],
+   [
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "AP",
+     "pos": "X",
+     "s": "AP",
+     "stem": "AP"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "HMASFNS",
+     "pos": "X",
+     "s": "HMASFNS",
+     "stem": "HMASFNS"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "LP",
+     "pos": "X",
+     "s": "LP",
+     "stem": "LP"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "PL",
+     "pos": "X",
+     "s": "PL",
+     "stem": "PL"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "ME",
+     "pos": "X",
+     "s": "ME",
+     "stem": "ME"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "HAP",
+     "pos": "X",
+     "s": "HAP",
+     "stem": "HAP"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "TPMIX",
+     "pos": "X",
+     "s": "TPMIX",
+     "stem": "TPMIX"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "HDBFFBTX",
+     "pos": "X",
+     "s": "HDBFFBTX",
+     "stem": "HDBFFBTX"
+    }
+   ],
+   [
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "LXMIXL",
+     "pos": "X",
+     "s": "LXMIXL",
+     "stem": "LXMIXL"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "DIQEXLPMIHX",
+     "pos": "X",
+     "s": "DIQEXLPMIHX",
+     "stem": "DIQEXLPMIHX"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "ES",
+     "pos": "X",
+     "s": "ES",
+     "stem": "ES"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "WEXM",
+     "pos": "X",
+     "s": "WEXM",
+     "stem": "WEXM"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "SE",
+     "pos": "X",
+     "s": "SE",
+     "stem": "SE"
+    },
+    {
+     "concept": null,
+     "conf": 0.0,
+     "cuts": [],
+     "feats": [],
+     "norm": "CS",
+     "pos": "X",
+     "s": "CS",
+     "stem": "CS"
+    }
+   ]
+  ]
+ },
+ "variants": {
+  "merged_types": 0,
+  "rules": []
+ },
+ "verdict": {
+  "alignment_null": null,
+  "decipherable_structure": false,
+  "morphology": {
+   "affixed_token_share": 0.0,
+   "basis": "G1'（接辞と文脈の連動）、接辞 3 種以上",
+   "n_affixes": 0,
+   "present": false
+  },
+  "morphology_null": {
+   "method": "affix-context MI (G1')",
+   "n_ctrl": 199,
+   "prefix": {
+    "affixed_tokens": 0,
+    "control_mean": 0.0,
+    "p": 1.0,
+    "real": 0.0,
+    "significant": false
+   },
+   "suffix": {
+    "affixed_tokens": 0,
+    "control_mean": 0.0,
+    "p": 1.0,
+    "real": 0.0,
+    "significant": false
+   }
+  },
+  "semantic_evidence": "none",
+  "syntax": {
+   "entropy": -0.0,
+   "n_shuffle": 199,
+   "p": 1.0,
+   "present": false,
+   "reduction": 0.0,
+   "shuffled_mean": 0.0,
+   "z": 0.0
+  },
+  "text": "言語的な構造が検出されない。解読不能と判定する。"
+ }
+}

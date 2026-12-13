@@ -1,0 +1,310 @@
+{
+  "language_id": "mfa-demo-blind-sample-20261213",
+  "level": "C",
+  "has_word_boundaries": false,
+  "known": [],
+  "parallel": [],
+  "documents": [
+    {
+      "id": "page-1",
+      "meta": {
+        "source_indices": [
+          1
+        ]
+      },
+      "sentences": [
+        ""
+      ]
+    },
+    {
+      "id": "page-2",
+      "meta": {
+        "source_indices": [
+          6,
+          23,
+          24,
+          25
+        ]
+      },
+      "sentences": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-3",
+      "meta": {
+        "source_indices": [
+          13,
+          14,
+          16,
+          17
+        ]
+      },
+      "sentences": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-4",
+      "meta": {
+        "source_indices": [
+          75,
+          80
+        ]
+      },
+      "sentences": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-5",
+      "meta": {
+        "source_indices": [
+          83
+        ]
+      },
+      "sentences": [
+        ""
+      ]
+    },
+    {
+      "id": "page-6",
+      "meta": {
+        "source_indices": [
+          84,
+          85,
+          86
+        ]
+      },
+      "sentences": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-7",
+      "meta": {
+        "source_indices": [
+          88,
+          90,
+          92
+        ]
+      },
+      "sentences": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-8",
+      "meta": {
+        "source_indices": [
+          96,
+          99
+        ]
+      },
+      "sentences": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-9",
+      "meta": {
+        "source_indices": [
+          106,
+          110
+        ]
+      },
+      "sentences": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-10",
+      "meta": {
+        "source_indices": [
+          111,
+          118
+        ]
+      },
+      "sentences": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-11",
+      "meta": {
+        "source_indices": [
+          122,
+          123,
+          124,
+          125,
+          126,
+          127
+        ]
+      },
+      "sentences": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-12",
+      "meta": {
+        "source_indices": [
+          128,
+          129,
+          130,
+          131
+        ]
+      },
+      "sentences": [
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-13",
+      "meta": {
+        "source_indices": [
+          135
+        ]
+      },
+      "sentences": [
+        ""
+      ]
+    },
+    {
+      "id": "page-14",
+      "meta": {
+        "source_indices": [
+          137,
+          138,
+          139,
+          140,
+          141,
+          143,
+          144
+        ]
+      },
+      "sentences": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-15",
+      "meta": {
+        "source_indices": [
+          145,
+          146,
+          148,
+          149,
+          150,
+          151,
+          152
+        ]
+      },
+      "sentences": [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-16",
+      "meta": {
+        "source_indices": [
+          153,
+          155,
+          156
+        ]
+      },
+      "sentences": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-17",
+      "meta": {
+        "source_indices": [
+          157,
+          158
+        ]
+      },
+      "sentences": [
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-18",
+      "meta": {
+        "source_indices": [
+          166
+        ]
+      },
+      "sentences": [
+        ""
+      ]
+    },
+    {
+      "id": "page-19",
+      "meta": {
+        "source_indices": [
+          168,
+          169,
+          175
+        ]
+      },
+      "sentences": [
+        "",
+        "",
+        ""
+      ]
+    },
+    {
+      "id": "page-20",
+      "meta": {
+        "source_indices": [
+          178,
+          179
+        ]
+      },
+      "sentences": [
+        "",
+        ""
+      ]
+    }
+  ],
+  "notes": "Community-transcribed actual demo right-page text, not a generated alien language. Source: https://github.com/ztyqwq/alien-demo-dictionary/blob/main/data/app-data.json (demo build 26362212 per README). Deterministically selected first 60 occurrence_sentences with 4–30 glyph-only tokens and a non-home right_page source; grouped by first qualifying page route. Zero-based source indices retained. Anonymous one-codepoint-per-glyph relabeling in first-occurrence order. No dictionary entries, semantic keys, glyph-component data or solutions supplied. Source's extraction may deduplicate lines and includes UI/math as well as prose; extracted line boundaries not necessarily sentences."
+}

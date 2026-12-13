@@ -87,7 +87,12 @@ class NameAnchors:
             p = (max(0.0, c) + self.smoothing * pb) / (max(0.0, t) + self.smoothing)
         else:
             row = self.M.get(e)
-            p = row.get(x, 0.0) if row else 0.0
+            # Sparse rows omit zero counts, but their background prior still applies.
+            if not row:
+                return 0.0
+            p = row.get(x)
+            if p is None:
+                p = self.smoothing * pb / (self.T[e] + self.smoothing)
         return math.log((p + 1e-4) / (pb + 1e-4))
 
     def align(self, concept, word, backtrace=False, own=None):

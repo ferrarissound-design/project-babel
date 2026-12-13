@@ -366,3 +366,17 @@ def test_review_markdown_limits_after_prioritizing():
     assert "優先確認は1件" in md and "照合あり 主語・述語" in md
     assert "review#1" in md and "review#0" not in md
     assert "review#0" in render(result, max_sentences=2)
+
+
+def test_anchor_sparse_smoothing_matches_background_and_leave_one_out():
+    anchors = NameAnchors([["xxxy"]], [], smoothing=2.0)
+    anchors.M = anchors._normalise({"a": {"x": 2.0}})
+    # No letter observations should yield no evidence for or against a match.
+    assert anchors._logratio("b", "x") == 0.0
+    pb = anchors.p_sym["y"]
+    expected = math.log((2 * pb / 4 + 1e-4) / (pb + 1e-4))
+    assert anchors._logratio("a", "y") == pytest.approx(expected)
+    full = [anchors._logratio("a", sym) for sym in ("x", "y")]
+    anchors.M = anchors._normalise({"a": {"x": 2.0, "y": 1.0}})
+    own = ({("a", "y"): 1.0}, {"a": 1.0})
+    assert [anchors._logratio("a", sym, own) for sym in ("x", "y")] == pytest.approx(full)

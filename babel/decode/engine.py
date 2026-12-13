@@ -25,7 +25,7 @@ from collections import Counter, defaultdict
 from babel.decipher.morph import Morphology
 from babel.decipher.segment import unigram_segment
 
-from . import calibration, case_patterns, order_patterns
+from . import calibration, case_patterns, order_patterns, suffix_hints
 from .anchors import NameAnchors
 from .hints import supported_roles
 from .model import DEFAULTS, LACUNA, ROLES, UNKNOWN, Corpus, RoleModel
@@ -332,6 +332,12 @@ def decode(public: dict, config: dict | None = None, hypotheses: bool = True) ->
         out[key] = patterns
         out["summary"][prefix + "_candidates"] = len(patterns["predictions"])
         out["summary"][prefix + "_untranslated"] = len(patterns["untranslated"])
+    if d.cfg.get("suffix_hints"):
+        hints = suffix_hints.predict(grounded)
+        out["suffix_hints"] = hints
+        clues = hints["predictions"]
+        out["summary"]["suffix_hints"] = len(clues)
+        out["summary"]["sentences_with_suffix_hints"] = len({(h["doc"], h["sent"]) for h in clues})
     if d.cfg.get("review_anchors"):
         out["anchor_review"] = {"anchor_strength": 300, "candidates": []}
         if d.trained and d.anchors and d.anchors.posterior and reasons["below_threshold"]:

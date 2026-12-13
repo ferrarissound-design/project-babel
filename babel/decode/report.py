@@ -96,6 +96,21 @@ def render(result, max_sentences=40):
             t = rec["triple_tokens"]
             lines.append(f"- {rec['doc']}#{rec['sent']}: 主語候補 `{t['subject']}`・述語候補 `{t['predicate']}`・"
                          f"目的語候補 `{t['object']}`（{rec.get('calibrated_confidence', rec['confidence']):.2f}）")
+    if "suffix_hints" in result:
+        hints = result["suffix_hints"]
+        profile = hints["profile"]
+        rows = hints["predictions"]
+        labels = {"subject": "主語", "object": "目的語"}
+        lines += ["", f"## 語尾から見た保留文の候補（全{len(rows)}件、最大{max_sentences}件を表示）", "",
+                  "語尾と役割推定が一致した語を示します。通常回答には含めません。他の手がかりと重複する場合があります。"]
+        if profile:
+            for role, endings in profile["endings"].items():
+                lines.append(f"- {labels[role]}に多い語尾 " + "、".join(f"`{e}`" for e in endings))
+            lines += [f"- 両方の語尾が付く語幹は全体で{profile['shared_stems']}種類です。", ""]
+        else:
+            lines.append("コーパス全体で共通する語尾の組は見つかりませんでした。")
+        for h in rows[:max_sentences]:
+            lines.append(f"- {h['doc']}#{h['sent']} {labels[h['role']]}候補 `{h['token']}`@{h['position']}（語尾 `{h['ending']}`）")
     if "order_patterns" in result:
         patterns = result["order_patterns"]
         lines += ["", "## 語順と目印の探索", "", "S は主語、V は述語、O は目的語です。保留文の最有力候補も集計した仮説です。",

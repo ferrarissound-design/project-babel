@@ -70,6 +70,8 @@ python -m babel.experiments.decode_compare --phase dev --new v2=results/decode_v
 出現例の少ない文法特徴の影響を抑えて試すには `python -m babel decode corpus.json --smooth-grammar --out out/result.json` を使う。
 [候補の読み方と8言語での検証結果](docs/ROLE_HINTS.md)
 
+単語の末尾に役割の目印が付く場合は `--suffix-hints` で[語尾から主語・目的語の候補を探す](docs/SUFFIX_HINTS.md)。
+
 語順を指定せずに試すには `python -m babel decode corpus.json --discover-order --no-anchors --out out/order.json` を使う。[6通りの語順と前後の目印の探索・5言語での検証](docs/ORDER_PATTERNS.md)
 
 主語と目的語の直後にそれぞれ特有の記号が繰り返し現れる言語では、`--case-patterns --no-anchors` で[語順の追加候補](docs/CASE_PATTERNS.md)を確認できる。

@@ -56,7 +56,7 @@ def external(words, tokens, pattern, destination, method=case_patterns):
     return dict(source_sha256=sha, sentences=len(gold), with_triples=sum(bool(direct_triples(t)) for t in gold.values()), **scores)
 
 
-def evaluate(code, tag, out, method=case_patterns):
+def locked_records(code, tag):
     raw = (LOCK / tag / "dev" / f"{code}-0-0.json").read_bytes()
     locked = json.loads(raw)
     manifest = json.loads(rr.MANIFEST.read_text())
@@ -70,15 +70,24 @@ def evaluate(code, tag, out, method=case_patterns):
         triple = dict(zip(ROLES, row["selected"], strict=True)) if row["selected"] else None
         records.append(dict(doc=key[0], sent=key[1], tokens=words[key], complete_source=row["source_full"],
                             triple=triple, best_guess=row["best"]))
-    result = method.predict(records)
+    return records, words, ids, meta, hashlib.sha256(raw).hexdigest()
+
+
+def target_tokens(code, ids, meta):
     repo = next(r for r, c in rr.TARGETS if c == code)
     path, sha = rp.fetch(repo, code)
     if sha != meta["target_sha256"]:
         raise ValueError("Changed target")
     parsed = {s["sent_id"]: s for s in rp.parse(path)}
-    tokens = {k: target_view(parsed[sid])[0] for k, sid in ids.items()}
+    return {k: target_view(parsed[sid])[0] for k, sid in ids.items()}
+
+
+def evaluate(code, tag, out, method=case_patterns):
+    records, words, ids, meta, digest = locked_records(code, tag)
+    result = method.predict(records)
+    tokens = target_tokens(code, ids, meta)
     scores = lock_score(result["predictions"], tokens, out / f"{code}.json")
-    summary = dict(code=code, baseline_sha256=hashlib.sha256(raw).hexdigest(),
+    summary = dict(code=code, baseline_sha256=digest,
                    eligible=sum(r["complete_source"] for r in records),
                    baseline_claimed=sum(bool(r["triple"]) for r in records),
                    baseline_correct=sum(tuple(r["triple"].values()) in direct_triples(tokens[r["doc"], r["sent"]])

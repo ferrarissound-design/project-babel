@@ -71,6 +71,15 @@ def render(result, max_sentences=40):
         lines += ["", "## 固有名詞・借用語のアンカー", "",
                   f"記号と英字の対応 {an['symbols_mapped']} 個を学習、確度 0.5 以上の対 {an['confident_pairs']} 件。例: "
                   + "、".join(f"{e['concept']}≈`{e['token']}`（{e['p']}）" for e in an["examples"][:10])]
+    hinted = [r for r in result["sentences"] if r.get("role_hints")]
+    if hinted:
+        labels = {"subject": "主語", "verb": "動詞", "object": "目的語"}
+        sources = {"anchor": "文字対応", "lexicon": "語彙の反復"}
+        lines += ["", f"## 保留文の手がかり（{len(hinted)}文、最大{max_sentences}文を表示）", "",
+                  "各語の役割は個別の推定です。同じ節に属するか、対訳の意味と合うかは未確認です。@の後は0から数えた位置です。", ""]
+        for rec in hinted[:max_sentences]:
+            clues = [f"{labels[h['role']]}候補 `{h['token']}`@{h['position']}（{sources[h['support']]}）" for h in rec["role_hints"]]
+            lines.append(f"- {rec['doc']}#{rec['sent']} " + "、".join(clues))
     lines += ["", f"## 文ごとの結果（対訳つき、先頭 {max_sentences} 文）", "",
               "| 文 | 概念 (主/述/目) | 主語 | 述語 | 目的語 | 確信度 | 状態 |", "|---|---|---|---|---|---:|---|"]
     for rec in result["sentences"][:max_sentences]:

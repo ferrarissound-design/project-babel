@@ -27,6 +27,7 @@ from babel.decipher.segment import unigram_segment
 
 from . import calibration
 from .anchors import NameAnchors
+from .hints import supported_roles
 from .model import DEFAULTS, LACUNA, ROLES, UNKNOWN, Corpus, RoleModel
 
 VERSION = "2.0.0"
@@ -190,8 +191,9 @@ class Decoder:
             rec["evidence"] = {ROLE_NAMES[r]: v for r, v in comb["evidence"].items()}
         best = comb["best"]
         score = comb["p"]
-        if self.calibrator is not None and complete and best is not None:
-            score = calibration.predict(self.calibrator, calibration.features(rec))
+        features = calibration.features(rec) if complete and best is not None else None
+        if self.calibrator is not None and features:
+            score = calibration.predict(self.calibrator, features)
             rec["calibrated_confidence"] = round(score, 4)
         if not complete:
             rec.update(triple=None, status="undetermined", reason_code="incomplete_translation",
@@ -203,6 +205,12 @@ class Decoder:
             kind = "calibrated confidence" if "calibrated_confidence" in rec else "best triple posterior"
             rec.update(triple=None, best_guess=list(best), status="undetermined", reason_code="below_threshold",
                        reason=f"{kind} {score:.2f} below threshold {threshold}")
+            if basis == "translation":
+                rec["role_hints"] = [
+                    {"role": ("subject", "verb", "object")[i], "position": best[i], "token": sent[best[i]],
+                     "support": support, "marginal": features["svo"[i] + "_marg"]}
+                    for i, support in supported_roles(features)
+                ]
         else:
             rec.update(triple={"subject": best[0], "predicate": best[1], "object": best[2]},
                        triple_tokens={"subject": sent[best[0]], "predicate": sent[best[1]], "object": sent[best[2]]},
@@ -294,6 +302,8 @@ def decode(public: dict, config: dict | None = None, hypotheses: bool = True) ->
         "structural_hypotheses": hyp,
         "summary": {
             "translated": len(grounded),
+            "sentences_with_hints": sum(bool(r.get("role_hints")) for r in grounded),
+            "role_hints": sum(len(r.get("role_hints", [])) for r in grounded),
             "claimed": sum(r["status"] == "claimed" for r in grounded),
             "undetermined": sum(r["status"] != "claimed" for r in grounded),
             "undetermined_reasons": dict(reasons),

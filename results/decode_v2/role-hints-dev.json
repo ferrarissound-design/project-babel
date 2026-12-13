@@ -1,0 +1,170 @@
+[
+  {
+    "code": "es_pud",
+    "predictions_sha256": "bf7f15a0094668284fd2bfd643bc5865f5c9f19f96eef644a523c34476d268b1",
+    "public_sha256": "f43dea42db60937d1135f750c515db56b1fd755bc7a4378fedd565f3f4e6ad20",
+    "pending": 169,
+    "covered": 74,
+    "roles": {
+      "subject": {
+        "correct": 29,
+        "total": 34
+      },
+      "verb": {
+        "correct": 22,
+        "total": 22
+      },
+      "object": {
+        "correct": 19,
+        "total": 32
+      }
+    }
+  },
+  {
+    "code": "fr_pud",
+    "predictions_sha256": "f43b94e3b2a7fb10c4aa29e5b62558210560953f2e7e982ad2a635a607c5bc5e",
+    "public_sha256": "9c174a9af3a65d3e08ab0d05ecd952ecba653d33ac45d5cccabe374707db0d5f",
+    "pending": 176,
+    "covered": 86,
+    "roles": {
+      "subject": {
+        "correct": 33,
+        "total": 41
+      },
+      "verb": {
+        "correct": 20,
+        "total": 20
+      },
+      "object": {
+        "correct": 27,
+        "total": 37
+      }
+    }
+  },
+  {
+    "code": "it_pud",
+    "predictions_sha256": "616a6ecd2791bb1f8f7b3c2d1d063b4ca126faabac09177b4766fc2a788b607e",
+    "public_sha256": "510837c5c3227088fea382f108a453c07150e800ceb434ffee074c8729aa1866",
+    "pending": 172,
+    "covered": 82,
+    "roles": {
+      "subject": {
+        "correct": 35,
+        "total": 38
+      },
+      "verb": {
+        "correct": 28,
+        "total": 28
+      },
+      "object": {
+        "correct": 23,
+        "total": 32
+      }
+    }
+  },
+  {
+    "code": "pt_pud",
+    "predictions_sha256": "c9580b96b730eda0c20341f8233955cb42c96f032f175aca48d636f031a11616",
+    "public_sha256": "f07b7dd66075e8bebf2eaed5cc32e13e3f315942f4c2c596249ca813d86f7ef3",
+    "pending": 144,
+    "covered": 84,
+    "roles": {
+      "subject": {
+        "correct": 27,
+        "total": 32
+      },
+      "verb": {
+        "correct": 36,
+        "total": 37
+      },
+      "object": {
+        "correct": 28,
+        "total": 39
+      }
+    }
+  },
+  {
+    "code": "de_pud",
+    "predictions_sha256": "2ab548645517a8597cd7d4c64a1042f32530cdfd93691b0a82847c4d0b7000ea",
+    "public_sha256": "75c41ae915786cfcd263f3cc48cddce5ea9a917220149c33c9aa999a7512663e",
+    "pending": 194,
+    "covered": 78,
+    "roles": {
+      "subject": {
+        "correct": 53,
+        "total": 59
+      },
+      "verb": {
+        "correct": 6,
+        "total": 10
+      },
+      "object": {
+        "correct": 11,
+        "total": 16
+      }
+    }
+  },
+  {
+    "code": "sv_pud",
+    "predictions_sha256": "65376386469169a3dcd2e99eb1739003dc1af6bf367389feb0e1592ddc4d4909",
+    "public_sha256": "b555517a3a4988815d85bbb85128c905a1f1bbc19b1ae1f6232a4dc09e8cfd24",
+    "pending": 178,
+    "covered": 108,
+    "roles": {
+      "subject": {
+        "correct": 57,
+        "total": 65
+      },
+      "verb": {
+        "correct": 33,
+        "total": 33
+      },
+      "object": {
+        "correct": 23,
+        "total": 30
+      }
+    }
+  },
+  {
+    "code": "ja_pud",
+    "predictions_sha256": "e2bf1b887a9d3cbd3c1bffea11c6de9cac8411333f009c55c87a02aae11219e3",
+    "public_sha256": "666bd032886b14668a58e2f5839244a6beaacca42ff56a9cf3ab9988d0bc6f72",
+    "pending": 212,
+    "covered": 83,
+    "roles": {
+      "subject": {
+        "correct": 39,
+        "total": 53
+      },
+      "verb": {
+        "correct": 16,
+        "total": 24
+      },
+      "object": {
+        "correct": 10,
+        "total": 19
+      }
+    }
+  },
+  {
+    "code": "ru_pud",
+    "predictions_sha256": "b769b43e7e488bf5b5e7e22471e0e5b2d13d1db443c533c886bfdd27915ef7e3",
+    "public_sha256": "5a99089fade8863e8c513e1ac6934d7137b7c1974f0671800a3176bce5b52a51",
+    "pending": 205,
+    "covered": 64,
+    "roles": {
+      "subject": {
+        "correct": 41,
+        "total": 44
+      },
+      "verb": {
+        "correct": 5,
+        "total": 8
+      },
+      "object": {
+        "correct": 9,
+        "total": 15
+      }
+    }
+  }
+]

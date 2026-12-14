@@ -45,7 +45,6 @@ def evidence(initial, extra, use_repeats):
 
 def reconcile(prior, scores, winners, ready, use_repeats):
     """Only displace links contradicted on fresh lines. Resolve swaps together."""
-    owner = {b: a for a, b in prior.items()}
     history, weak = {}, set()
     for a, b in sorted(prior.items()):
         row = history[a] = {"left": a, "before": b, "after": b, "decision": "unverified"}
@@ -64,6 +63,12 @@ def reconcile(prior, scores, winners, ready, use_repeats):
                 row["decision"] = "supported"
             else:
                 row["decision"] = "blocked" if ready else "sparse_batch"
+    return apply_changes(prior, history, weak, winners, ready)
+
+
+def apply_changes(prior, history, weak, winners, ready):
+    """Resolve contested destinations atomically, without a second inference pass."""
+    owner = {b: a for a, b in prior.items()}
     if ready:
         changes = {a: winners[a]["right"] for a in weak & winners.keys()
                    if winners[a]["right"] != prior[a]
@@ -75,15 +80,24 @@ def reconcile(prior, scores, winners, ready, use_repeats):
     return list(history.values())
 
 
-def review(initial, extra, matches, *, use_repeats=True):
+def validate_prior(initial, matches):
     left, right = map(profiles, initial)
     prior = {r["left"]: r["right"] for r in matches}
     if (len(prior) != len(matches) or len(set(prior.values())) != len(prior)
             or prior.keys() - left.keys() or set(prior.values()) - right.keys()):
         raise ValueError("expected one-to-one links between known documents")
-    scores, winners, ready = evidence(initial, extra, use_repeats)
-    history = reconcile(prior, scores, winners, ready, use_repeats)
+    return left, right, prior
+
+
+def result(version, left, right, history, ready):
     rows = [{"left": h["left"], "right": h["after"]} for h in history if h["after"] is not None]
-    return {"version": "5.6", "matches": rows, "history": history, "batch_ready": ready,
+    return {"version": version, "matches": rows, "history": history, "batch_ready": ready,
             "held_left": sorted(left.keys() - {m["left"] for m in rows}),
             "held_right": sorted(right.keys() - {m["right"] for m in rows})}
+
+
+def review(initial, extra, matches, *, use_repeats=True):
+    left, right, prior = validate_prior(initial, matches)
+    scores, winners, ready = evidence(initial, extra, use_repeats)
+    history = reconcile(prior, scores, winners, ready, use_repeats)
+    return result("5.6", left, right, history, ready)

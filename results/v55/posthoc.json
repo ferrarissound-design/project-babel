@@ -1,0 +1,21 @@
+{
+  "errors": [
+    {
+      "left": "Jeremiah:20",
+      "right": "Jeremiah:16",
+      "proposed_repeat": 0.15597,
+      "expected_repeat": 0.780622
+    },
+    {
+      "left": "Jeremiah:6",
+      "right": "Isaiah:27",
+      "proposed_repeat": 0.295897,
+      "expected_repeat": 0.619549
+    }
+  ],
+  "outside_extract": {
+    "total": 27,
+    "v54_correct": 0,
+    "v55_correct": 25
+  }
+}

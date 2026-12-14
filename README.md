@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v5.5　短い文書の反復位置
+
+`python -m babel cross-language examples/v55/left.json examples/v55/right.json --recurrence --out out/pairs.json` で、各言語内の反復位置を使って保留文書を再照合する。同じ12行断片373組で v5.4 の57正解から261正解に増加。誤採用2組は残った。
+
+[照合方法と限界](docs/RECURRENCE_V55.md) · [事前登録](docs/V55_PROTOCOL.md) · [反復分布の比較](docs/chain.html#repeat)
+
 ## v4.4 対応する文書から2言語の語を照合する
 
 ```bash

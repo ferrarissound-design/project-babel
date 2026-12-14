@@ -1,0 +1,163 @@
+{
+  "summary": {
+    "paired": 12,
+    "source_only": 0,
+    "target_only": 0,
+    "source_types": 3,
+    "target_types": 3,
+    "tests": 9,
+    "matches": 3,
+    "proposed": 2,
+    "conflicts": 1
+  },
+  "matches": [
+    {
+      "source": "lu",
+      "target": "mo",
+      "shared": [
+        "d10",
+        "d11",
+        "d12",
+        "d3",
+        "d9"
+      ],
+      "source_docs": 5,
+      "target_docs": 5,
+      "dice": 1.0,
+      "runner_up": [
+        0.2,
+        0.2
+      ],
+      "adjusted_p": 0.011363636363636364,
+      "status": "conflict",
+      "source_category": "穀物",
+      "known": "金属",
+      "category": null
+    },
+    {
+      "source": "neme",
+      "target": "iro",
+      "shared": [
+        "d1",
+        "d2",
+        "d3",
+        "d4",
+        "d5"
+      ],
+      "source_docs": 5,
+      "target_docs": 5,
+      "dice": 1.0,
+      "runner_up": [
+        0.4,
+        0.4
+      ],
+      "adjusted_p": 0.011363636363636364,
+      "status": "proposed",
+      "source_category": "人名",
+      "known": null,
+      "category": "人名"
+    },
+    {
+      "source": "sava",
+      "target": "ken",
+      "shared": [
+        "d1",
+        "d2",
+        "d6",
+        "d7",
+        "d8"
+      ],
+      "source_docs": 5,
+      "target_docs": 5,
+      "dice": 1.0,
+      "runner_up": [
+        0.4,
+        0.4
+      ],
+      "adjusted_p": 0.011363636363636364,
+      "status": "proposed",
+      "source_category": "地名",
+      "known": null,
+      "category": "地名"
+    }
+  ],
+  "order": {
+    "pairs": 3,
+    "same": 2,
+    "fraction": 0.6667,
+    "examples": [
+      {
+        "doc": "d1",
+        "source": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "target": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "same": true
+      },
+      {
+        "doc": "d2",
+        "source": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "target": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "same": false
+      },
+      {
+        "doc": "d3",
+        "source": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "target": [
+          [
+            0,
+            1
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "same": true
+      }
+    ]
+  }
+}

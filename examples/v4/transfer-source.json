@@ -1,0 +1,82 @@
+{
+  "has_word_boundaries": true,
+  "categories": {
+    "neme": "人名",
+    "sava": "地名",
+    "lu": "穀物"
+  },
+  "documents": [
+    {
+      "id": "d1",
+      "sentences": [
+        "neme sava u0"
+      ]
+    },
+    {
+      "id": "d2",
+      "sentences": [
+        "neme sava u1"
+      ]
+    },
+    {
+      "id": "d3",
+      "sentences": [
+        "neme lu u2"
+      ]
+    },
+    {
+      "id": "d4",
+      "sentences": [
+        "neme u3"
+      ]
+    },
+    {
+      "id": "d5",
+      "sentences": [
+        "neme u4"
+      ]
+    },
+    {
+      "id": "d6",
+      "sentences": [
+        "sava u5"
+      ]
+    },
+    {
+      "id": "d7",
+      "sentences": [
+        "sava u6"
+      ]
+    },
+    {
+      "id": "d8",
+      "sentences": [
+        "sava u7"
+      ]
+    },
+    {
+      "id": "d9",
+      "sentences": [
+        "lu u8"
+      ]
+    },
+    {
+      "id": "d10",
+      "sentences": [
+        "lu u9"
+      ]
+    },
+    {
+      "id": "d11",
+      "sentences": [
+        "lu u10"
+      ]
+    },
+    {
+      "id": "d12",
+      "sentences": [
+        "lu u11"
+      ]
+    }
+  ]
+}

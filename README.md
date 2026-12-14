@@ -45,6 +45,14 @@ tests/              テスト
 
 コアの解読器は Python 標準ライブラリのみで動く（外部API・LLM不要）。オプションの画像解析のみ OpenCV/NumPy をローカルにインストールする。
 
+## v4.4 対応する文書から2言語の語を照合する
+
+```bash
+python -m babel transfer examples/v4/transfer-source.json examples/v4/transfer-target.json --out out/transfer.json
+```
+
+同じ内容の文書に共通のIDを付けて、語順の比較と分類候補の提示を行う。[入力条件と14言語の検証結果](docs/TRANSFER_V44.md) · [照合例](examples/v4/transfer-report.md)
+
 ## v4.3 新しい文書で分類仮説を再検証する
 
 ```bash

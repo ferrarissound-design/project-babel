@@ -1,0 +1,392 @@
+{
+  "phase": "dev",
+  "source": "es_pud",
+  "source_sha256": "4c143cbf4ea9debebc94659a1fcee516e0de2ceba342ac943df3582f333f56de",
+  "split_sha256": "3e3d1b92477e6e0942d2e758936200696933fd57bb9502d76047efc7e1df2d3e",
+  "by_prediction": {
+    "ADJ": {
+      "evaluated": 38,
+      "right": 34
+    },
+    "ADP": {
+      "evaluated": 11,
+      "right": 11
+    },
+    "ADV": {
+      "evaluated": 41,
+      "right": 30
+    },
+    "AUX": {
+      "evaluated": 4,
+      "right": 4
+    },
+    "CCONJ": {
+      "evaluated": 19,
+      "right": 19
+    },
+    "DET": {
+      "evaluated": 13,
+      "right": 8
+    },
+    "NOUN": {
+      "evaluated": 409,
+      "right": 391
+    },
+    "NUM": {
+      "evaluated": 31,
+      "right": 31
+    },
+    "PRON": {
+      "evaluated": 6,
+      "right": 6
+    },
+    "PROPN": {
+      "evaluated": 50,
+      "right": 48
+    },
+    "SCONJ": {
+      "evaluated": 2,
+      "right": 1
+    },
+    "VERB": {
+      "evaluated": 29,
+      "right": 27
+    }
+  },
+  "languages": {
+    "fr_pud": {
+      "target_sha256": "d305b524a3f14c5f7e397ab0e2e3dca351acf5bb2f4233d721040cf4b28fc03c",
+      "paired": 277,
+      "counts": {
+        "target_types": 602,
+        "eligible_tagged": 507,
+        "matches": 72,
+        "proposed": 64,
+        "evaluated": 60,
+        "majority": 44,
+        "right": 58,
+        "control_matches": 0,
+        "order_pairs": 178,
+        "same_order": 163
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "it_pud": {
+      "target_sha256": "83ac796fe2b1b0a8c2578f666734caad0551fbfec879530c848d388042434193",
+      "paired": 277,
+      "counts": {
+        "target_types": 621,
+        "eligible_tagged": 454,
+        "matches": 101,
+        "proposed": 88,
+        "evaluated": 63,
+        "majority": 42,
+        "right": 59,
+        "control_matches": 0,
+        "order_pairs": 429,
+        "same_order": 413
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "pt_pud": {
+      "target_sha256": "6fb673563b068c0693144aba16c9406f8672ef9d6a7703d8ccf71a44a07df937",
+      "paired": 277,
+      "counts": {
+        "target_types": 583,
+        "eligible_tagged": 473,
+        "matches": 143,
+        "proposed": 118,
+        "evaluated": 106,
+        "majority": 63,
+        "right": 103,
+        "control_matches": 0,
+        "order_pairs": 1181,
+        "same_order": 1144
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "de_pud": {
+      "target_sha256": "51e16418c8ca5ff9d14d457eb67f6f051280e7766b3cecc556479d0e42cd73bc",
+      "paired": 277,
+      "counts": {
+        "target_types": 526,
+        "eligible_tagged": 428,
+        "matches": 44,
+        "proposed": 39,
+        "evaluated": 37,
+        "majority": 24,
+        "right": 35,
+        "control_matches": 0,
+        "order_pairs": 79,
+        "same_order": 76
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "sv_pud": {
+      "target_sha256": "f9079f08df9bace43411df712bd3823b2578a0a83ec841acda48163fd1b295ef",
+      "paired": 277,
+      "counts": {
+        "target_types": 499,
+        "eligible_tagged": 414,
+        "matches": 49,
+        "proposed": 45,
+        "evaluated": 43,
+        "majority": 22,
+        "right": 41,
+        "control_matches": 0,
+        "order_pairs": 115,
+        "same_order": 111
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ja_pud": {
+      "target_sha256": "a764cab064e087b7cbb4072a8fcf29a12a8dfc131a85858af67ef62078f3d5c4",
+      "paired": 277,
+      "counts": {
+        "target_types": 705,
+        "eligible_tagged": 550,
+        "matches": 32,
+        "proposed": 29,
+        "evaluated": 27,
+        "majority": 21,
+        "right": 24,
+        "control_matches": 0,
+        "order_pairs": 20,
+        "same_order": 12
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ru_pud": {
+      "target_sha256": "b2c116faa1295dbfee6461c9d2c6911257eed01e2d688f7d74113f7a53f696c6",
+      "paired": 277,
+      "counts": {
+        "target_types": 507,
+        "eligible_tagged": 466,
+        "matches": 23,
+        "proposed": 20,
+        "evaluated": 17,
+        "majority": 10,
+        "right": 16,
+        "control_matches": 0,
+        "order_pairs": 37,
+        "same_order": 34
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "cs_pud": {
+      "target_sha256": "ab49b9101bb00caf1f75ecb22e83f4ce1deffad4ca9e7200fc82ac5ed238a604",
+      "paired": 277,
+      "counts": {
+        "target_types": 479,
+        "eligible_tagged": 458,
+        "matches": 21,
+        "proposed": 21,
+        "evaluated": 21,
+        "majority": 12,
+        "right": 17,
+        "control_matches": 0,
+        "order_pairs": 13,
+        "same_order": 12
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "id_pud": {
+      "target_sha256": "894e0b56b19db2f19e0b30f1f0880eb79df76d6673430c1d99ffaa836e893948",
+      "paired": 277,
+      "counts": {
+        "target_types": 695,
+        "eligible_tagged": 580,
+        "matches": 69,
+        "proposed": 61,
+        "evaluated": 47,
+        "majority": 24,
+        "right": 38,
+        "control_matches": 0,
+        "order_pairs": 166,
+        "same_order": 161
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "gl_pud": {
+      "target_sha256": "8bff656d8aac12dcb77a155b4e0647981dcd001be57a3e71ca6185bdd287b0fa",
+      "paired": 277,
+      "counts": {
+        "target_types": 586,
+        "eligible_tagged": 483,
+        "matches": 216,
+        "proposed": 172,
+        "evaluated": 146,
+        "majority": 87,
+        "right": 143,
+        "control_matches": 0,
+        "order_pairs": 2658,
+        "same_order": 2610
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fi_pud": {
+      "target_sha256": "182e44bf2199b8644383767c84781bc3844542a0828cbe4077dd78b09a8c7808",
+      "paired": 277,
+      "counts": {
+        "target_types": 395,
+        "eligible_tagged": 354,
+        "matches": 17,
+        "proposed": 14,
+        "evaluated": 12,
+        "majority": 2,
+        "right": 10,
+        "control_matches": 0,
+        "order_pairs": 10,
+        "same_order": 10
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "hi_pud": {
+      "target_sha256": "cca405c5e008e1245fc4b4e89b5d8c0c04fc95e84341a7a9957bf277daae173d",
+      "paired": 277,
+      "counts": {
+        "target_types": 751,
+        "eligible_tagged": 615,
+        "matches": 58,
+        "proposed": 53,
+        "evaluated": 48,
+        "majority": 32,
+        "right": 44,
+        "control_matches": 0,
+        "order_pairs": 136,
+        "same_order": 108
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ko_pud": {
+      "target_sha256": "662fcdaf236a223699b410c812ca66e3e69c380c078ae552a88f207ba240981c",
+      "paired": 277,
+      "counts": {
+        "target_types": 478,
+        "eligible_tagged": 403,
+        "matches": 8,
+        "proposed": 6,
+        "evaluated": 6,
+        "majority": 3,
+        "right": 3,
+        "control_matches": 0,
+        "order_pairs": 2,
+        "same_order": 1
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "tr_pud": {
+      "target_sha256": "0af8fcc0debeca30ba7ebeeb206bf225ea8a64333414297cf7a505a79d657ab1",
+      "paired": 277,
+      "counts": {
+        "target_types": 530,
+        "eligible_tagged": 457,
+        "matches": 25,
+        "proposed": 22,
+        "evaluated": 20,
+        "majority": 11,
+        "right": 19,
+        "control_matches": 0,
+        "order_pairs": 17,
+        "same_order": 12
+      },
+      "controls": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "total": {
+    "target_types": 7957,
+    "eligible_tagged": 6642,
+    "matches": 878,
+    "proposed": 752,
+    "evaluated": 653,
+    "majority": 397,
+    "right": 610,
+    "control_matches": 0,
+    "order_pairs": 5041,
+    "same_order": 4867
+  }
+}

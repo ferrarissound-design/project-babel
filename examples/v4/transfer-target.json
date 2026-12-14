@@ -1,0 +1,80 @@
+{
+  "has_word_boundaries": true,
+  "categories": {
+    "mo": "金属"
+  },
+  "documents": [
+    {
+      "id": "d1",
+      "sentences": [
+        "iro ken z0"
+      ]
+    },
+    {
+      "id": "d2",
+      "sentences": [
+        "ken iro z1"
+      ]
+    },
+    {
+      "id": "d3",
+      "sentences": [
+        "iro mo z2"
+      ]
+    },
+    {
+      "id": "d4",
+      "sentences": [
+        "iro z3"
+      ]
+    },
+    {
+      "id": "d5",
+      "sentences": [
+        "iro z4"
+      ]
+    },
+    {
+      "id": "d6",
+      "sentences": [
+        "ken z5"
+      ]
+    },
+    {
+      "id": "d7",
+      "sentences": [
+        "ken z6"
+      ]
+    },
+    {
+      "id": "d8",
+      "sentences": [
+        "ken z7"
+      ]
+    },
+    {
+      "id": "d9",
+      "sentences": [
+        "mo z8"
+      ]
+    },
+    {
+      "id": "d10",
+      "sentences": [
+        "mo z9"
+      ]
+    },
+    {
+      "id": "d11",
+      "sentences": [
+        "mo z10"
+      ]
+    },
+    {
+      "id": "d12",
+      "sentences": [
+        "mo z11"
+      ]
+    }
+  ]
+}

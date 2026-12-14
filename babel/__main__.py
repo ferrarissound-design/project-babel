@@ -19,6 +19,10 @@ def main(argv=None):
     d = sub.add_parser("decipher", help="public コーパスだけを読んで予測 JSON を書く")
     d.add_argument("public")
     d.add_argument("--out", required=True)
+    transfer_cmd = sub.add_parser("transfer", help="共通の文書IDを手がかりに2言語の語形を照合し分類候補を出す")
+    transfer_cmd.add_argument("reference", help="既知の分類がある言語の JSON")
+    transfer_cmd.add_argument("public", help="調査する言語の JSON")
+    transfer_cmd.add_argument("--out", required=True)
     review_cmd = sub.add_parser("review", help="先頭の文書で分類規則を固定し、続く文書で仮説を再検証")
     review_cmd.add_argument("public")
     review_cmd.add_argument("--after", type=int, required=True, help="規則の作成に使う先頭の文書数")
@@ -150,14 +154,20 @@ def main(argv=None):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(pred, ensure_ascii=False), encoding="utf-8")
         print(json.dumps({"verdict": pred["verdict"]["text"], **pred["summary"]}, ensure_ascii=False))
-    elif a.cmd in ("discover", "restore", "review"):
+    elif a.cmd in ("discover", "restore", "review", "transfer"):
         out = Path(a.out)
         source = Path(a.public)
-        if out.suffix != ".json" or source.resolve() in (out.resolve(), out.with_suffix(".md").resolve()):
+        inputs = {source.resolve()}
+        if a.cmd == "transfer":
+            inputs.add(Path(a.reference).resolve())
+        if out.suffix != ".json" or inputs.intersection((out.resolve(), out.with_suffix(".md").resolve())):
             ap.error("入力と異なる .json を出力先に指定してください")
         try:
             public = json.loads(source.read_text(encoding="utf-8"))
-            if a.cmd == "review":
+            if a.cmd == "transfer":
+                from babel.transfer import render, transfer
+                res = transfer(json.loads(Path(a.reference).read_text(encoding="utf-8")), public)
+            elif a.cmd == "review":
                 from babel.review import render, review
                 res = review(public, a.after, checked_only=a.checked_only)
             elif a.cmd == "discover":

@@ -1,0 +1,38 @@
+header,main{max-width:1080px}
+a{color:var(--accent)}
+header>a{font-size:.85rem}
+header .eyebrow{margin-top:26px}
+h1{font-size:clamp(24px,4vw,36px)}
+h2{margin-top:8px}
+button,input,select,.upload{color:var(--ink);font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:9px 12px;min-height:44px;max-width:100%}
+button,select,.upload,summary{cursor:pointer}
+button:hover,.upload:hover{border-color:var(--accent)}
+input{min-width:0}
+.tools,.filters,.flow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tools{align-items:flex-end}
+.tools a{align-self:center;margin-left:auto}
+label{display:grid;gap:4px;font-size:14px}
+.upload{display:block;position:relative}
+.upload:focus-within{outline:2px solid var(--accent)}
+.upload input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.columns{display:grid;grid-template-columns:minmax(260px,32%) minmax(0,1fr);gap:16px;align-items:start}
+#stats{grid-template-columns:repeat(4,1fr);gap:8px}
+.card{margin:0 0 12px;overflow-wrap:anywhere}
+.stat b{color:var(--accent)}
+.filters input{flex:1}
+#list{max-height:600px;overflow-y:auto;margin:10px 0}
+#list button{width:100%;text-align:left;margin-bottom:5px;display:grid;gap:2px;overflow-wrap:anywhere}
+#list button[aria-pressed=true]{border-color:var(--accent);box-shadow:inset 4px 0 var(--accent)}
+#detail{scroll-margin-top:10px}
+.flow{padding:16px 0;justify-content:center;background:var(--bg);border-radius:10px;flex-direction:column}
+.flow button{overflow-wrap:anywhere}
+.flow b{max-width:95%;background:var(--accent);color:var(--bg);padding:8px 14px;border-radius:8px}
+#bench{border-top:2px solid var(--line);padding:28px 0 60px;margin-top:30px}
+#comparison{margin-top:18px}
+.bar{display:flex;height:13px;overflow:hidden;border-radius:5px;background:var(--bar);margin:6px 0}
+.bar i:first-child{background:var(--ok)}
+.bar i:last-child{background:var(--bad)}
+details{padding:6px 0}
+pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
+#detail pre,#structure pre{max-height:320px;overflow:auto;background:var(--bg);padding:10px}
+@media(max-width:700px){.columns{display:block}#list{max-height:225px}#stats{grid-template-columns:repeat(2,1fr)}.tools a{margin-left:0}label{max-width:100%}.stat{margin:0}.grid{margin-bottom:10px}select,input{font-size:16px}}

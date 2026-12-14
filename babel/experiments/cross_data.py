@@ -64,9 +64,9 @@ def prepare(phase):
         (folder / f"{case}-key.json").write_text(json.dumps({"input": digest(inputs), "gold": gold}))
 
 
-def save(phase, name, value):
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    path = OUTPUT / f"{phase}-{name}.json"
+def save(phase, name, value, *, output=OUTPUT):
+    output.mkdir(parents=True, exist_ok=True)
+    path = output / f"{phase}-{name}.json"
     text = json.dumps(value, separators=(",", ":"), sort_keys=True) + "\n"
     if phase == "final" and path.exists() and path.read_text() != text:
         raise ValueError("changed final file")

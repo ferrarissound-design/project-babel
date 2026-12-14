@@ -30,25 +30,33 @@ def corpus(docs):
     return {"has_word_boundaries": True, "documents": [{"id": k, "sentences": docs[k]} for k in sorted(docs)]}
 
 
+def verified_books(info, cache=CACHE):
+    cache.mkdir(parents=True, exist_ok=True)
+    file = cache / info["url"].split("/")[-1]
+    if not file.exists():
+        with urllib.request.urlopen(info["url"], timeout=120) as r:
+            file.write_bytes(r.read())
+    if hashlib.sha256(file.read_bytes()).hexdigest() != info["sha256"]:
+        raise ValueError("input hash mismatch")
+    return json.loads(file.read_bytes())["books"]
+
+
+def verse_words(verse):
+    line = unicodedata.normalize("NFC", verse["text"]).casefold().replace("æ", "ae").replace("œ", "oe")
+    return re.findall(r"[^\W\d_]+", line)
+
+
 def latin(final, *, books=None):
     meta = json.loads((RESULTS / "latin-meta.json").read_text())
     def read(info, encode):
-        CACHE.mkdir(parents=True, exist_ok=True)
-        file = CACHE / info["url"].split("/")[-1]
-        if not file.exists():
-            with urllib.request.urlopen(info["url"], timeout=120) as r:
-                file.write_bytes(r.read())
-        if hashlib.sha256(file.read_bytes()).hexdigest() != info["sha256"]:
-            raise ValueError("input hash mismatch")
         docs = {}
-        for book in json.loads(file.read_bytes())["books"]:
+        for book in verified_books(info):
             if book["book"] not in (books if books is not None else BOOKS if final else meta["books"]):
                 continue
             for ch in book["chapters"]:
                 rows = []
                 for verse in ch["verses"]:
-                    line = unicodedata.normalize("NFC", verse["text"]).casefold().replace("æ", "ae").replace("œ", "oe")
-                    words = re.findall(r"[^\W\d_]+", line)
+                    words = verse_words(verse)
                     if words:
                         rows.append([cipher(w) for w in words] if encode else words)
                 docs[f"{book['book']}:{ch['chapter']}"] = rows

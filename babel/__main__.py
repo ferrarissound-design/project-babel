@@ -23,6 +23,7 @@ def main(argv=None):
     chain_cmd.add_argument("public")
     chain_cmd.add_argument("--reference", help="文書IDが対応する参照側 JSON")
     chain_cmd.add_argument("--previous", help="比較する前回の知識 JSON")
+    chain_cmd.add_argument("--witnesses", help="試験対象とは別の同言語の校合資料 JSON。原綴りを保ち別版の候補を注記")
     chain_cmd.add_argument("--contrast", action="store_true", help="v5.1 文書群ごとの偶然の重なりと競合の差を検査")
     chain_cmd.add_argument("--out", required=True)
     transfer_cmd = sub.add_parser("transfer", help="共通の文書IDを手がかりに2言語の語形を照合し分類候補を出す")
@@ -170,7 +171,7 @@ def main(argv=None):
                 ap.error("入力と履歴を上書きしない出力先を指定してください")
             return json.loads(Path(path).read_text(encoding="utf-8"))
         try:
-            res = run(load(a.public), load(a.reference), load(a.previous), contrast=a.contrast)
+            res = run(load(a.public), load(a.reference), load(a.previous), contrast=a.contrast, witnesses=load(a.witnesses))
         except ValueError as error:
             ap.error(str(error))
         out.parent.mkdir(parents=True, exist_ok=True)

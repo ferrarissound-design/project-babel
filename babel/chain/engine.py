@@ -222,7 +222,7 @@ def history(nodes, previous):
     return revision
 
 
-def run(public, reference=None, previous=None, *, contrast=False):
+def run(public, reference=None, previous=None, *, contrast=False, witnesses=None):
     original = public
     if reference is None and public.get("parallel") and public.get("has_word_boundaries"):
         reference, public = from_clues(public)
@@ -238,6 +238,9 @@ def run(public, reference=None, previous=None, *, contrast=False):
         from .contrast import audit
         blocks = {d["id"]: d.get("block") for d in public["documents"]}
         extra["contrast"] = audit(nodes, check, blocks)
+    if witnesses is not None:
+        from .witness import annotate
+        extra["spelling"] = annotate(original, witnesses)
     nodes.extend(grammar(nodes, dst, b, train))
     for w, rule in sorted(numeric.items()):
         if rule["status"] == "given":
@@ -258,6 +261,7 @@ def run(public, reference=None, previous=None, *, contrast=False):
     if not reference and not public.get("opaque"):
         observations["local"] = discover({**public, **corpus(dst, dst)})
     dictionary = {n["word"]: n["meaning"] for n in nodes if n["kind"] == "lexical" and n["state"] in ACTIVE}
-    return {**extra, "version": "5.1" if contrast else "5.0", "revision": revision, "dictionary": dictionary, "nodes": nodes,
+    version = "5.2" if witnesses is not None else "5.1" if contrast else "5.0"
+    return {**extra, "version": version, "revision": revision, "dictionary": dictionary, "nodes": nodes,
             "summary": dict(Counter(n["state"] for n in nodes)), "numbers": numeric, "structure": observations,
             "inputs": {"train": sorted(train), "check": sorted(check), "excluded": excluded, "segmented": unseg}}

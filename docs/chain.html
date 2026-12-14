@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#realign">行ずれの復元 ↓</a>
 <a href="#witness">別版との一致率 ↓</a>
 <a href="#contrast">文書対応の検査 ↓</a>
 <a href="#bench">性能比較 ↓</a>
@@ -56,6 +57,20 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="realign">
+<p class="eyebrow">v5.3　 /　 文書の対応と行ずれ</p>
+<h2>番号を使わず、どこまで写しを照合できるか</h2>
+<p>同じ本文を換字し、文書順を変えた写しを作りました。複合ノイズでは行の欠落・分割・結合・隣り合う行の交換に加え、各語を8%の確率で隠しています。</p>
+<div class="tools">
+<label>試験資料<select id="alignPhase"><option value="final">最終 · 4書</option><option value="dev">開発 · 3書</option></select></label>
+<label>条件<select id="alignCase"><option value="noisy">複合ノイズ</option><option value="clean">通常</option><option value="random">無作為な記号列</option></select></label>
+</div>
+<div id="alignReport" aria-live="polite"></div>
+<h3>実際の別版で見つかった節番号のずれ</h3>
+<p>テサロニケの信徒への手紙二・第2章。原資料と別版で節がどう対応するかを示します。上の正解付き試験とは別の観察です。</p>
+<div class="card" id="alignExample"></div>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/REALIGN_V53.md">実験の条件・使い方を読む →</a>
+</section>
 <section id="witness">
 <p class="eyebrow">v5.2　 /　 異綴りと文字欠損</p>
 <h2>別の章で確認した綴りは再現したか</h2>

@@ -245,3 +245,47 @@ fetch("data/chain-witness-metrics.json").then(r=>r.json()).then(data=>{
   $("copyPhase").onchange=()=>copyReport(data);
   copyReport(data);
 }).catch(()=>{$("copyReport").textContent="集計を読み込めませんでした"});
+
+function alignReport(data){
+  const box=$("alignReport"),result=data[$("alignPhase").value][$("alignCase").value];
+  const names={join:"結合",split:"分割",swap:"隣接交換",same:"1対1"};
+  box.replaceChildren();
+  for(const [key,title] of [["v53","v5.3　記号列で照合"],["known","正しい文書が既知 · 同じ行番号"],["position","文書順と行番号のみ"]]){
+    const arm=result[key];
+    if(!arm)continue;
+    const card=add(box,"div",null,"card");
+    add(card,"strong",title);
+    for(const [field,label] of [["docs","文書"],["lines","行"]]){
+      const m=arm[field];
+      add(card,"div",label+"　正解 "+m.correct+"　誤採用 "+m.wrong+"　未回収 "+m.missed);
+    }
+    if(arm.lines.recall==null){
+      add(card,"p","対応する原文がないため、採用したものはすべて誤検出です。","muted");
+      continue;
+    }
+    const m=arm.lines;
+    add(card,"p","行の適中率 "+pct(m.precision)+"　再現率 "+pct(m.recall)+"　F1 "+m.f1.toFixed(4));
+    if(key==="v53")for(const [kind,row] of Object.entries(arm.by_kind)){
+      add(card,"div",names[kind]+"　"+row.hits+" / "+row.total+" 組を回収","muted");
+    }
+  }
+}
+function showAlignment(edition){
+  const box=$("alignExample");
+  box.replaceChildren();
+  function row(labels,changed){
+    const line=add(box,"div",null,changed?"linkrow changed":"linkrow");
+    for(const text of labels)add(line,"span",text);
+  }
+  row(["原資料","","別版","類似度"]);
+  for(const link of edition.example){
+    const left=link.left.join("・"),right=link.right.join("・");
+    row([left,"→",right,pct(link.dice)],left!==right);
+  }
+  add(box,"p","色付きの行は節番号が変わった箇所です。類似度は共通する語の並びから求めた値で、正解の確率を表しません。","muted");
+}
+fetch("data/realign.json").then(r=>r.json()).then(data=>{
+  $("alignPhase").onchange=$("alignCase").onchange=()=>alignReport(data);
+  alignReport(data);
+  showAlignment(data.editions);
+}).catch(()=>{$("alignReport").textContent="集計を読み込めませんでした"});

@@ -23,10 +23,10 @@ ENCODE = str.maketrans(string.ascii_lowercase, ALPHABET)
 DECODE = str.maketrans(ALPHABET, string.ascii_lowercase)
 
 
-def verses(names, other=False):
+def verses(names, other=False, *, book_names=NAMES):
     meta = json.loads((RESULTS / "latin-meta.json").read_text())
     books = verified_books(EDITION, ROOT / ".cache/v52") if other else verified_books(meta["latin"])
-    select = {NAMES[n] if other else n: n for n in names}
+    select = {book_names[n] if other else n: n for n in names}
     lookup = {}
     seen = set()
     for book in books:

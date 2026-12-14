@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#withdrawal">代替候補なしの撤回 ↓</a>
 <a href="#short">短い続きで再検査 ↓</a>
 <a href="#recheck">採用後の再検査 ↓</a>
 <a href="#repeat">短文の反復位置 ↓</a>
@@ -61,6 +62,25 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="withdrawal">
+<p class="eyebrow">v5.8　 /　 代替候補なしの撤回</p>
+<h2>正しい相手が見つからなくても、誤った組を外せるか</h2>
+<p>後続の最大6行を調べ、長さの差が最大の1行を除いても食い違いが続くか確かめます。撤回した組は保留に戻し、正解には数えません。</p>
+<div id="withdrawSummary" class="note"></div>
+<div class="tools">
+<label>資料<select id="withdrawPhase"><option value="nl-sv">最終 · オランダ語 / スウェーデン語</option><option value="mi-pl">最終 · マオリ語 / ポーランド語</option><option value="ja-es">参考 · 日本語 / スペイン語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+<label>条件<select id="withdrawCase"><option value="absent">人工試験 · 相手を除去</option><option value="full">両側に全章あり</option><option value="partial">左右で異なる20%を除去</option><option value="damage">後続の1行を破損</option><option value="shuffle1">行順を崩す · 1</option><option value="shuffle2">行順を崩す · 2</option><option value="shuffle3">行順を崩す · 3</option><option value="missing">後続資料なし</option><option value="replay">初回の6行を再提示</option></select></label>
+</div>
+<div id="withdrawReport" aria-live="polite"></div>
+<div class="card" id="withdrawPanel" hidden>
+<h3>撤回と保持の根拠</h3>
+<label>対象の組<select id="withdrawPair"></select></label>
+<div id="withdrawEvidence" aria-live="polite"></div>
+<p class="muted">v5.7 の全誤答、v5.8 の全追加撤回、平均差だけで失った正解から最大2件を表示。正解表は予測を保存した後に照合しました。</p>
+</div>
+<p class="muted">適中率の分母は回答数、再現率の分母は両側に残る正しい組の数です。片側だけの文書は正しい組に含めず、相手を誤って選んだ場合は誤答になります。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/WITHDRAWAL_V58.md">実験条件と失敗例を読む →</a>
+</section>
 <section id="short">
 <p class="eyebrow">v5.7　 /　 短い続きで再検査</p>
 <h2>あと数行で、取り違えに気づけるか</h2>
@@ -191,4 +211,5 @@
 <script src="recurrence.js"></script>
 <script src="recheck.js"></script>
 <script src="short-review.js"></script>
+<script src="withdrawal.js"></script>
 </html>

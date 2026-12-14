@@ -41,6 +41,9 @@ function selectNode(n,scroll=false) {
     add(box,"p","片側 p 値 "+c.p.toPrecision(3)+"（個別・未補正）　類似度 "+c.score+(c.margin!=null?"　競合との差 "+c.margin:""));
     add(box,"p","再判定前　"+states[c.prior_state]+" · "+(reasons[c.prior_reason]||c.prior_reason),"muted");
   }
+  if(n.kind==="lexical" && db.spelling?.notes.some(item=>item.word===n.word)){
+    add(box,"button","この語の別版候補と反証を見る ↑").onclick=()=>openReadings(n.word);
+  }
   add(box,"h3","依存関係　上流から下流へ");
   const flow=add(box,"div",null,"flow");
   const parents=db.nodes.filter(x=>n.depends.includes(x.id));
@@ -86,12 +89,21 @@ function list(){
   selectNode(rows.includes(active)?active:rows[0]);
 }
 function display(data){
-  if(!["5.0","5.1"].includes(data.version)||!Array.isArray(data.nodes)||!data.inputs||!data.structure) throw Error("v5.0 または v5.1 の知識 JSON が必要です");
+  if(!["5.0","5.1","5.2"].includes(data.version)||!Array.isArray(data.nodes)||!data.inputs||!data.structure) throw Error("v5.0〜5.2 の知識 JSON が必要です");
   db=data;
   $("search").value=$("filter").value="";
   $("message").textContent="第"+db.revision+"版　発見 "+db.inputs.train.length+" 文書 ／ 検証 "+db.inputs.check.length+" 文書";
   if(db.contrast) $("message").textContent+="　v5.1 · "+db.contrast.blocks+" 群 ／ 初期候補 "+db.contrast.root_tests+" 件 · "+(db.contrast.signal?"対応の証拠あり":"対応の証拠不足");
   if($("dataset").value==="wrong") $("message").textContent+="　対照試験のため採用語はすべて誤検出です。";
+  $("readings").hidden=!db.spelling;
+  $("readings").open=false;
+  if(db.spelling){
+    const total=Object.keys(db.spelling.proposals).length;
+    $("message").textContent+="　別版の注記 "+total+" 語形";
+    $("readingCount").textContent="異綴りの証拠　注記 "+total+" ／ 保留 "+(db.spelling.notes.length-total);
+    $("readingFilter").value="all";
+    readingOptions();
+  }
   $("stats").replaceChildren();
   for(const [label,n] of [["採用中の語",Object.keys(db.dictionary).length],["仮説",db.nodes.length],["未検証・保留",(db.summary.untested||0)+(db.summary.held||0)],["撤回",db.summary.withdrawn||0]]){
     const tile=add($("stats"),"div",null,"stat card");
@@ -105,11 +117,11 @@ function display(data){
   detailJSON($("structure"),"除外した文書",db.inputs.excluded);
   list();
 }
-async function load(local){
+async function load(local,showNotes=false){
   const ticket=++request;
   try {
     const data=local?JSON.parse(await local.text()):await (await fetch("data/chain-"+$("dataset").value+".json")).json();
-    if(ticket===request)display(data);
+    if(ticket===request){display(data);if(showNotes)openReadings()}
   } catch(err){$("message").textContent="読み込み失敗　"+err.message}
 }
 $("dataset").onchange=()=>load();
@@ -170,3 +182,66 @@ fetch("data/chain-contrast-metrics.json").then(r=>r.json()).then(data=>{
   $("contrastPhase").onchange=$("contrastField").onchange=()=>contrastStudy(data);
   contrastStudy(data);
 }).catch(()=>{$("contrastResults").textContent="集計を読み込めませんでした"});
+
+function readingProof(){
+  const box=$("readingProof"), key=$("readingSelect").value;
+  box.replaceChildren();
+  if(!key){add(box,"p","該当する綴りの候補はありません。");return}
+  const note=db.spelling.notes[Number(key)];
+  const message={replicated:"別の章で再現",conflict:"別の読みも存在",sparse:"再確認できた章が不足",isolated:"同じ文字の変化を示す他の語が不足"};
+  add(box,"h3",note.word+" → "+note.reading);
+  add(box,"p",(note.reason==="replicated"?"注記":"保留")+" · "+message[note.reason]+"　／　"+note.edit.map(x=>x||"∅").join(" → "));
+  add(box,"p","発見 "+note.training.length+" 章　支持 "+note.support.length+" 章　反証 "+note.against.length+" 件");
+  if(note.peers.length) add(box,"p","同じ変化が見られた語の例　"+note.peers.join("、"));
+  detailJSON(box,"発見・支持・反証の出典（行と位置は0から）",{発見:note.training,支持:note.support,反証:note.against});
+}
+function readingOptions(word){
+  const picker=$("readingSelect"), filter=$("readingFilter").value;
+  picker.replaceChildren();
+  db.spelling.notes.forEach((n,i)=>{
+    const accepted=n.reason==="replicated";
+    if(filter==="all"||(filter==="accepted")===accepted){
+      const option=add(picker,"option",n.word+" → "+n.reading+" · "+(accepted?"注記":"保留"));
+      option.value=String(i);
+      if(word===n.word) option.selected=true;
+    }
+  });
+  picker.disabled=!picker.options.length;
+  readingProof();
+}
+function openReadings(word){
+  $("readings").open=true;
+  $("readingFilter").value=word?"all":"accepted";
+  readingOptions(word);
+  $("readings").scrollIntoView({block:"start"});
+}
+$("readingFilter").onchange=()=>readingOptions();
+$("readingSelect").onchange=readingProof;
+$("openReadings").onclick=()=>{
+  $("dataset").value="witness-"+$("copyPhase").value;
+  load(null,true);
+};
+function copyReport(data){
+  const box=$("copyReport"), result=data[$("copyPhase").value];
+  const r=result.spelling.copy;
+  box.replaceChildren();
+  const card=add(box,"div",null,"card");
+  add(card,"strong","別版との一致率　"+pct(result.raw.copy.agreement)+" → "+pct(r.agreement));
+  add(card,"p",result.documents+" 章 ／ 採点 "+r.tokens.toLocaleString("ja-JP")+" 語 ／ 除外 "+r.excluded_lines+" 節（原資料 "+r.excluded_tokens+" 語）");
+  add(card,"div","変更 "+r.changed+" 箇所のうち改善 "+r.improved+"　悪化 "+r.damaged+"　変更後も不一致 "+r.still_wrong);
+  add(card,"div","元の不一致 "+r.different+" 箇所のうち解消 "+pct(r.recall));
+  add(card,"div","校合先を1章ずらした対照　提案 "+result.control.copy.all_changes+" 箇所","muted");
+  const scores=add(box,"details",null,"card");
+  add(scores,"summary","同じ辞書で綴りだけを変えた場合の採点");
+  add(scores,"p","辞書の意味と回答数は固定。照合表に一致した項目の変化です。");
+  for(const [arm,name] of [["raw","原綴り"],["spelling","注記を仮に適用"]]){
+    for(const [key,field] of [["meaning","意味"],["numbers","数詞"]]){
+      add(scores,"h3",name+" · "+field);
+      showRates(scores,result[arm][key]);
+    }
+  }
+}
+fetch("data/chain-witness-metrics.json").then(r=>r.json()).then(data=>{
+  $("copyPhase").onchange=()=>copyReport(data);
+  copyReport(data);
+}).catch(()=>{$("copyReport").textContent="集計を読み込めませんでした"});

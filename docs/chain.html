@@ -14,6 +14,8 @@
 <label>知識データ<select id="dataset">
 <option value="after">人工例 · 反証追加後</option>
 <option value="before">人工例 · 反証追加前</option>
+<option value="witness-final">v5.2 · 別版照合 · 最終22書</option>
+<option value="witness-dev">v5.2 · 別版照合 · 開発3書</option>
 <option value="contrast-final">v5.1 · 新しい19書</option>
 <option value="contrast-dev">v5.1 · 開発</option>
 <option value="dev">v5.0 · ラテン語 · 開発</option>
@@ -24,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#witness">別版との一致率 ↓</a>
 <a href="#contrast">文書対応の検査 ↓</a>
 <a href="#bench">性能比較 ↓</a>
 </div>
@@ -33,6 +36,15 @@
 <main>
 <section id="stats" class="grid"></section>
 <details class="card"><summary>対訳に頼らない構造の観察</summary><div id="structure"></div></details>
+<details class="card" id="readings" hidden>
+<summary id="readingCount"></summary>
+<p>検証に使ったのは別の章の写しです。綴りの候補は辞書を上書きせず、意味の支持数にも含めません。</p>
+<div class="tools">
+<label>表示<select id="readingFilter"><option value="all">全候補</option><option value="accepted">注記あり</option><option value="held">保留</option></select></label>
+<label>原綴り・別版候補<select id="readingSelect"></select></label>
+</div>
+<div id="readingProof" aria-live="polite"></div>
+</details>
 <div class="columns">
 <section class="catalog">
 <h2>暫定辞書と仮説</h2>
@@ -44,6 +56,18 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="witness">
+<p class="eyebrow">v5.2　 /　 異綴りと文字欠損</p>
+<h2>別の章で確認した綴りは再現したか</h2>
+<p>文字単位で暗号化し、別版の対応箇所を予測しました。ここで測るのは綴りの一致です。語義の精度は下の別集計で確認できます。</p>
+<div class="tools">
+<label>試験資料<select id="copyPhase"><option value="final">最終 · 22書</option><option value="dev">開発 · 3書</option></select></label>
+<button id="openReadings">この試験の注記を開く ↑</button>
+</div>
+<div id="copyReport" aria-live="polite"></div>
+<p class="muted">同じ節番号かつ語数が同じ箇所を採点。最終の変更後も不一致だった1箇所は、節番号のずれが疑われます。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/WITNESS_V52.md">実験の条件と限界を読む →</a>
+</section>
 <section id="contrast">
 <p class="eyebrow">v5.1　 /　 文書対応の検査</p>
 <h2>同じ書に集中する語を区別できたか</h2>

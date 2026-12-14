@@ -1,0 +1,143 @@
+{
+  "phase": "dev",
+  "seed": 0,
+  "split_sha256": "3e3d1b92477e6e0942d2e758936200696933fd57bb9502d76047efc7e1df2d3e",
+  "languages": {
+    "fi_pud": {
+      "articles": 277,
+      "target_sha256": "182e44bf2199b8644383767c84781bc3844542a0828cbe4077dd78b09a8c7808",
+      "counts": {
+        "total": 7729,
+        "single": 136,
+        "single_correct": 36,
+        "two": 17,
+        "two_correct": 15,
+        "three": 15,
+        "three_correct": 15,
+        "conflict": 110,
+        "extra": 0,
+        "extra_correct": 0
+      },
+      "shuffled": {
+        "total": 7729,
+        "single": 99,
+        "single_correct": 0,
+        "two": 1,
+        "two_correct": 0,
+        "three": 0,
+        "three_correct": 0,
+        "conflict": 62,
+        "extra": 0,
+        "extra_correct": 0
+      }
+    },
+    "hi_pud": {
+      "articles": 277,
+      "target_sha256": "cca405c5e008e1245fc4b4e89b5d8c0c04fc95e84341a7a9957bf277daae173d",
+      "counts": {
+        "total": 13235,
+        "single": 1144,
+        "single_correct": 411,
+        "two": 172,
+        "two_correct": 139,
+        "three": 83,
+        "three_correct": 75,
+        "conflict": 1756,
+        "extra": 3,
+        "extra_correct": 2
+      },
+      "shuffled": {
+        "total": 13235,
+        "single": 809,
+        "single_correct": 0,
+        "two": 1,
+        "two_correct": 0,
+        "three": 0,
+        "three_correct": 0,
+        "conflict": 1262,
+        "extra": 0,
+        "extra_correct": 0
+      }
+    },
+    "ko_pud": {
+      "articles": 277,
+      "target_sha256": "662fcdaf236a223699b410c812ca66e3e69c380c078ae552a88f207ba240981c",
+      "counts": {
+        "total": 8653,
+        "single": 148,
+        "single_correct": 65,
+        "two": 32,
+        "two_correct": 31,
+        "three": 21,
+        "three_correct": 21,
+        "conflict": 9,
+        "extra": 0,
+        "extra_correct": 0
+      },
+      "shuffled": {
+        "total": 8653,
+        "single": 44,
+        "single_correct": 0,
+        "two": 0,
+        "two_correct": 0,
+        "three": 0,
+        "three_correct": 0,
+        "conflict": 11,
+        "extra": 0,
+        "extra_correct": 0
+      }
+    },
+    "tr_pud": {
+      "articles": 277,
+      "target_sha256": "0af8fcc0debeca30ba7ebeeb206bf225ea8a64333414297cf7a505a79d657ab1",
+      "counts": {
+        "total": 8536,
+        "single": 148,
+        "single_correct": 27,
+        "two": 8,
+        "two_correct": 8,
+        "three": 5,
+        "three_correct": 5,
+        "conflict": 153,
+        "extra": 0,
+        "extra_correct": 0
+      },
+      "shuffled": {
+        "total": 8536,
+        "single": 125,
+        "single_correct": 0,
+        "two": 1,
+        "two_correct": 0,
+        "three": 0,
+        "three_correct": 0,
+        "conflict": 99,
+        "extra": 0,
+        "extra_correct": 0
+      }
+    }
+  },
+  "total": {
+    "total": 38153,
+    "single": 1576,
+    "single_correct": 539,
+    "two": 229,
+    "two_correct": 193,
+    "three": 124,
+    "three_correct": 116,
+    "conflict": 2028,
+    "extra": 3,
+    "extra_correct": 2
+  },
+  "shuffled": {
+    "total": 38153,
+    "single": 1077,
+    "single_correct": 0,
+    "two": 3,
+    "two_correct": 0,
+    "three": 0,
+    "three_correct": 0,
+    "conflict": 1434,
+    "extra": 0,
+    "extra_correct": 0
+  }
+}

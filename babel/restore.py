@@ -4,7 +4,8 @@ from __future__ import annotations
 from collections import defaultdict
 from html import escape
 
-GAP = "[MASK]"
+from babel.context import GAP, Sides, find_relations
+
 REASONS = {
     "incomplete": "両隣がそろわない",
     "unseen": "他文書に用例なし",
@@ -82,10 +83,11 @@ class Evidence:
                 "candidates": dict(candidates), "history": changes}
 
 
-def restore(public, minimum=2):
+def restore(public, minimum=2, *, extended=False, relations=False):
     _validate_minimum(minimum)
     docs = list(documents(public))
     evidence = Evidence(docs)
+    sides = Sides(docs) if extended else None
     gaps = []
     for key, lines in docs:
         for sent, words in enumerate(lines):
@@ -94,10 +96,18 @@ def restore(public, minimum=2):
                     left = words[pos - 1] if pos else None
                     right = words[pos + 1] if pos + 1 < len(words) else None
                     gaps.append({"doc": key, "sent": sent, "position": pos, **evidence.query(key, left, right, minimum)})
+                    if sides is not None:
+                        gaps[-1]["extra"] = sides.query(key, words[max(0, pos - 2):pos], words[pos + 1:pos + 3], gaps[-1], minimum)
     proposed = sum(g["selected"] is not None for g in gaps)
     revoked = sum(g["selected"] is None and any(h["selected"] is not None for h in g["history"]) for g in gaps)
-    return {"minimum": minimum, "summary": {"gaps": len(gaps), "proposed": proposed, "withheld": len(gaps) - proposed,
+    result = {"minimum": minimum, "summary": {"gaps": len(gaps), "proposed": proposed, "withheld": len(gaps) - proposed,
                                             "revoked": revoked}, "gaps": gaps}
+    if extended:
+        result["summary"]["extra"] = sum(g["extra"] is not None for g in gaps)
+    if relations:
+        result["relations"] = find_relations(evidence.frames, public.get("categories", {}))
+        result["summary"]["pairs"] = len(result["relations"]["edges"])
+    return result
 
 
 def render(result):
@@ -109,12 +119,20 @@ def render(result):
              f"欠損 {s['gaps']} 件、候補 {s['proposed']} 件、保留 {s['withheld']} 件（うち撤回 {s['revoked']} 件）。",
              f"両隣が一致する他の {result['minimum']} 文書以上で語形が一つに絞れた場合に提示。意味や正しさは未確認。",
              "文番号と語位置は0始まり。履歴は入力順。", ""]
+    if "extra" in s:
+        lines.extend([f"通常判定の保留のうち、左右2語ずつから追加候補を出せたのは {s['extra']} 件。", ""])
     for g in result["gaps"]:
         lines.extend([f"## {literal(g['doc'])} · 文 {g['sent']} · 位置 {g['position']}", "",
                       f"{literal(g['left'] or '…')} **{literal(g['selected'] or '保留')}** {literal(g['right'] or '…')}　{REASONS[g['reason']]}", ""])
         for word, sources in g["candidates"].items():
             refs = "、".join(f"{literal(r['doc'])} 文{r['sent']} 語{r['position']}" for r in sources)
             lines.append(f"- {literal(word)}（{len(sources)} 文書） {refs}")
+        if extra := g.get("extra"):
+            lines.extend([f"追加候補 {literal(extra['word'])}（通常判定は保留、左右合わせて {extra['documents']} 文書）"])
+            for side, label in (("left", "直前"), ("right", "直後")):
+                refs = "、".join(f"{literal(r['doc'])} 文{r['sent']} 語{r['position']}" for r in extra["sources"][side])
+                lines.append(f"- {label} {literal(' '.join(extra[side]))}　{refs}")
+            lines.append("")
         if g["history"]:
             steps = []
             for h in g["history"]:
@@ -125,4 +143,12 @@ def render(result):
                     note += "（撤回）"
                 steps.append(f"{literal(h['after_doc'])} で{note}")
             lines.extend(["", " → ".join(steps), ""])
+    if "relations" in result:
+        lines.extend(["## 同じ文脈に現れる語", "", "語の使われ方が似ていても、意味が同じとは限らない。", ""])
+        for edge in result["relations"]["edges"]:
+            contexts = "、".join(literal(c["left"] + " … " + c["right"]) for c in edge["contexts"])
+            lines.append(f"- {literal(edge['a'])} と {literal(edge['b'])}　{contexts}")
+        for hint in result["relations"]["hints"]:
+            refs = "、".join(f"{literal(w)}（{literal(c)}）" for w, c in hint["anchors"].items())
+            lines.extend(["", f"{literal(hint['word'])} の分類候補 **{literal(hint['category'] or '保留')}**　根拠 {refs}"])
     return "\n".join(lines)

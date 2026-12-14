@@ -53,6 +53,12 @@ python -m babel restore examples/v4/corpus.json --out out/restore.json
 
 他の文書で両隣が一致する用例を探し、反例があれば候補を撤回する。[出典と判断の履歴](examples/v4/report.md)と[入力形式・11言語での検証](docs/RESTORE_V4.md)を参照。
 
+v4.1 では、直前と直後の2語ずつから追加候補を探し、共通の文脈を持つ語を分類できる。[例と限界](docs/RESTORE_V4.md#v41前後の文脈から追加候補と語の分類を調べる) · [出力例](examples/v4/context-report.md)
+
+```bash
+python -m babel restore examples/v4/context.json --extended --relations --out out/context.json
+```
+
 ## v3 統合判定を試す
 
 Python 3.11 以上でリポジトリのルートから実行する。外部APIは不要。

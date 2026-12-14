@@ -1,0 +1,192 @@
+{
+  "minimum": 2,
+  "summary": {
+    "gaps": 1,
+    "proposed": 0,
+    "withheld": 1,
+    "revoked": 0,
+    "extra": 1,
+    "pairs": 3
+  },
+  "gaps": [
+    {
+      "doc": "fragment",
+      "sent": 0,
+      "position": 2,
+      "left": "su",
+      "right": "ka",
+      "selected": null,
+      "reason": "unseen",
+      "candidates": {},
+      "history": [],
+      "extra": {
+        "word": "miri",
+        "left": [
+          "re",
+          "su"
+        ],
+        "right": [
+          "ka",
+          "tu"
+        ],
+        "sources": {
+          "left": [
+            {
+              "doc": "A",
+              "sent": 0,
+              "position": 2
+            }
+          ],
+          "right": [
+            {
+              "doc": "B",
+              "sent": 0,
+              "position": 1
+            }
+          ]
+        },
+        "documents": 2
+      }
+    }
+  ],
+  "relations": {
+    "edges": [
+      {
+        "a": "miri",
+        "b": "nemi",
+        "contexts": [
+          {
+            "left": "mi",
+            "right": "se",
+            "a": [
+              {
+                "doc": "A",
+                "sent": 3,
+                "position": 1
+              }
+            ],
+            "b": [
+              {
+                "doc": "A",
+                "sent": 1,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "left": "ta",
+            "right": "ko",
+            "a": [
+              {
+                "doc": "B",
+                "sent": 3,
+                "position": 1
+              }
+            ],
+            "b": [
+              {
+                "doc": "B",
+                "sent": 1,
+                "position": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "a": "miri",
+        "b": "palu",
+        "contexts": [
+          {
+            "left": "mi",
+            "right": "se",
+            "a": [
+              {
+                "doc": "A",
+                "sent": 3,
+                "position": 1
+              }
+            ],
+            "b": [
+              {
+                "doc": "A",
+                "sent": 2,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "left": "ta",
+            "right": "ko",
+            "a": [
+              {
+                "doc": "B",
+                "sent": 3,
+                "position": 1
+              }
+            ],
+            "b": [
+              {
+                "doc": "B",
+                "sent": 2,
+                "position": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "a": "nemi",
+        "b": "palu",
+        "contexts": [
+          {
+            "left": "mi",
+            "right": "se",
+            "a": [
+              {
+                "doc": "A",
+                "sent": 1,
+                "position": 1
+              }
+            ],
+            "b": [
+              {
+                "doc": "A",
+                "sent": 2,
+                "position": 1
+              }
+            ]
+          },
+          {
+            "left": "ta",
+            "right": "ko",
+            "a": [
+              {
+                "doc": "B",
+                "sent": 1,
+                "position": 1
+              }
+            ],
+            "b": [
+              {
+                "doc": "B",
+                "sent": 2,
+                "position": 1
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "hints": [
+      {
+        "word": "miri",
+        "category": "穀物",
+        "anchors": {
+          "nemi": "穀物",
+          "palu": "穀物"
+        }
+      }
+    ]
+  }
+}

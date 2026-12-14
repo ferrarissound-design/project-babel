@@ -35,3 +35,48 @@ Universal Dependencies r2.15 の PUD 11言語。既存の記事別開発分割�
 python -m babel.experiments.restore_eval --out out/dev.json
 python -m pytest tests/test_restore.py
 ```
+
+## v4.1　前後の文脈から追加候補と語の分類を調べる
+
+```bash
+python -m babel restore examples/v4/context.json --extended --relations --out out/context.json
+```
+
+[入力例](../examples/v4/context.json) · [表示例](../examples/v4/context-report.md) · [すべての出典](../examples/v4/context-report.json)
+
+### 左右の用例を分けて照合する
+
+例の `re su [MASK] ka tu` では、空欄のすぐ隣に `su` と `ka` が並ぶ用例が他にない。そこで文書 A の `re su miri` と文書 B の `miri ka tu` を照合する。両方で該当する語が `miri` のみなので追加候補にする。
+
+- `--extended` は通常判定が用例なし、または文書数不足のときだけ働く。両側にそれぞれ2語が必要。文書の端をまたがず、文をまたいだ照合もしない。
+- 対象文書を丸ごと除き、左2語に続く語と右2語に先行する語を集める。左右にそれぞれ1件以上の用例があり、合計の異なる文書数が `--minimum` 以上で、全用例と通常判定の用例が同じ語を指す場合だけ提示する。左右で同じ文書を使ったら1票と数える。
+- 通常判定の保留数には追加候補も含む。`gaps[].extra` に語形・文脈・出典、`summary.extra` に追加件数を出す。通常判定の `selected` や履歴は変わらない。追加候補は毎回再計算し、反例があれば消える。追加候補固有の変更履歴は保存しない。
+
+### 文脈を共有する語の組と分類候補
+
+`--relations` は空欄がない文書でも使える。各語の直前と直後の組を集め、異なる2組以上の文脈を共有し、その用例で各語がそれぞれ2文書以上に現れるときに `relations.edges` に記録する。33種類以上の語が入る文脈は、組の数が急増するため省く。復元した語を用例には含めない。
+
+入力の `categories` に既知の語と分類名を任意で指定できる。例では `nemi` と `palu` を「穀物」と設定した。`miri` と文脈を共有する既知語が2種類以上あり、分類がすべて一致するため、「穀物」を仮説として示す。根拠の語と分類を `relations.hints` に記録する。根拠が1語のみ、または分類が競合するときは保留。推定した分類を別の語の根拠には使わない。共通の文脈には反対語や同じ品詞の語も入り得る。
+
+### 開発データでの検証
+
+先の11言語で複数の方式を比較してから規則を選んだ。前後の範囲を片側だけ1語広げる案では追加183件中143件正解だった。採用した方式の件数を以下に示す。既定の支持文書数は2。通常分と追加分に重複はない。
+
+|11言語・132,403箇所|提示数|正解|誤答|提示率|提示中の正解率|
+|---|---:|---:|---:|---:|---:|
+|通常分|2,061|1,796|265|1.56%|87.1%|
+|追加分のみ|67|63|4|0.05%|94.0%|
+|合計|2,128|1,859|269|1.61%|87.4%|
+
+追加分のうち日本語は20件中18件正解、ドイツ語・チェコ語・インドネシア語では追加なし。文内の語順を並べ替えた対照では追加1件が誤答。方式選択後にフィンランド語・ヒンディー語・韓国語・トルコ語の開発分割38,153箇所も確認した。通常分229件中193件正解、追加分3件中2件正解で、合計の正解率は84.3%から84.1%に下がった。言語間で記事の題材が共通し、追加件数も少ないため、一般的な改善を示すには証拠が足りない。
+
+分類機能は11言語で品詞を使って動作を確認した。文脈を共有した565組のうち、両語とも観測された品詞が1種類の228組を調べると157組は品詞が一致した。品詞が1種類の語形をハッシュで5分割し、順番に1組を隠して残り4組を既知の分類とした。分類候補32件のうち29件が正解で、日本語が19件中18件を占める。文自体はすべて見えている。多品詞の語や実際の語義の推定精度は検証していない。
+
+[11言語](../results/restore_v4/extended.json) · [追加4言語](../results/restore_v4/additional.json) · [分類の確認](../results/restore_v4/relations.json)
+
+```bash
+python -m babel.experiments.restore_eval --extended --out out/extended.json
+python -m babel.experiments.restore_eval --extended --additional --out out/additional.json
+python -m babel.experiments.relation_eval --out out/relations.json
+python -m pytest tests/test_context.py tests/test_restore.py
+```

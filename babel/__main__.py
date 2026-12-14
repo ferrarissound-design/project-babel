@@ -22,6 +22,8 @@ def main(argv=None):
     restore_cmd = sub.add_parser("restore", help="v4: 対訳なしで他文書の用例から [MASK] を復元")
     restore_cmd.add_argument("public")
     restore_cmd.add_argument("--out", required=True, help="出力 JSON（同名の .md も書く）")
+    restore_cmd.add_argument("--extended", action="store_true", help="左右2語ずつで一致した追加候補を別記")
+    restore_cmd.add_argument("--relations", action="store_true", help="共通の文脈を持つ語の組と分類候補を表示")
     restore_cmd.add_argument("--minimum", type=int, default=2, help="必要な支持文書数（2以上）")
     dc = sub.add_parser("decode", help="解読エンジン v2: 語境界・形態・役割（主語/述語/目的語）・語彙を推定し JSON と Markdown を書く")
     dc.add_argument("public", help="public コーパス JSON（documents[, parallel]）")
@@ -147,7 +149,7 @@ def main(argv=None):
         if out.suffix != ".json" or source.resolve() in (out.resolve(), out.with_suffix(".md").resolve()):
             ap.error("入力と異なる .json を出力先に指定してください")
         try:
-            res = restore(json.loads(source.read_text(encoding="utf-8")), a.minimum)
+            res = restore(json.loads(source.read_text(encoding="utf-8")), a.minimum, extended=a.extended, relations=a.relations)
         except ValueError as error:
             ap.error(str(error))
         out.parent.mkdir(parents=True, exist_ok=True)

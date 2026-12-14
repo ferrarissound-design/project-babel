@@ -1,0 +1,9 @@
+{
+  "has_word_boundaries": true,
+  "categories": {"nemi": "穀物", "palu": "穀物"},
+  "documents": [
+    {"id": "fragment", "sentences": ["re su [MASK] ka tu"]},
+    {"id": "A", "sentences": ["re su miri da", "mi nemi se", "mi palu se", "mi miri se"]},
+    {"id": "B", "sentences": ["zo miri ka tu", "ta nemi ko", "ta palu ko", "ta miri ko"]}
+  ]
+}

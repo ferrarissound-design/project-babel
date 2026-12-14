@@ -1,0 +1,123 @@
+{
+  "phase": "dev",
+  "split_sha256": "3e3d1b92477e6e0942d2e758936200696933fd57bb9502d76047efc7e1df2d3e",
+  "languages": {
+    "es_pud": {
+      "counts": {
+        "pairs": 62,
+        "same": 9,
+        "eligible": 19,
+        "hinted": 2,
+        "correct": 1
+      },
+      "target_sha256": "4c143cbf4ea9debebc94659a1fcee516e0de2ceba342ac943df3582f333f56de"
+    },
+    "fr_pud": {
+      "counts": {
+        "pairs": 51,
+        "same": 17,
+        "eligible": 23,
+        "hinted": 5,
+        "correct": 4
+      },
+      "target_sha256": "d305b524a3f14c5f7e397ab0e2e3dca351acf5bb2f4233d721040cf4b28fc03c"
+    },
+    "it_pud": {
+      "counts": {
+        "pairs": 44,
+        "same": 15,
+        "eligible": 25,
+        "hinted": 2,
+        "correct": 2
+      },
+      "target_sha256": "83ac796fe2b1b0a8c2578f666734caad0551fbfec879530c848d388042434193"
+    },
+    "pt_pud": {
+      "counts": {
+        "pairs": 50,
+        "same": 11,
+        "eligible": 15,
+        "hinted": 3,
+        "correct": 3
+      },
+      "target_sha256": "6fb673563b068c0693144aba16c9406f8672ef9d6a7703d8ccf71a44a07df937"
+    },
+    "de_pud": {
+      "counts": {
+        "pairs": 21,
+        "same": 1,
+        "eligible": 2,
+        "hinted": 0,
+        "correct": 0
+      },
+      "target_sha256": "51e16418c8ca5ff9d14d457eb67f6f051280e7766b3cecc556479d0e42cd73bc"
+    },
+    "sv_pud": {
+      "counts": {
+        "pairs": 16,
+        "same": 5,
+        "eligible": 5,
+        "hinted": 0,
+        "correct": 0
+      },
+      "target_sha256": "f9079f08df9bace43411df712bd3823b2578a0a83ec841acda48163fd1b295ef"
+    },
+    "ja_pud": {
+      "counts": {
+        "pairs": 238,
+        "same": 86,
+        "eligible": 119,
+        "hinted": 19,
+        "correct": 18
+      },
+      "target_sha256": "a764cab064e087b7cbb4072a8fcf29a12a8dfc131a85858af67ef62078f3d5c4"
+    },
+    "ru_pud": {
+      "counts": {
+        "pairs": 2,
+        "same": 2,
+        "eligible": 2,
+        "hinted": 0,
+        "correct": 0
+      },
+      "target_sha256": "b2c116faa1295dbfee6461c9d2c6911257eed01e2d688f7d74113f7a53f696c6"
+    },
+    "cs_pud": {
+      "counts": {
+        "pairs": 1,
+        "same": 0,
+        "eligible": 0,
+        "hinted": 0,
+        "correct": 0
+      },
+      "target_sha256": "ab49b9101bb00caf1f75ecb22e83f4ce1deffad4ca9e7200fc82ac5ed238a604"
+    },
+    "id_pud": {
+      "counts": {
+        "pairs": 9,
+        "same": 3,
+        "eligible": 5,
+        "hinted": 0,
+        "correct": 0
+      },
+      "target_sha256": "894e0b56b19db2f19e0b30f1f0880eb79df76d6673430c1d99ffaa836e893948"
+    },
+    "gl_pud": {
+      "counts": {
+        "pairs": 71,
+        "same": 8,
+        "eligible": 13,
+        "hinted": 1,
+        "correct": 1
+      },
+      "target_sha256": "8bff656d8aac12dcb77a155b4e0647981dcd001be57a3e71ca6185bdd287b0fa"
+    }
+  },
+  "total": {
+    "pairs": 565,
+    "same": 157,
+    "eligible": 228,
+    "hinted": 32,
+    "correct": 29
+  }
+}

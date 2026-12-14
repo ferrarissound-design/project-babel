@@ -67,6 +67,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [照合の条件・結果・使い方](docs/WITNESS_V52.md) · [事前登録](docs/V52_PROTOCOL.md) · [研究画面](docs/chain.html#witness)
 
+### v5.3　写しの照合と行ずれの復元
+
+`python -m babel realign examples/v53/source.json examples/v53/copy.json --out out/links.json` で、共通の記号列から文書対応と行の分割・結合・隣接交換を調べる。人工的な欠落や入れ替えを含む最終試験で2,334組のうち2,332組を復元。語義の評価とは分けている。
+
+[使い方・実験結果](docs/REALIGN_V53.md) · [事前登録](docs/V53_PROTOCOL.md) · [研究画面](docs/chain.html#realign)
+
 ## v4.4 対応する文書から2言語の語を照合する
 
 ```bash

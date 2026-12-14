@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#cross">異言語の照合 ↓</a>
 <a href="#realign">行ずれの復元 ↓</a>
 <a href="#witness">別版との一致率 ↓</a>
 <a href="#contrast">文書対応の検査 ↓</a>
@@ -57,6 +58,26 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="cross">
+<p class="eyebrow">v5.4　 /　 異言語の文書照合</p>
+<h2>行の長さだけで同じ章を見つけられるか</h2>
+<p>各行の文字数だけを渡し、どの行が長く、どの行が短いかを比べました。元の文章、言語名、章番号は照合に使いません。行の境界と順序がよく似た資料が対象です。</p>
+<div class="tools">
+<label>資料<select id="crossPhase"><option value="final">最終 · 日本語 / スペイン語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+<label>条件<select id="crossCase"><option value="paired">通常</option><option value="missing">1行欠落</option><option value="partial">相手がない文書を含む</option><option value="shuffle1">行順を崩す · 1</option><option value="shuffle2">行順を崩す · 2</option><option value="shuffle3">行順を崩す · 3</option></select></label>
+</div>
+<div id="crossReport" aria-live="polite"></div>
+<div class="card" id="profilePanel">
+<h3>採用した組の検証</h3>
+<div class="tools">
+<label>照合候補<select id="profilePair"></select></label>
+<button id="profileSwitch">正しい相手と比較</button>
+</div>
+<div id="profilePlot" aria-live="polite"></div>
+</div>
+<p class="muted">誤採用を先に、続けて正解を匿名ID順に最大3件表示します。正解表との比較は採点後の調査です。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/CROSS_V54.md">事前登録の条件・結果・限界を読む →</a>
+</section>
 <section id="realign">
 <p class="eyebrow">v5.3　 /　 文書の対応と行ずれ</p>
 <h2>番号を使わず、どこまで写しを照合できるか</h2>
@@ -110,4 +131,5 @@
 </section>
 </main>
 <script src="chain.js"></script>
+<script src="cross-language.js"></script>
 </html>

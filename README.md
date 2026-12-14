@@ -73,6 +73,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方・実験結果](docs/REALIGN_V53.md) · [事前登録](docs/V53_PROTOCOL.md) · [研究画面](docs/chain.html#realign)
 
+### v5.4　文字を共有しない言語間での文書照合
+
+`python -m babel cross-language examples/v54/left.json examples/v54/right.json --out out/pairs.json` で各行の長さから文書を照合する。日本語・スペイン語の最終試験は359章中164正解、1誤採用、194保留。行の境界と順序が保存されている資料が対象。
+
+[使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
+
 ## v4.4 対応する文書から2言語の語を照合する
 
 ```bash

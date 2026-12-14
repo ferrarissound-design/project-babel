@@ -1,0 +1,20 @@
+[
+  {
+    "case": "paired",
+    "left": [
+      "Psalms:88"
+    ],
+    "right": [
+      "Psalms:7"
+    ]
+  },
+  {
+    "case": "partial",
+    "left": [
+      "Psalms:88"
+    ],
+    "right": [
+      "Psalms:7"
+    ]
+  }
+]

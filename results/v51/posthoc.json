@@ -1,0 +1,97 @@
+[
+  {
+    "meaning": "israel",
+    "printed_counts": {
+      "isral": 521
+    },
+    "v50": true,
+    "v51": true,
+    "incorrect": true,
+    "reason": "replicated",
+    "contrast": {
+      "observed": 58,
+      "expected": 40.92147,
+      "p": 8.537124463731666e-18,
+      "blocks": 19,
+      "score": 0.99524,
+      "prior_state": "verified",
+      "prior_reason": "replicated"
+    }
+  },
+  {
+    "meaning": "daniel",
+    "printed_counts": {
+      "daniel": 68
+    },
+    "v50": true,
+    "v51": false,
+    "incorrect": false,
+    "reason": "chance",
+    "contrast": {
+      "observed": 2,
+      "expected": 2.0,
+      "p": 1.0,
+      "blocks": 19,
+      "score": 0.973685,
+      "prior_state": "tentative",
+      "prior_reason": "limited"
+    }
+  },
+  {
+    "meaning": "egypt",
+    "printed_counts": {
+      "gypti": 121
+    },
+    "v50": true,
+    "v51": true,
+    "incorrect": true,
+    "reason": "replicated",
+    "contrast": {
+      "observed": 19,
+      "expected": 7.54645,
+      "p": 9.210988154735553e-11,
+      "blocks": 19,
+      "score": 0.850543,
+      "prior_state": "verified",
+      "prior_reason": "replicated"
+    }
+  },
+  {
+    "meaning": "saidst",
+    "printed_counts": {
+      "dixisti": 18
+    },
+    "v50": true,
+    "v51": false,
+    "incorrect": false,
+    "reason": "chance",
+    "contrast": {
+      "observed": 2,
+      "expected": 0.4386,
+      "p": 0.03508771929824561,
+      "blocks": 19,
+      "score": 0.75294,
+      "prior_state": "tentative",
+      "prior_reason": "limited"
+    }
+  },
+  {
+    "meaning": "month",
+    "printed_counts": {
+      "mensis": 35
+    },
+    "v50": true,
+    "v51": false,
+    "incorrect": false,
+    "reason": "chance",
+    "contrast": {
+      "observed": 2,
+      "expected": 1.125,
+      "p": 0.125,
+      "blocks": 13,
+      "score": 0.854165,
+      "prior_state": "tentative",
+      "prior_reason": "limited"
+    }
+  }
+]

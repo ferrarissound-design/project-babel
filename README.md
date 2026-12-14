@@ -55,6 +55,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 親の検証文書を子の検証から除き、根拠が失われた仮説を再計算する。最終試験では意味正解数の改善が確認できず、従来のコマンドは維持した。
 
+### v5.1 追加試験　文書対応と競合語の検査
+
+`chain --contrast` で資料群ごとの偶然の共起と競合候補の差を検査できる。新しい19書338章では v5.0 と同じ意味11正解・2誤答・34保留。誤対応4試行も両版で検出ゼロのため既定は変更していない。
+
+[試験結果と再現方法](docs/CONTRAST_V51.md) · [事前登録](docs/V51_PROTOCOL.md) · [比較画面](docs/chain.html#contrast)
+
 ## v4.4 対応する文書から2言語の語を照合する
 
 ```bash

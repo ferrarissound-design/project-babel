@@ -20,6 +20,6 @@ def from_clues(public):
         source.setdefault(key, []).append(words)
         target.setdefault(key, []).append(lookup[key][i])
     def subset(rows):
-        return [{"id": d["id"], "sentences": rows[d["id"]], **{k: d[k] for k in ("phase", "source_id") if k in d}}
+        return [{"id": d["id"], "sentences": rows[d["id"]], **{k: d[k] for k in ("phase", "source_id", "block") if k in d}}
                 for d in public["documents"] if d["id"] in rows]
     return {"documents": subset(source), "categories": roles}, {**public, "documents": subset(target), "parallel": []}

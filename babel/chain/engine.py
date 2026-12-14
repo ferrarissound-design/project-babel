@@ -222,7 +222,7 @@ def history(nodes, previous):
     return revision
 
 
-def run(public, reference=None, previous=None):
+def run(public, reference=None, previous=None, *, contrast=False):
     original = public
     if reference is None and public.get("parallel") and public.get("has_word_boundaries"):
         reference, public = from_clues(public)
@@ -233,6 +233,11 @@ def run(public, reference=None, previous=None):
     b = occurrences(dst)
     data = (src, dst, occurrences(src), b, check, reference or {}, public, numeric)
     nodes = infer(data, train)
+    extra = {}
+    if contrast:
+        from .contrast import audit
+        blocks = {d["id"]: d.get("block") for d in public["documents"]}
+        extra["contrast"] = audit(nodes, check, blocks)
     nodes.extend(grammar(nodes, dst, b, train))
     for w, rule in sorted(numeric.items()):
         if rule["status"] == "given":
@@ -253,6 +258,6 @@ def run(public, reference=None, previous=None):
     if not reference and not public.get("opaque"):
         observations["local"] = discover({**public, **corpus(dst, dst)})
     dictionary = {n["word"]: n["meaning"] for n in nodes if n["kind"] == "lexical" and n["state"] in ACTIVE}
-    return {"version": "5.0", "revision": revision, "dictionary": dictionary, "nodes": nodes,
+    return {**extra, "version": "5.1" if contrast else "5.0", "revision": revision, "dictionary": dictionary, "nodes": nodes,
             "summary": dict(Counter(n["state"] for n in nodes)), "numbers": numeric, "structure": observations,
             "inputs": {"train": sorted(train), "check": sorted(check), "excluded": excluded, "segmented": unseg}}

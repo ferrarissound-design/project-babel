@@ -1,0 +1,47 @@
+moses person moses moyses moysen moysi moysis moyse
+aaron person aaron aaronem aaronis
+abraham person abraham abrahae abrahamo abrahamum
+isaac person isaac isaaci isaacum
+jacob person jacob iacob jacobi iacobi
+joseph person joseph ioseph josephum iosephum
+pharaoh person pharao pharaonis pharaonem pharaone
+jesus person jesus iesus jesu iesu jesum iesum
+peter person petrus petri petrum petro
+paul person paulus pauli paulum paulo
+john person joannes ioannes johannes joannem ioannem joannis ioannis joanne ioanne
+mary person maria mariam mariae
+judas person judas iudas judam iudam judae iudae
+pilate person pilatus pilati pilatum pilato
+herod person herodes herodis herodem herode
+egypt place aegyptus aegypti aegyptum aegypto
+jerusalem place jerusalem ierusalem hierusalem hierosolyma hierosolymam hierosolymis
+jordan place jordanis iordanis jordanem iordanem jordane iordane
+galilee place galilaea galilaeam galilaeae
+nazareth place nazareth nazaret
+bethlehem place bethlehem bethleem
+damascus place damascus damasci damascum damasco
+rome place roma romae romam
+israel place israel israhel
+camel animal camelus cameli camelum camelo camelorum camelis
+camels animal cameli camelos camelorum camelis
+sheep animal ovis oves ovium ovibus
+goat animal caper capra hircus caprum hircum
+goats animal capri capras hirci hircos caprarum hircorum
+fish animal piscis pisces piscem piscium piscibus
+horses animal equi equos equorum equis
+serpent animal serpens serpentem serpentis serpente
+lamb animal agnus agnum agni agno
+dove animal columba columbam columbae
+bread object panis panem pane
+water object aqua aquam aquae
+wine object vinum vini vino
+silver object argentum argenti argento
+gold object aurum auri auro
+sword object gladius gladium gladii gladio
+altar object altare altaris altari
+temple object templum templi templo
+ark object arca arcam arcae
+wilderness place desertum deserto deserti solitudo solitudine
+mountain place mons montem monte montis
+river place flumen fluminis flumine fluvius fluvium fluvio
+sea place mare maris mari

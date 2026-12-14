@@ -1,0 +1,27 @@
+name: BABEL v4.4 Latin document challenge
+on:
+  push:
+    branches: [research/v44-latin-bible-20261214]
+    paths: ["experiments/v44-latin-bible-20261214/run.py"]
+permissions:
+  contents: write
+env:
+  PYTHONHASHSEED: "0"
+jobs:
+  challenge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Test frozen v4.4
+        run: python -c "import runpy; runpy.run_path('experiments/v44-latin-bible-20261214/run.py', run_name='__main__')"
+      - name: Save experiment
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/v44-latin-bible-20261214/results
+          git commit -m "Record v4.4 Latin challenge predictions and controls"
+          git push

@@ -61,6 +61,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [試験結果と再現方法](docs/CONTRAST_V51.md) · [事前登録](docs/V51_PROTOCOL.md) · [比較画面](docs/chain.html#contrast)
 
+### v5.2 追加試験　異綴りと文字欠損の照合
+
+`chain --witnesses` は同言語の別版で支持された綴りを注記する。最終22書では別版との不一致3,259箇所のうち1,178箇所を説明できた。新たな語義の発見は0件。原文と辞書は維持する。
+
+[照合の条件・結果・使い方](docs/WITNESS_V52.md) · [事前登録](docs/V52_PROTOCOL.md) · [研究画面](docs/chain.html#witness)
+
 ## v4.4 対応する文書から2言語の語を照合する
 
 ```bash

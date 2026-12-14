@@ -1,0 +1,17 @@
+{
+  "has_word_boundaries": true,
+  "documents": [
+    {"id":"copy-a", "phase":"train",
+     "sentences":["alo moki re","alo sora re","alo pita re"],
+     "witness":["alo xmoki re","alo xsora re","alo xpita re"]},
+    {"id":"copy-b", "phase":"train",
+     "sentences":["ato moki se","ato sora se","ato pita se"],
+     "witness":["ato xmoki se","ato xsora se","ato xpita se"]},
+    {"id":"copy-c", "phase":"check",
+     "sentences":["iku moki ye","iku sora ye","iku pita ye"],
+     "witness":["iku xmoki ye","iku xsora ye","iku xpita ye"]},
+    {"id":"copy-d", "phase":"check",
+     "sentences":["oru moki la","oru sora la","oru pita la"],
+     "witness":["oru xmoki la","oru xsora la","oru xpita la"]}
+  ]
+}

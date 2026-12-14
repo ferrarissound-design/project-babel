@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#recheck">採用後の再検査 ↓</a>
 <a href="#repeat">短文の反復位置 ↓</a>
 <a href="#cross">異言語の照合 ↓</a>
 <a href="#realign">行ずれの復元 ↓</a>
@@ -59,6 +60,23 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="recheck">
+<p class="eyebrow">v5.6　 /　 採用後の再検査</p>
+<h2>後の12行で、最初の対応を訂正できるか</h2>
+<p>先頭12行で採用した組を、同じ章の13〜24行で再検査しました。最初の相手も他の候補も同じ条件で比べ、正解を失った件数も記録します。</p>
+<div class="tools">
+<label>資料<select id="reviewPhase"><option value="final">最終 · ドイツ語 / ロシア語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+<label>条件<select id="reviewCase"><option value="natural">自然に起きた誤対応</option><option value="stress">採用先の15%を交換</option><option value="shuffle1">行順を崩す · 1</option><option value="shuffle2">行順を崩す · 2</option><option value="shuffle3">行順を崩す · 3</option><option value="replay">先頭12行を再提示</option><option value="missing">後続資料なし</option></select></label>
+</div>
+<div id="reviewReport" aria-live="polite"></div>
+<div class="card" id="reviewPanel" hidden>
+<h3>初回の誤答と全変更の記録</h3>
+<label>左の文書<select id="reviewPair"></select></label>
+<div id="reviewEvidence" aria-live="polite"></div>
+</div>
+<p class="muted">正解表は全予測を保存した後に照合しました。訂正率の分母は初回の誤答数です。保持した対応には未検証のものが含まれます。後続行を独立した文献として数えません。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/RECHECK_V56.md">判定の条件と限界を読む →</a>
+</section>
 <section id="repeat">
 <p class="eyebrow">v5.5　 /　 短い文書の照合</p>
 <h2>別々の言語で、同じ位置に繰り返しがあるか</h2>
@@ -152,4 +170,5 @@
 <script src="chain.js"></script>
 <script src="cross-language.js"></script>
 <script src="recurrence.js"></script>
+<script src="recheck.js"></script>
 </html>

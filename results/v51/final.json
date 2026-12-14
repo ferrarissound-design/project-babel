@@ -1,0 +1,230 @@
+{
+  "paired": {
+    "documents": 338,
+    "input": "1cd88a6aeb269cf98bbeb9f494e7cc50cfe2f9a8b34b2dd93325e174d15d00d9",
+    "meaning_changes": {
+      "correct_items": {
+        "added": [],
+        "lost": []
+      },
+      "incorrect_items": {
+        "added": [],
+        "lost": []
+      }
+    },
+    "numbers_changes": {
+      "correct_items": {
+        "added": [],
+        "lost": []
+      },
+      "incorrect_items": {
+        "added": [],
+        "lost": []
+      }
+    },
+    "v50": {
+      "claims": 96,
+      "contrast": null,
+      "hash": "8b2368c8fbab9142661e2a6ba4f99c81082eb113fc5d110389ec577bd1824728",
+      "meaning": {
+        "abstain": 0.723404,
+        "accuracy": 0.234043,
+        "correct_items": [
+          "camels",
+          "damascus",
+          "dove",
+          "gold",
+          "jacob",
+          "jerusalem",
+          "jordan",
+          "joseph",
+          "silver",
+          "sword",
+          "wine"
+        ],
+        "coverage": 0.276596,
+        "error": 0.042553,
+        "held": 34,
+        "incorrect_items": [
+          "egypt",
+          "israel"
+        ],
+        "n": 47,
+        "precision": 0.846154,
+        "right": 11,
+        "wrong": 2
+      },
+      "numbers": {
+        "abstain": 0.294118,
+        "accuracy": 0.705882,
+        "correct_items": [
+          "eight",
+          "fifty",
+          "five",
+          "forty",
+          "four",
+          "hundred",
+          "seven",
+          "six",
+          "thirty",
+          "three",
+          "threescore",
+          "twenty"
+        ],
+        "coverage": 0.705882,
+        "error": 0.0,
+        "held": 5,
+        "incorrect_items": [],
+        "n": 17,
+        "precision": 1.0,
+        "right": 12,
+        "wrong": 0
+      },
+      "prediction_hash": "457670a80459acef0caa0f8394f036f9680d02fae80c5e5a596938e8efd3f5ff"
+    },
+    "v51": {
+      "claims": 93,
+      "contrast": {
+        "blocks": 19,
+        "root_tests": 180,
+        "signal": true
+      },
+      "hash": "344cd278a1d7e56f835e0b731ebe61e3db166b3efc7853e27792c74e1a48a12a",
+      "meaning": {
+        "abstain": 0.723404,
+        "accuracy": 0.234043,
+        "correct_items": [
+          "camels",
+          "damascus",
+          "dove",
+          "gold",
+          "jacob",
+          "jerusalem",
+          "jordan",
+          "joseph",
+          "silver",
+          "sword",
+          "wine"
+        ],
+        "coverage": 0.276596,
+        "error": 0.042553,
+        "held": 34,
+        "incorrect_items": [
+          "egypt",
+          "israel"
+        ],
+        "n": 47,
+        "precision": 0.846154,
+        "right": 11,
+        "wrong": 2
+      },
+      "numbers": {
+        "abstain": 0.294118,
+        "accuracy": 0.705882,
+        "correct_items": [
+          "eight",
+          "fifty",
+          "five",
+          "forty",
+          "four",
+          "hundred",
+          "seven",
+          "six",
+          "thirty",
+          "three",
+          "threescore",
+          "twenty"
+        ],
+        "coverage": 0.705882,
+        "error": 0.0,
+        "held": 5,
+        "incorrect_items": [],
+        "n": 17,
+        "precision": 1.0,
+        "right": 12,
+        "wrong": 0
+      },
+      "prediction_hash": "8fd8387b222ed716774ecdf1398d816e6dbe8c5c4c2a3173ece0d5d8fe40457b"
+    }
+  },
+  "shift": {
+    "documents": 338,
+    "input": "e5f7c38c44a7da356c3648d5cc0581b04dadc72b2b72df259d2dfbc1a7c4e1f9",
+    "v50": {
+      "claims": 0,
+      "contrast": null,
+      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "prediction_hash": "e02eaeab2a6ed59f5a9df0f379c7bdeebd8c6bc90f6d10c8d1e3cdd9765815cf"
+    },
+    "v51": {
+      "claims": 0,
+      "contrast": {
+        "blocks": 19,
+        "root_tests": 17,
+        "signal": false
+      },
+      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "prediction_hash": "e76dff5f70df5b7486af07c8322cc972f81b276766534d0d31f38d4523ea4d65"
+    }
+  },
+  "within_51": {
+    "documents": 338,
+    "input": "4f34b06f2244794c9099f7b2ca9cccd89810ca57ac2f96e01d794ed91ddd74cf",
+    "v50": {
+      "claims": 0,
+      "contrast": null,
+      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "prediction_hash": "1a3474ea572d049c402abdf567925a3ba6c3c40cadbb6c700a676505caa5ed20"
+    },
+    "v51": {
+      "claims": 0,
+      "contrast": {
+        "blocks": 19,
+        "root_tests": 13,
+        "signal": false
+      },
+      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "prediction_hash": "f0f13c8bf590b546b6c42ec93fab292cdc4f51211af1f71f4b8d7527b9925886"
+    }
+  },
+  "within_52": {
+    "documents": 338,
+    "input": "391554cb10e33e35212dae1c7bbab0d9156c3a8b4b6a532828feffaa3765660e",
+    "v50": {
+      "claims": 0,
+      "contrast": null,
+      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "prediction_hash": "ada2f2da0a59224c5989903ac7431726af284fcb74a7eb37f1fd355581f6562e"
+    },
+    "v51": {
+      "claims": 0,
+      "contrast": {
+        "blocks": 19,
+        "root_tests": 17,
+        "signal": false
+      },
+      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "prediction_hash": "1ace9eeeb9240249f980363c0b6aa59f2c4ef50a7fe05a4f80e2b703d373b8c7"
+    }
+  },
+  "within_53": {
+    "documents": 338,
+    "input": "da278c7a26d67e07b5ed16512c2534c426cef7b92267deba7746424700d1acd5",
+    "v50": {
+      "claims": 0,
+      "contrast": null,
+      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "prediction_hash": "8838107874bce02e869cc629793914e7ba96aae4e5836cb72620a4915dcd4e2a"
+    },
+    "v51": {
+      "claims": 0,
+      "contrast": {
+        "blocks": 19,
+        "root_tests": 16,
+        "signal": false
+      },
+      "hash": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "prediction_hash": "8b1de240e1b0ec02e2be75c4bb959031f66a589f733bebfc36b1940abfc8e6e4"
+    }
+  }
+}

@@ -2,7 +2,7 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>仮説の連鎖 | PROJECT BABEL v5.0</title>
+<title>仮説の連鎖 | PROJECT BABEL v5</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="chain.css">
 <header>
@@ -14,14 +14,17 @@
 <label>知識データ<select id="dataset">
 <option value="after">人工例 · 反証追加後</option>
 <option value="before">人工例 · 反証追加前</option>
-<option value="dev">ラテン語 · 開発</option>
-<option value="final">ラテン語 · 最終</option>
+<option value="contrast-final">v5.1 · 新しい19書</option>
+<option value="contrast-dev">v5.1 · 開発</option>
+<option value="dev">v5.0 · ラテン語 · 開発</option>
+<option value="final">v5.0 · ラテン語 · 最終</option>
 <option value="wrong">ラテン語 · 誤った対応</option>
 <option value="artificial">独立人工言語 · 対訳あり</option>
 <option value="none">独立人工言語 · 対訳なし</option>
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#contrast">文書対応の検査 ↓</a>
 <a href="#bench">性能比較 ↓</a>
 </div>
 <p class="muted">端末のデータはブラウザ内で処理します。研究データの転送は行いません。</p>
@@ -41,9 +44,21 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="contrast">
+<p class="eyebrow">v5.1　 /　 文書対応の検査</p>
+<h2>同じ書に集中する語を区別できたか</h2>
+<p>各書の中で出現頻度から見込まれる共起を計算し、競合する候補も再検討しました。以下は v5.0 と同じ入力で比較した追加試験です。下段の初回試験とは最終資料が異なります。</p>
+<div class="tools">
+<label>資料<select id="contrastPhase"><option value="final">最終 · 新しい19書</option><option value="dev">開発 · 9書</option></select></label>
+<label>指標<select id="contrastField"><option value="meaning">意味</option><option value="numbers">数詞</option></select></label>
+</div>
+<div id="contrastResults" aria-live="polite"></div>
+<p class="muted">誤対応は全体を1章ずらす試行と、各書の中で章を入れ替える3試行。1語でも採用すれば誤検出ありと数えます。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/CONTRAST_V51.md">判定規則と結果を読む →</a>
+</section>
 <section id="bench">
 <p class="eyebrow">BENCHMARK　 /　 事前登録試験</p>
-<h2>バージョン別の性能</h2>
+<h2>初回試験 · バージョン別の性能</h2>
 <p>最終試験では意味の正解数は増えず、独立人工言語で回答が減りました。誤った章対応では両版が1件ずつ誤検出したため、v5 は実験機能です。</p>
 <div class="tools">
 <label>分割<select id="phase"><option value="final">最終</option><option value="dev">開発</option></select></label>

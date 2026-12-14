@@ -30,7 +30,7 @@ def corpus(docs):
     return {"has_word_boundaries": True, "documents": [{"id": k, "sentences": docs[k]} for k in sorted(docs)]}
 
 
-def latin(final):
+def latin(final, *, books=None):
     meta = json.loads((RESULTS / "latin-meta.json").read_text())
     def read(info, encode):
         CACHE.mkdir(parents=True, exist_ok=True)
@@ -42,7 +42,7 @@ def latin(final):
             raise ValueError("input hash mismatch")
         docs = {}
         for book in json.loads(file.read_bytes())["books"]:
-            if book["book"] not in (BOOKS if final else meta["books"]):
+            if book["book"] not in (books if books is not None else BOOKS if final else meta["books"]):
                 continue
             for ch in book["chapters"]:
                 rows = []
@@ -57,7 +57,7 @@ def latin(final):
     keys = sorted(a.keys() & b.keys())
     src, dst = corpus({k: a[k] for k in keys}), corpus({k: b[k] for k in keys})
     src["categories"] = json.loads((RESULTS / "categories.json").read_text())
-    if not final:
+    if books is None and not final:
         assert digest(src) == meta["english_input_hash"] and digest(dst) == meta["encoded_latin_input_hash"]
     src["values"] = NUMS
     dst["opaque"] = True

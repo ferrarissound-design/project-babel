@@ -1,0 +1,3074 @@
+{
+  "all_pairs_unmasked": [
+    {
+      "category": "person",
+      "dice": 1.0,
+      "encoded": "g676145d2f8b3d554a957",
+      "english": "aaron",
+      "latin": "aaron",
+      "p": 4.934644454223067e-51,
+      "shared_chapters": 53
+    },
+    {
+      "category": "person",
+      "dice": 0.98876,
+      "encoded": "gacca983a615a9eaa3d07",
+      "english": "abraham",
+      "latin": "abraham",
+      "p": 2.390090423259728e-43,
+      "shared_chapters": 44
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g52713f7a56d6f51f5ede",
+      "english": "abram",
+      "latin": "abram",
+      "p": 6.924788867161703e-07,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.75,
+      "encoded": "gd3d825f76c9c9c4a71a5",
+      "english": "accord",
+      "latin": "unanimiter",
+      "p": 0.005629853349002464,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.8,
+      "encoded": "g6bfe10557ea3d4d0bffe",
+      "english": "adam",
+      "latin": "adam",
+      "p": 0.0022519413396009857,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.8,
+      "encoded": "g6b77ded90bff09519002",
+      "english": "almighty",
+      "latin": "omnipotens",
+      "p": 0.005221290805839924,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g4a54cff5572880347b0e",
+      "english": "alphaeus",
+      "latin": "alphi",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": "object",
+      "dice": 0.88571,
+      "encoded": "g6d6caffc9b0fc62dbafb",
+      "english": "altar",
+      "latin": "altare",
+      "p": 8.845591766639526e-27,
+      "shared_chapters": 31
+    },
+    {
+      "category": null,
+      "dice": 0.76444,
+      "encoded": "ge5e08d75eb9d24308822",
+      "english": "am",
+      "latin": "sum",
+      "p": 1.4929536482455403e-17,
+      "shared_chapters": 86
+    },
+    {
+      "category": null,
+      "dice": 0.72,
+      "encoded": "g85de5726f16fc5ae954b",
+      "english": "amazed",
+      "latin": "stupebant",
+      "p": 7.8532425913586e-06,
+      "shared_chapters": 9
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g2f397ead1222130686b0",
+      "english": "ananias",
+      "latin": "ananias",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.75,
+      "encoded": "g245cfdaacbccdc3f39b9",
+      "english": "andrew",
+      "latin": "andreas",
+      "p": 0.005629853349002464,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.88889,
+      "encoded": "gc091e63f86f293e87690",
+      "english": "angel",
+      "latin": "angelus",
+      "p": 3.930725269896476e-22,
+      "shared_chapters": 24
+    },
+    {
+      "category": null,
+      "dice": 0.90909,
+      "encoded": "g9e089e2da19f4cf0cdda",
+      "english": "antioch",
+      "latin": "antiochiam",
+      "p": 0.007292000528231763,
+      "shared_chapters": 5
+    },
+    {
+      "category": "object",
+      "dice": 0.9,
+      "encoded": "gc32f1f1cac169437e630",
+      "english": "ark",
+      "latin": "arcam",
+      "p": 1.4228755564986878e-17,
+      "shared_chapters": 18
+    },
+    {
+      "category": null,
+      "dice": 0.73684,
+      "encoded": "g99d5e51a45c3672cc3df",
+      "english": "armies",
+      "latin": "turmas",
+      "p": 0.0029335327763609542,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gcc1b66280856911fe842",
+      "english": "arnon",
+      "latin": "arnon",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.73913,
+      "encoded": "g6795eb814d3da419cde7",
+      "english": "art",
+      "latin": "es",
+      "p": 5.2968531096917875e-17,
+      "shared_chapters": 68
+    },
+    {
+      "category": null,
+      "dice": 0.85714,
+      "encoded": "g0654eabadfe11eaed3f8",
+      "english": "asia",
+      "latin": "asia",
+      "p": 0.0007506471132003286,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.7619,
+      "encoded": "g30d645a843a78ff48197",
+      "english": "asses",
+      "latin": "asinos",
+      "p": 2.6406528213443292e-05,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g49bb5d5e1154e425c531",
+      "english": "balaam",
+      "latin": "balaam",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g6a7cc8fca4554c7c7ef8",
+      "english": "barnabas",
+      "latin": "barnabas",
+      "p": 6.924788867161703e-07,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g24b44a3702f4378713d3",
+      "english": "bashan",
+      "latin": "basan",
+      "p": 2.0517892939738375e-08,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.84615,
+      "encoded": "gf9c40e6f1ffdaf1ae5d9",
+      "english": "begat",
+      "latin": "genuit",
+      "p": 1.4404635392081953e-09,
+      "shared_chapters": 11
+    },
+    {
+      "category": null,
+      "dice": 0.77778,
+      "encoded": "g65608874dc5fbf8c612f",
+      "english": "believeth",
+      "latin": "credit",
+      "p": 0.0006583165949715059,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "ge62ea201116900df8697",
+      "english": "benjamin",
+      "latin": "benjamin",
+      "p": 1.9451477190686092e-21,
+      "shared_chapters": 18
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g72b783ebdfcefb0ebe68",
+      "english": "beor",
+      "latin": "beor",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gd71642af6e91404f539c",
+      "english": "bethel",
+      "latin": "bethel",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": "place",
+      "dice": 1.0,
+      "encoded": "g4132e86f00339665f434",
+      "english": "bethlehem",
+      "latin": "bethlehem",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g41166463e2eaba90337a",
+      "english": "bezaleel",
+      "latin": "beseleel",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.7027,
+      "encoded": "g24e77d215dde0e39dc09",
+      "english": "blood",
+      "latin": "sanguinem",
+      "p": 1.8482735391339961e-16,
+      "shared_chapters": 26
+    },
+    {
+      "category": null,
+      "dice": 0.76596,
+      "encoded": "g3305cd3cc32c64b7c31a",
+      "english": "body",
+      "latin": "corpus",
+      "p": 1.6197823711757626e-12,
+      "shared_chapters": 18
+    },
+    {
+      "category": null,
+      "dice": 0.8,
+      "encoded": "gbcb02c3b8d7a7146c2c8",
+      "english": "bosom",
+      "latin": "sinu",
+      "p": 0.0022519413396009857,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.75,
+      "encoded": "g09d4b2ff722286114f74",
+      "english": "brake",
+      "latin": "fregit",
+      "p": 3.4357936337193875e-06,
+      "shared_chapters": 9
+    },
+    {
+      "category": "object",
+      "dice": 0.74,
+      "encoded": "gbf2b30512f70f9638e1d",
+      "english": "bread",
+      "latin": "panem",
+      "p": 4.1243027290327223e-22,
+      "shared_chapters": 37
+    },
+    {
+      "category": null,
+      "dice": 0.87582,
+      "encoded": "g76bc7bca16961ef44470",
+      "english": "brethren",
+      "latin": "fratres",
+      "p": 4.346636036092487e-40,
+      "shared_chapters": 67
+    },
+    {
+      "category": null,
+      "dice": 0.83333,
+      "encoded": "g315891cdc366c94bd835",
+      "english": "bridegroom",
+      "latin": "sponsus",
+      "p": 0.04361795904203338,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.75439,
+      "encoded": "gc56bbec1e4a74a5f4876",
+      "english": "brother",
+      "latin": "frater",
+      "p": 1.3041900727686577e-24,
+      "shared_chapters": 43
+    },
+    {
+      "category": null,
+      "dice": 0.84211,
+      "encoded": "gb2b55ca3c9ee67fb7493",
+      "english": "caesarea",
+      "latin": "csaream",
+      "p": 3.3854523350568325e-06,
+      "shared_chapters": 8
+    },
+    {
+      "category": "animal",
+      "dice": 0.92308,
+      "encoded": "g8363bf4ff3b770b15708",
+      "english": "camels",
+      "latin": "camelos",
+      "p": 0.00018766177830008214,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.77273,
+      "encoded": "g15d1c71abba52269ca81",
+      "english": "camp",
+      "latin": "castra",
+      "p": 1.025854725596206e-11,
+      "shared_chapters": 17
+    },
+    {
+      "category": null,
+      "dice": 0.95522,
+      "encoded": "g6ced539131ef2970b44a",
+      "english": "canaan",
+      "latin": "chanaan",
+      "p": 3.4349804699881587e-31,
+      "shared_chapters": 32
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g6f96f06276d941cd8a75",
+      "english": "candlestick",
+      "latin": "candelabrum",
+      "p": 7.063603706003045e-18,
+      "shared_chapters": 15
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gfc195b1c4b3b2a9e9904",
+      "english": "capernaum",
+      "latin": "capharnaum",
+      "p": 2.3354292024533494e-15,
+      "shared_chapters": 13
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g412a301ed48117c1a88f",
+      "english": "cave",
+      "latin": "spelunca",
+      "p": 2.6808825471440305e-05,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.88889,
+      "encoded": "gbfc8d30ab0f15c593c15",
+      "english": "centurion",
+      "latin": "centurio",
+      "p": 9.233051822882271e-07,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.75385,
+      "encoded": "g85916a995ed5d2e0f881",
+      "english": "certain",
+      "latin": "quidam",
+      "p": 1.2317172515863282e-19,
+      "shared_chapters": 49
+    },
+    {
+      "category": null,
+      "dice": 0.82353,
+      "encoded": "ge5b92e46d390b1dde01c",
+      "english": "coats",
+      "latin": "tunicas",
+      "p": 8.309746640594043e-05,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g076696ab1113bee14713",
+      "english": "cock",
+      "latin": "gallus",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "ga0ff56065fa6d4b076f2",
+      "english": "colt",
+      "latin": "pullum",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.71429,
+      "encoded": "g28d39ad56fa2a7d54ad1",
+      "english": "commandments",
+      "latin": "mandata",
+      "p": 7.125357276574695e-13,
+      "shared_chapters": 20
+    },
+    {
+      "category": null,
+      "dice": 0.70968,
+      "encoded": "g9e114faf622c69529828",
+      "english": "conceived",
+      "latin": "peperit",
+      "p": 4.464139975368295e-06,
+      "shared_chapters": 11
+    },
+    {
+      "category": null,
+      "dice": 0.94737,
+      "encoded": "g62aeda22e4421f824229",
+      "english": "cross",
+      "latin": "crucem",
+      "p": 6.864722544893881e-09,
+      "shared_chapters": 9
+    },
+    {
+      "category": null,
+      "dice": 0.85714,
+      "encoded": "gcdaace2c3a26670b2051",
+      "english": "cup",
+      "latin": "calicem",
+      "p": 1.5102389598766538e-07,
+      "shared_chapters": 9
+    },
+    {
+      "category": null,
+      "dice": 0.90909,
+      "encoded": "gcfe21e51d198e34f7299",
+      "english": "curseth",
+      "latin": "maledixerit",
+      "p": 0.007292000528231763,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.70588,
+      "encoded": "g052f62f7c72bf275c9b4",
+      "english": "daily",
+      "latin": "quotidie",
+      "p": 1.0132950352400049e-06,
+      "shared_chapters": 12
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g31543c03d75881467827",
+      "english": "dan",
+      "latin": "dan",
+      "p": 1.4269423421738834e-22,
+      "shared_chapters": 19
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g00ffdc7c8bf260f10abc",
+      "english": "david",
+      "latin": "david",
+      "p": 6.619890143398553e-28,
+      "shared_chapters": 24
+    },
+    {
+      "category": null,
+      "dice": 0.75676,
+      "encoded": "g0d4e473664bc836e3443",
+      "english": "devil",
+      "latin": "dmonium",
+      "p": 5.771804372829279e-10,
+      "shared_chapters": 14
+    },
+    {
+      "category": null,
+      "dice": 0.84848,
+      "encoded": "g7a54cebf756e141b556d",
+      "english": "devils",
+      "latin": "dmonia",
+      "p": 1.4401105709310064e-12,
+      "shared_chapters": 14
+    },
+    {
+      "category": null,
+      "dice": 0.95652,
+      "encoded": "g0e10124e6916c5148e9b",
+      "english": "disciple",
+      "latin": "discipulus",
+      "p": 1.2663415729302816e-11,
+      "shared_chapters": 11
+    },
+    {
+      "category": null,
+      "dice": 0.90909,
+      "encoded": "gad20bca3c4295269dc83",
+      "english": "doctrine",
+      "latin": "doctrina",
+      "p": 5.7639006240984846e-15,
+      "shared_chapters": 15
+    },
+    {
+      "category": null,
+      "dice": 0.70968,
+      "encoded": "g095b4d4fe6b6ddfd8611",
+      "english": "dust",
+      "latin": "pulverem",
+      "p": 2.4944446253021872e-06,
+      "shared_chapters": 11
+    },
+    {
+      "category": null,
+      "dice": 0.93333,
+      "encoded": "ga9ad739a12466a2d23cb",
+      "english": "easier",
+      "latin": "facilius",
+      "p": 5.539831093729362e-06,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.85714,
+      "encoded": "g52ce8a922d28fe22f55f",
+      "english": "eateth",
+      "latin": "manducat",
+      "p": 0.0007506471132003286,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.94118,
+      "encoded": "g546a020b3e9fa033d942",
+      "english": "edom",
+      "latin": "edom",
+      "p": 1.846610364576454e-07,
+      "shared_chapters": 8
+    },
+    {
+      "category": "place",
+      "dice": 0.78261,
+      "encoded": "g8e5fa0b52dd001712458",
+      "english": "egypt",
+      "latin": "gypti",
+      "p": 6.438837784760842e-29,
+      "shared_chapters": 54
+    },
+    {
+      "category": null,
+      "dice": 0.86486,
+      "encoded": "g7eb1fb2c573759a8aa69",
+      "english": "eight",
+      "latin": "octo",
+      "p": 6.25742233629194e-14,
+      "shared_chapters": 16
+    },
+    {
+      "category": null,
+      "dice": 0.84615,
+      "encoded": "g1c4e856935334aca0791",
+      "english": "eleazar",
+      "latin": "eleazar",
+      "p": 1.4404635392081953e-09,
+      "shared_chapters": 11
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g5ce0024be4109bd3bd00",
+      "english": "eleven",
+      "latin": "undecim",
+      "p": 1.055284644108568e-12,
+      "shared_chapters": 11
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g4e4b61dc85c4c9747f81",
+      "english": "eliab",
+      "latin": "eliab",
+      "p": 6.924788867161703e-07,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.85714,
+      "encoded": "g81924c5c9deacfdfb88b",
+      "english": "elias",
+      "latin": "elias",
+      "p": 1.5102389598766538e-07,
+      "shared_chapters": 9
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g183c9d1175015167b853",
+      "english": "eliasaph",
+      "latin": "eliasaph",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.96296,
+      "encoded": "g455e881ef12d1b69567b",
+      "english": "ephraim",
+      "latin": "ephraim",
+      "p": 3.26960088343469e-14,
+      "shared_chapters": 13
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g1fd5cda6a1fd0a20b39c",
+      "english": "esau",
+      "latin": "esau",
+      "p": 6.86472254489388e-10,
+      "shared_chapters": 9
+    },
+    {
+      "category": null,
+      "dice": 0.86667,
+      "encoded": "g2497727a3d56ee5eacc7",
+      "english": "eternal",
+      "latin": "ternam",
+      "p": 2.538649282892306e-11,
+      "shared_chapters": 13
+    },
+    {
+      "category": null,
+      "dice": 0.73684,
+      "encoded": "g45e0556f3095845e1cb1",
+      "english": "face",
+      "latin": "faciem",
+      "p": 1.3504268171958374e-19,
+      "shared_chapters": 49
+    },
+    {
+      "category": null,
+      "dice": 0.82353,
+      "encoded": "g21e20d4346b70de5c6fc",
+      "english": "faithful",
+      "latin": "fidelis",
+      "p": 0.00019814129211905351,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.7619,
+      "encoded": "g1b254912b132f05abdc6",
+      "english": "famine",
+      "latin": "fames",
+      "p": 9.019902187863315e-05,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.80899,
+      "encoded": "g71117e43eb313452471a",
+      "english": "feet",
+      "latin": "pedes",
+      "p": 5.410004722900656e-23,
+      "shared_chapters": 36
+    },
+    {
+      "category": null,
+      "dice": 0.8,
+      "encoded": "ga1335679cd8f8732451d",
+      "english": "fifteen",
+      "latin": "quindecim",
+      "p": 0.0022519413396009857,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.97872,
+      "encoded": "g589341066b43892feee9",
+      "english": "fifty",
+      "latin": "quinquaginta",
+      "p": 1.6814520964232324e-25,
+      "shared_chapters": 23
+    },
+    {
+      "category": null,
+      "dice": 0.93976,
+      "encoded": "g2b9f986bd143f3cc1401",
+      "english": "five",
+      "latin": "quinque",
+      "p": 2.7396879065870698e-34,
+      "shared_chapters": 39
+    },
+    {
+      "category": null,
+      "dice": 0.85714,
+      "encoded": "geb576e2f4b7e56e89da2",
+      "english": "flood",
+      "latin": "diluvium",
+      "p": 0.0007506471132003286,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gd5446ba3a955937771e7",
+      "english": "footstool",
+      "latin": "scabellum",
+      "p": 2.6808825471440305e-05,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.97143,
+      "encoded": "g18cd2c66ae0d9b940bb0",
+      "english": "forty",
+      "latin": "quadraginta",
+      "p": 2.2114466902378593e-34,
+      "shared_chapters": 34
+    },
+    {
+      "category": null,
+      "dice": 0.89744,
+      "encoded": "gbb83ff773919b686d55f",
+      "english": "four",
+      "latin": "quatuor",
+      "p": 7.331472248060439e-30,
+      "shared_chapters": 35
+    },
+    {
+      "category": null,
+      "dice": 0.93333,
+      "encoded": "g2919448846c7e5dd5361",
+      "english": "fourscore",
+      "latin": "octoginta",
+      "p": 5.539831093729362e-06,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.83333,
+      "encoded": "g41896477a5c800e2c6ae",
+      "english": "fourteen",
+      "latin": "quatuordecim",
+      "p": 0.02552200184881117,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g04cf4ea12a67440547d9",
+      "english": "gamaliel",
+      "latin": "gamaliel",
+      "p": 2.6808825471440305e-05,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.71038,
+      "encoded": "g89333b1e5c7d6b44ed50",
+      "english": "gave",
+      "latin": "dedit",
+      "p": 5.975231909440577e-15,
+      "shared_chapters": 65
+    },
+    {
+      "category": null,
+      "dice": 0.8,
+      "encoded": "g4f99a524ac127dc9100c",
+      "english": "gavest",
+      "latin": "dedisti",
+      "p": 0.0022519413396009857,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.76596,
+      "encoded": "g0be329adb3b39704b5ec",
+      "english": "generations",
+      "latin": "generationes",
+      "p": 6.729683972945521e-14,
+      "shared_chapters": 18
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "ga299164e21cce8180236",
+      "english": "gilead",
+      "latin": "galaad",
+      "p": 2.5614636361544332e-11,
+      "shared_chapters": 10
+    },
+    {
+      "category": null,
+      "dice": 0.75,
+      "encoded": "g19c9a63ae4d4d5278551",
+      "english": "gods",
+      "latin": "deos",
+      "p": 2.096926802994319e-15,
+      "shared_chapters": 21
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g986b5e5620b3ff261c61",
+      "english": "goshen",
+      "latin": "gessen",
+      "p": 2.6808825471440305e-05,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.70968,
+      "encoded": "g5a63af9aada447205d87",
+      "english": "gospel",
+      "latin": "evangelium",
+      "p": 1.772456088244751e-07,
+      "shared_chapters": 11
+    },
+    {
+      "category": null,
+      "dice": 0.75449,
+      "encoded": "g5f9e73824aeeed0b4e21",
+      "english": "hands",
+      "latin": "manus",
+      "p": 1.9360498703233484e-19,
+      "shared_chapters": 63
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "ga5e3ef3fd1bad78b8925",
+      "english": "haran",
+      "latin": "haran",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.9,
+      "encoded": "ga4383eb2107416c9c382",
+      "english": "harvest",
+      "latin": "messis",
+      "p": 3.7755973996916346e-08,
+      "shared_chapters": 9
+    },
+    {
+      "category": null,
+      "dice": 0.76712,
+      "encoded": "g0bbde987bfdf5d835c8a",
+      "english": "head",
+      "latin": "caput",
+      "p": 9.216622552053632e-19,
+      "shared_chapters": 28
+    },
+    {
+      "category": null,
+      "dice": 0.85714,
+      "encoded": "gf4d9d0a324be0d1a27e0",
+      "english": "heareth",
+      "latin": "audit",
+      "p": 1.5102389598766538e-07,
+      "shared_chapters": 9
+    },
+    {
+      "category": null,
+      "dice": 0.82353,
+      "encoded": "g1519882e4b13161f85c1",
+      "english": "hebrews",
+      "latin": "hebrorum",
+      "p": 0.00019814129211905351,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g5067a13076a62ecb2ac2",
+      "english": "hebron",
+      "latin": "hebron",
+      "p": 6.924788867161703e-07,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g3fa977290fecfa8ae018",
+      "english": "heir",
+      "latin": "hres",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.85714,
+      "encoded": "gace302609e84d1da4cfb",
+      "english": "herb",
+      "latin": "herbam",
+      "p": 0.001309477574780278,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.73913,
+      "encoded": "g87c7bebaa6932210767a",
+      "english": "hither",
+      "latin": "huc",
+      "p": 1.6153448408229637e-10,
+      "shared_chapters": 17
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g2881b39ea348f4b3f17e",
+      "english": "horeb",
+      "latin": "horeb",
+      "p": 6.86472254489388e-10,
+      "shared_chapters": 9
+    },
+    {
+      "category": null,
+      "dice": 0.83333,
+      "encoded": "gff60dedc66373f8653af",
+      "english": "horns",
+      "latin": "cornua",
+      "p": 0.02552200184881117,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.85366,
+      "encoded": "g74b2ed959395f781ce47",
+      "english": "hour",
+      "latin": "hora",
+      "p": 9.894639571803111e-26,
+      "shared_chapters": 35
+    },
+    {
+      "category": null,
+      "dice": 0.72093,
+      "encoded": "gd4a803915197ae2e38d3",
+      "english": "how",
+      "latin": "quomodo",
+      "p": 2.097503792257912e-19,
+      "shared_chapters": 62
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gf85485f98c351174de58",
+      "english": "hur",
+      "latin": "hur",
+      "p": 2.6808825471440305e-05,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.83333,
+      "encoded": "gabc38877875d2fdf8ec1",
+      "english": "images",
+      "latin": "statuas",
+      "p": 0.04361795904203338,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.83333,
+      "encoded": "g3454de4b852758231701",
+      "english": "impossible",
+      "latin": "impossibile",
+      "p": 0.04361795904203338,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.83333,
+      "encoded": "gf51151a87ae6f2355a71",
+      "english": "interpreted",
+      "latin": "interpretatum",
+      "p": 0.02552200184881117,
+      "shared_chapters": 5
+    },
+    {
+      "category": "person",
+      "dice": 1.0,
+      "encoded": "gebcb76c45f18f6b790b7",
+      "english": "isaac",
+      "latin": "isaac",
+      "p": 1.1547009209239071e-39,
+      "shared_chapters": 37
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g5092e7c014201bc96b2d",
+      "english": "ishmael",
+      "latin": "ismal",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": "place",
+      "dice": 0.97761,
+      "encoded": "gc9990e70f9477a7b0f4a",
+      "english": "israel",
+      "latin": "isral",
+      "p": 9.42201655083586e-65,
+      "shared_chapters": 131
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g9d8a70844daf042412be",
+      "english": "ithamar",
+      "latin": "ithamar",
+      "p": 6.924788867161703e-07,
+      "shared_chapters": 7
+    },
+    {
+      "category": "person",
+      "dice": 0.97917,
+      "encoded": "g5889258a40066dd2ba6b",
+      "english": "jacob",
+      "latin": "jacob",
+      "p": 9.493880586182117e-44,
+      "shared_chapters": 47
+    },
+    {
+      "category": null,
+      "dice": 0.7027,
+      "encoded": "g93510398c1819415406d",
+      "english": "james",
+      "latin": "jacobum",
+      "p": 5.829567591128714e-09,
+      "shared_chapters": 13
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gc9597b3cf8ebb3405627",
+      "english": "jericho",
+      "latin": "jericho",
+      "p": 1.2384851831192005e-16,
+      "shared_chapters": 14
+    },
+    {
+      "category": "person",
+      "dice": 0.89247,
+      "encoded": "g7beb83045cffc36166df",
+      "english": "jesus",
+      "latin": "jesus",
+      "p": 1.6438211221862062e-43,
+      "shared_chapters": 83
+    },
+    {
+      "category": "place",
+      "dice": 0.90323,
+      "encoded": "ge79df4dedb1198332327",
+      "english": "jordan",
+      "latin": "jordanem",
+      "p": 1.09355952507212e-25,
+      "shared_chapters": 28
+    },
+    {
+      "category": "person",
+      "dice": 0.96552,
+      "encoded": "g902d3a0176e6a9ee11c6",
+      "english": "joseph",
+      "latin": "joseph",
+      "p": 2.1905178729175407e-39,
+      "shared_chapters": 42
+    },
+    {
+      "category": "person",
+      "dice": 0.73171,
+      "encoded": "g9acbc0dcb82256d14825",
+      "english": "judas",
+      "latin": "judas",
+      "p": 2.5895017504857212e-09,
+      "shared_chapters": 15
+    },
+    {
+      "category": null,
+      "dice": 0.7619,
+      "encoded": "gc723bb50b08dc5de357d",
+      "english": "judges",
+      "latin": "judices",
+      "p": 9.019902187863315e-05,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.82353,
+      "encoded": "g168c464ba4812781bfb1",
+      "english": "judgments",
+      "latin": "judicia",
+      "p": 5.5451551109618896e-11,
+      "shared_chapters": 14
+    },
+    {
+      "category": null,
+      "dice": 0.875,
+      "encoded": "gc65d7531fdcf4de962c1",
+      "english": "kadesh",
+      "latin": "cades",
+      "p": 4.417502349925673e-05,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g10a4e9b5a3eb2d6ece5f",
+      "english": "kadeshbarnea",
+      "latin": "cadesbarne",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.77895,
+      "encoded": "g13ce5d3697e0ef02a16f",
+      "english": "king",
+      "latin": "rex",
+      "p": 3.0938871777222947e-22,
+      "shared_chapters": 37
+    },
+    {
+      "category": null,
+      "dice": 0.8547,
+      "encoded": "g5875ca3ddd22fe367fe5",
+      "english": "kingdom",
+      "latin": "regnum",
+      "p": 9.743549609647762e-32,
+      "shared_chapters": 50
+    },
+    {
+      "category": null,
+      "dice": 0.8125,
+      "encoded": "gd53467d86dd4fbd4f133",
+      "english": "kings",
+      "latin": "reges",
+      "p": 6.336486512096428e-11,
+      "shared_chapters": 13
+    },
+    {
+      "category": null,
+      "dice": 0.72727,
+      "encoded": "gd73fcd974fbfbebb6c3c",
+      "english": "kissed",
+      "latin": "osculatus",
+      "p": 6.161523249803435e-05,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g97c8c54e8bbf06f265b1",
+      "english": "kohath",
+      "latin": "caath",
+      "p": 6.924788867161703e-07,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g331e607097deb2af3d1d",
+      "english": "korah",
+      "latin": "core",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g5fb844249660cdbfc2f2",
+      "english": "laban",
+      "latin": "laban",
+      "p": 2.5614636361544332e-11,
+      "shared_chapters": 10
+    },
+    {
+      "category": null,
+      "dice": 0.875,
+      "encoded": "ga46e74bde1b6b6696707",
+      "english": "lamps",
+      "latin": "lucernas",
+      "p": 2.492923992178213e-05,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.9,
+      "encoded": "gc2653910c59d21d85b76",
+      "english": "lawful",
+      "latin": "licet",
+      "p": 4.861449865552203e-17,
+      "shared_chapters": 18
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gf0e4d65a7ad7666bbfdd",
+      "english": "leaves",
+      "latin": "folia",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.95833,
+      "encoded": "g3f7eb21420d60f85a345",
+      "english": "levi",
+      "latin": "levi",
+      "p": 2.1018151205290406e-24,
+      "shared_chapters": 23
+    },
+    {
+      "category": null,
+      "dice": 0.93333,
+      "encoded": "gbbb76d7e810136c832a8",
+      "english": "levite",
+      "latin": "levites",
+      "p": 5.539831093729362e-06,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.77273,
+      "encoded": "g03535ddcfc7c9751cfaf",
+      "english": "loud",
+      "latin": "voce",
+      "p": 4.8982941518164746e-12,
+      "shared_chapters": 17
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g185dcd2a16481d3e8f87",
+      "english": "machir",
+      "latin": "machir",
+      "p": 2.6808825471440305e-05,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gc3405c95f5dc51cf7404",
+      "english": "magdalene",
+      "latin": "magdalene",
+      "p": 2.0517892939738375e-08,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g3c85216233c578f0ff64",
+      "english": "mamre",
+      "latin": "mambre",
+      "p": 2.0517892939738375e-08,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.75,
+      "encoded": "g506396dc0ceb44684e94",
+      "english": "marriage",
+      "latin": "nuptias",
+      "p": 0.020752638152861925,
+      "shared_chapters": 6
+    },
+    {
+      "category": "person",
+      "dice": 0.85,
+      "encoded": "g9b23ce818a99295c80cf",
+      "english": "mary",
+      "latin": "maria",
+      "p": 2.792399023071602e-14,
+      "shared_chapters": 17
+    },
+    {
+      "category": null,
+      "dice": 0.77108,
+      "encoded": "g4f5500d21c937bd98025",
+      "english": "master",
+      "latin": "magister",
+      "p": 2.2664427064613394e-19,
+      "shared_chapters": 32
+    },
+    {
+      "category": null,
+      "dice": 0.85714,
+      "encoded": "g6e1a14cbf818210f95a6",
+      "english": "messengers",
+      "latin": "nuntios",
+      "p": 0.0007506471132003286,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.88889,
+      "encoded": "gb1b547d97b58e9bbb6fe",
+      "english": "midian",
+      "latin": "madian",
+      "p": 1.6564575500828935e-06,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "ge4cf95d7591210d9356f",
+      "english": "milcah",
+      "latin": "melcha",
+      "p": 2.6808825471440305e-05,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.9375,
+      "encoded": "g8aeb3e4ec12014d72b05",
+      "english": "milk",
+      "latin": "lacte",
+      "p": 9.606501040164142e-16,
+      "shared_chapters": 15
+    },
+    {
+      "category": null,
+      "dice": 0.97143,
+      "encoded": "g591fa6c56cd25447efef",
+      "english": "moab",
+      "latin": "moab",
+      "p": 5.057384069578384e-19,
+      "shared_chapters": 17
+    },
+    {
+      "category": null,
+      "dice": 0.86364,
+      "encoded": "g7530eaea15d636918365",
+      "english": "month",
+      "latin": "mense",
+      "p": 2.527114887989947e-17,
+      "shared_chapters": 19
+    },
+    {
+      "category": null,
+      "dice": 0.7,
+      "encoded": "ge301a0ce7ee5f37584fa",
+      "english": "months",
+      "latin": "menses",
+      "p": 0.0011882937696049481,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.85714,
+      "encoded": "g728c67aa6257be4ed574",
+      "english": "morning",
+      "latin": "mane",
+      "p": 5.944052316991034e-28,
+      "shared_chapters": 42
+    },
+    {
+      "category": "person",
+      "dice": 0.88172,
+      "encoded": "gf7eef7985289fa0cf87e",
+      "english": "moses",
+      "latin": "moyses",
+      "p": 4.8979143391267285e-43,
+      "shared_chapters": 82
+    },
+    {
+      "category": null,
+      "dice": 0.90909,
+      "encoded": "g5871f054df8392d6051e",
+      "english": "nahor",
+      "latin": "nachor",
+      "p": 0.007292000528231763,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.83333,
+      "encoded": "g377a8f263073429152e2",
+      "english": "naked",
+      "latin": "nudus",
+      "p": 0.02552200184881117,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.79821,
+      "encoded": "g7dc28044e8c6349a3f5b",
+      "english": "name",
+      "latin": "nomen",
+      "p": 5.630337265694833e-27,
+      "shared_chapters": 89
+    },
+    {
+      "category": null,
+      "dice": 0.78049,
+      "encoded": "g2773e20ecf2f2441d145",
+      "english": "names",
+      "latin": "nomina",
+      "p": 3.9527835608323036e-11,
+      "shared_chapters": 16
+    },
+    {
+      "category": null,
+      "dice": 0.77966,
+      "encoded": "gcdff454f4519fe19ada3",
+      "english": "nation",
+      "latin": "gentem",
+      "p": 1.3395649671455864e-16,
+      "shared_chapters": 23
+    },
+    {
+      "category": null,
+      "dice": 0.75676,
+      "encoded": "g6b91945ac80a3808c98b",
+      "english": "night",
+      "latin": "nocte",
+      "p": 3.006763321192752e-20,
+      "shared_chapters": 42
+    },
+    {
+      "category": null,
+      "dice": 0.8,
+      "encoded": "ge16fd17dfa374d1d638c",
+      "english": "nights",
+      "latin": "noctibus",
+      "p": 0.005221290805839924,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.96,
+      "encoded": "g97bafd5c57bf32fb515a",
+      "english": "nine",
+      "latin": "novem",
+      "p": 6.188887386501377e-13,
+      "shared_chapters": 12
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g31c6597f9ae79c468af0",
+      "english": "nun",
+      "latin": "nun",
+      "p": 4.760682605001059e-14,
+      "shared_chapters": 12
+    },
+    {
+      "category": null,
+      "dice": 0.70588,
+      "encoded": "g98fcca1d804befb1eca1",
+      "english": "olives",
+      "latin": "oliveti",
+      "p": 0.03891038864458161,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.81081,
+      "encoded": "g43c0463023db5e0caa12",
+      "english": "parable",
+      "latin": "parabolam",
+      "p": 1.2046552304365833e-12,
+      "shared_chapters": 15
+    },
+    {
+      "category": null,
+      "dice": 0.92308,
+      "encoded": "gf51fbe0c54e33d55eb47",
+      "english": "parables",
+      "latin": "parabolis",
+      "p": 0.00018766177830008214,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.83333,
+      "encoded": "g47a8b4029dff37f079a0",
+      "english": "paran",
+      "latin": "pharan",
+      "p": 0.04361795904203338,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.92308,
+      "encoded": "g4d414de79bc5a2f52b8d",
+      "english": "parents",
+      "latin": "parentes",
+      "p": 0.00018766177830008214,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gb72c1a10b6ea00c9d89c",
+      "english": "perverse",
+      "latin": "perversa",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": "person",
+      "dice": 0.95238,
+      "encoded": "ge41f3fd92b9f38a75bf0",
+      "english": "peter",
+      "latin": "petrus",
+      "p": 6.806669203779105e-37,
+      "shared_chapters": 40
+    },
+    {
+      "category": null,
+      "dice": 0.92308,
+      "encoded": "g48899f0ddbf4e916cb4b",
+      "english": "pharisee",
+      "latin": "pharisus",
+      "p": 0.00018766177830008214,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.79412,
+      "encoded": "g26687f348388ce5a5fcf",
+      "english": "pharisees",
+      "latin": "pharisi",
+      "p": 1.048288372048039e-18,
+      "shared_chapters": 27
+    },
+    {
+      "category": null,
+      "dice": 0.75,
+      "encoded": "gfd935614788b46afaac4",
+      "english": "pillar",
+      "latin": "columna",
+      "p": 0.005629853349002464,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g5390aacf1d3104856f88",
+      "english": "pisgah",
+      "latin": "phasga",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.8,
+      "encoded": "g9dd3a306ce15612bf4a5",
+      "english": "plains",
+      "latin": "campestribus",
+      "p": 0.0022519413396009857,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.70588,
+      "encoded": "gba72fe33583bd5a51448",
+      "english": "planted",
+      "latin": "plantavit",
+      "p": 0.012385677367805421,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.73171,
+      "encoded": "g75d2de10da488753109c",
+      "english": "priests",
+      "latin": "sacerdotum",
+      "p": 9.333647207768161e-17,
+      "shared_chapters": 30
+    },
+    {
+      "category": null,
+      "dice": 0.82353,
+      "encoded": "g3f4a591bc5efa2cadf8c",
+      "english": "publicans",
+      "latin": "publicani",
+      "p": 8.309746640594043e-05,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gbfa6e75a48b6700f0b65",
+      "english": "rachel",
+      "latin": "rachel",
+      "p": 2.0517892939738375e-08,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.88889,
+      "encoded": "ge7450c751e1b16db5d35",
+      "english": "ram",
+      "latin": "arietem",
+      "p": 9.233051822882271e-07,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.73684,
+      "encoded": "g532584dcae3f63ed373f",
+      "english": "remission",
+      "latin": "remissionem",
+      "p": 0.0005484432782792069,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.93617,
+      "encoded": "g8f2f14eae93c5fdeda6c",
+      "english": "reuben",
+      "latin": "ruben",
+      "p": 1.7865428524496844e-22,
+      "shared_chapters": 22
+    },
+    {
+      "category": null,
+      "dice": 0.81818,
+      "encoded": "gff85231149fc1c602402",
+      "english": "rod",
+      "latin": "virgam",
+      "p": 1.4950238658778964e-06,
+      "shared_chapters": 9
+    },
+    {
+      "category": null,
+      "dice": 0.83117,
+      "encoded": "g9951e66a168084df5995",
+      "english": "saith",
+      "latin": "dicit",
+      "p": 7.694780094244444e-31,
+      "shared_chapters": 64
+    },
+    {
+      "category": null,
+      "dice": 0.875,
+      "encoded": "g70670bc26b2b013a52d3",
+      "english": "savour",
+      "latin": "odorem",
+      "p": 2.492923992178213e-05,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.75676,
+      "encoded": "g42aec1329dfb58fdacbe",
+      "english": "sayest",
+      "latin": "dicis",
+      "p": 3.0594484072913817e-09,
+      "shared_chapters": 14
+    },
+    {
+      "category": null,
+      "dice": 0.76667,
+      "encoded": "g8206c8540259f786d4a0",
+      "english": "scribes",
+      "latin": "scrib",
+      "p": 4.278655792874437e-17,
+      "shared_chapters": 23
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g23d69c84515301dd48f8",
+      "english": "scrip",
+      "latin": "peram",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.7619,
+      "encoded": "g62b752c3ecfa70973f86",
+      "english": "scripture",
+      "latin": "scriptura",
+      "p": 9.019902187863315e-05,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.75,
+      "encoded": "g410b207c6429d682bec8",
+      "english": "scriptures",
+      "latin": "scripturas",
+      "p": 0.015614013937676207,
+      "shared_chapters": 6
+    },
+    {
+      "category": "place",
+      "dice": 0.85437,
+      "encoded": "g9157be57822fab589d16",
+      "english": "sea",
+      "latin": "mare",
+      "p": 4.1156780444921587e-29,
+      "shared_chapters": 44
+    },
+    {
+      "category": null,
+      "dice": 0.70213,
+      "encoded": "g034e91eb2dc2936ab5f4",
+      "english": "seed",
+      "latin": "semen",
+      "p": 6.728038104413374e-18,
+      "shared_chapters": 33
+    },
+    {
+      "category": null,
+      "dice": 0.75,
+      "encoded": "gd8339640971567869d7d",
+      "english": "seeketh",
+      "latin": "qurit",
+      "p": 0.020752638152861925,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g6910ff237a250384ae3a",
+      "english": "seir",
+      "latin": "seir",
+      "p": 2.0517892939738375e-08,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.70056,
+      "encoded": "g1557cb8c3ba7ced66cfc",
+      "english": "sent",
+      "latin": "misit",
+      "p": 4.62787027656419e-17,
+      "shared_chapters": 62
+    },
+    {
+      "category": null,
+      "dice": 0.93333,
+      "encoded": "g0e74865e989836ce5ccd",
+      "english": "seven",
+      "latin": "septem",
+      "p": 3.275835786996826e-43,
+      "shared_chapters": 56
+    },
+    {
+      "category": null,
+      "dice": 0.78947,
+      "encoded": "g6401b43f7f86b33c728b",
+      "english": "seventh",
+      "latin": "septimo",
+      "p": 3.4633837875051766e-12,
+      "shared_chapters": 15
+    },
+    {
+      "category": "animal",
+      "dice": 0.7,
+      "encoded": "gc0bddef418739f38e885",
+      "english": "sheep",
+      "latin": "oves",
+      "p": 8.861713083225776e-13,
+      "shared_chapters": 28
+    },
+    {
+      "category": null,
+      "dice": 0.88889,
+      "encoded": "g4019c0cf2c13b94e3a0b",
+      "english": "shekels",
+      "latin": "siclos",
+      "p": 9.233051822882271e-07,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.875,
+      "encoded": "g6444cd3128babac51f9d",
+      "english": "shewbread",
+      "latin": "propositionis",
+      "p": 2.492923992178213e-05,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.94737,
+      "encoded": "g2e954af89fe407bbb5a1",
+      "english": "shittim",
+      "latin": "setim",
+      "p": 6.864722544893881e-09,
+      "shared_chapters": 9
+    },
+    {
+      "category": null,
+      "dice": 0.70968,
+      "encoded": "g82ec82e8f5fc1279adc6",
+      "english": "signs",
+      "latin": "signa",
+      "p": 1.4052342054253186e-12,
+      "shared_chapters": 22
+    },
+    {
+      "category": null,
+      "dice": 0.95238,
+      "encoded": "ga42d3715d28b0068e2eb",
+      "english": "simeon",
+      "latin": "simeon",
+      "p": 2.5552223336602096e-21,
+      "shared_chapters": 20
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g655c253c1ddf4d29b4aa",
+      "english": "sinai",
+      "latin": "sinai",
+      "p": 2.3354292024533494e-15,
+      "shared_chapters": 13
+    },
+    {
+      "category": null,
+      "dice": 0.7619,
+      "encoded": "g5c02fb476e8a07ab6bed",
+      "english": "sinners",
+      "latin": "peccatores",
+      "p": 2.6406528213443292e-05,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.71795,
+      "encoded": "gc1bd4d63914ed12e3994",
+      "english": "sister",
+      "latin": "soror",
+      "p": 5.520423855235525e-10,
+      "shared_chapters": 14
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gceecdf4586f1a90b7605",
+      "english": "sisters",
+      "latin": "sorores",
+      "p": 2.6808825471440305e-05,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.89744,
+      "encoded": "ga5c9ab33f604297d9af9",
+      "english": "six",
+      "latin": "sex",
+      "p": 4.77229102627928e-29,
+      "shared_chapters": 35
+    },
+    {
+      "category": null,
+      "dice": 0.95652,
+      "encoded": "g24c19870af07bc4b7e5c",
+      "english": "soldiers",
+      "latin": "milites",
+      "p": 1.2663415729302816e-11,
+      "shared_chapters": 11
+    },
+    {
+      "category": null,
+      "dice": 0.71111,
+      "encoded": "g7f3f352530737a8b7bae",
+      "english": "sought",
+      "latin": "qurebant",
+      "p": 2.1343540807298765e-10,
+      "shared_chapters": 16
+    },
+    {
+      "category": null,
+      "dice": 0.77273,
+      "encoded": "g34b8754c98972e9c53c8",
+      "english": "soul",
+      "latin": "anima",
+      "p": 1.4262279193728674e-18,
+      "shared_chapters": 34
+    },
+    {
+      "category": null,
+      "dice": 0.77778,
+      "encoded": "g812114223a2dc6841528",
+      "english": "statutes",
+      "latin": "cremonias",
+      "p": 1.0948763638418678e-09,
+      "shared_chapters": 14
+    },
+    {
+      "category": null,
+      "dice": 0.8,
+      "encoded": "gb25173235280b32b93e1",
+      "english": "stretch",
+      "latin": "extende",
+      "p": 3.0167023223536163e-05,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.7,
+      "encoded": "g29abd2410302fa9b7001",
+      "english": "suddenly",
+      "latin": "subito",
+      "p": 0.0011882937696049481,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.73077,
+      "encoded": "gf17a2f90a8e92016c55f",
+      "english": "sware",
+      "latin": "juravit",
+      "p": 4.6811966023449583e-11,
+      "shared_chapters": 19
+    },
+    {
+      "category": null,
+      "dice": 0.90909,
+      "encoded": "g1884401b86b091e449d4",
+      "english": "swine",
+      "latin": "porcos",
+      "p": 0.007292000528231763,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.88889,
+      "encoded": "g12ccb49f398a91b2d720",
+      "english": "synagogues",
+      "latin": "synagogis",
+      "p": 7.0290052491035174e-15,
+      "shared_chapters": 16
+    },
+    {
+      "category": null,
+      "dice": 0.83333,
+      "encoded": "g2cecda3c31d6e5644396",
+      "english": "syria",
+      "latin": "syriam",
+      "p": 0.04361795904203338,
+      "shared_chapters": 5
+    },
+    {
+      "category": "object",
+      "dice": 0.85714,
+      "encoded": "gca5c1c730dccd7ddeed4",
+      "english": "temple",
+      "latin": "templo",
+      "p": 9.710494072710946e-25,
+      "shared_chapters": 30
+    },
+    {
+      "category": null,
+      "dice": 0.92308,
+      "encoded": "ga4843017b32ee0b951dd",
+      "english": "tempting",
+      "latin": "tentantes",
+      "p": 0.00018766177830008214,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.86957,
+      "encoded": "g8763fc429192608925fe",
+      "english": "ten",
+      "latin": "decem",
+      "p": 1.5926859680140267e-23,
+      "shared_chapters": 30
+    },
+    {
+      "category": null,
+      "dice": 0.8,
+      "encoded": "g29d6c371e3a9256ef26b",
+      "english": "thanks",
+      "latin": "gratias",
+      "p": 3.0167023223536163e-05,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.82569,
+      "encoded": "g3124a9e548316f353e3d",
+      "english": "thence",
+      "latin": "inde",
+      "p": 9.204700958794034e-26,
+      "shared_chapters": 45
+    },
+    {
+      "category": null,
+      "dice": 0.98361,
+      "encoded": "g80f4b00872067b6d5eea",
+      "english": "thirty",
+      "latin": "triginta",
+      "p": 3.551248481090526e-32,
+      "shared_chapters": 30
+    },
+    {
+      "category": null,
+      "dice": 0.85714,
+      "encoded": "gdade6d52ce526e03df58",
+      "english": "thomas",
+      "latin": "thomas",
+      "p": 0.0007506471132003286,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.81818,
+      "encoded": "gd2cfb62a3272dcf2a2e8",
+      "english": "thoughts",
+      "latin": "cogitationes",
+      "p": 1.4950238658778964e-06,
+      "shared_chapters": 9
+    },
+    {
+      "category": null,
+      "dice": 0.86154,
+      "encoded": "g5cd6c3d6d17c9a03b162",
+      "english": "thousand",
+      "latin": "millia",
+      "p": 6.41391106607961e-22,
+      "shared_chapters": 28
+    },
+    {
+      "category": null,
+      "dice": 0.75,
+      "encoded": "ge0e30bc455ab0bc50e02",
+      "english": "threescore",
+      "latin": "septuaginta",
+      "p": 4.4439374187080117e-10,
+      "shared_chapters": 15
+    },
+    {
+      "category": null,
+      "dice": 0.85714,
+      "encoded": "g82974c653bc1e8759b90",
+      "english": "thrice",
+      "latin": "ter",
+      "p": 0.0007506471132003286,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gebadf27a13260a1f6512",
+      "english": "tongues",
+      "latin": "linguis",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.71795,
+      "encoded": "g3815e3f1250a6e9ca02e",
+      "english": "tribe",
+      "latin": "tribu",
+      "p": 2.4693440795778593e-08,
+      "shared_chapters": 14
+    },
+    {
+      "category": null,
+      "dice": 0.70968,
+      "encoded": "g3a76d1fafcd0be64f536",
+      "english": "true",
+      "latin": "verum",
+      "p": 9.307393473910781e-07,
+      "shared_chapters": 11
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g4460dc8b2fd7480c7372",
+      "english": "twelve",
+      "latin": "duodecim",
+      "p": 8.636296357847828e-48,
+      "shared_chapters": 48
+    },
+    {
+      "category": null,
+      "dice": 0.98305,
+      "encoded": "gc0f51e47d12bda33432b",
+      "english": "twenty",
+      "latin": "viginti",
+      "p": 2.8409987848724207e-31,
+      "shared_chapters": 29
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "g096115bf8f89a2f91617",
+      "english": "unbelief",
+      "latin": "incredulitatem",
+      "p": 0.0012153334213719606,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.8,
+      "encoded": "g22dd9d5bd00f07903092",
+      "english": "unleavened",
+      "latin": "azymorum",
+      "p": 7.692075299371763e-08,
+      "shared_chapters": 10
+    },
+    {
+      "category": null,
+      "dice": 0.82353,
+      "encoded": "g89d048703a6a06634f49",
+      "english": "village",
+      "latin": "castellum",
+      "p": 0.00019814129211905351,
+      "shared_chapters": 7
+    },
+    {
+      "category": null,
+      "dice": 0.88,
+      "encoded": "gaf481f8aaa21da4d692e",
+      "english": "vineyard",
+      "latin": "vineam",
+      "p": 9.80938650760468e-10,
+      "shared_chapters": 11
+    },
+    {
+      "category": null,
+      "dice": 0.88889,
+      "encoded": "gf8865c13e2cd5065774b",
+      "english": "vow",
+      "latin": "votum",
+      "p": 9.233051822882271e-07,
+      "shared_chapters": 8
+    },
+    {
+      "category": null,
+      "dice": 0.7027,
+      "encoded": "g0a3160e5759a37d39f3c",
+      "english": "whence",
+      "latin": "unde",
+      "p": 1.4278313486134665e-13,
+      "shared_chapters": 26
+    },
+    {
+      "category": null,
+      "dice": 0.80874,
+      "encoded": "g7806cefe04f020cec743",
+      "english": "where",
+      "latin": "ubi",
+      "p": 4.656168508280946e-26,
+      "shared_chapters": 74
+    },
+    {
+      "category": null,
+      "dice": 0.83333,
+      "encoded": "g6cfd8cdb8985dd6c6d03",
+      "english": "wheresoever",
+      "latin": "ubicumque",
+      "p": 0.02552200184881117,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.75,
+      "encoded": "g9e3ac48ec7d43f94f9d8",
+      "english": "widow",
+      "latin": "vidua",
+      "p": 3.4357936337193875e-06,
+      "shared_chapters": 9
+    },
+    {
+      "category": null,
+      "dice": 0.76562,
+      "encoded": "g1b75225eee6a043f0565",
+      "english": "wife",
+      "latin": "uxorem",
+      "p": 1.4263788480038953e-24,
+      "shared_chapters": 49
+    },
+    {
+      "category": "object",
+      "dice": 0.80769,
+      "encoded": "g387df0704ec4382b6a7f",
+      "english": "wine",
+      "latin": "vinum",
+      "p": 2.749504188898597e-16,
+      "shared_chapters": 21
+    },
+    {
+      "category": null,
+      "dice": 0.90909,
+      "encoded": "g39c7a33e967789a85b28",
+      "english": "wings",
+      "latin": "alas",
+      "p": 0.007292000528231763,
+      "shared_chapters": 5
+    },
+    {
+      "category": null,
+      "dice": 0.78571,
+      "encoded": "gd720b295f75aedd2ee3e",
+      "english": "wisdom",
+      "latin": "sapientia",
+      "p": 1.3060202755487637e-08,
+      "shared_chapters": 11
+    },
+    {
+      "category": null,
+      "dice": 0.75862,
+      "encoded": "g18671368ea114ba6c37b",
+      "english": "witnesses",
+      "latin": "testes",
+      "p": 3.4723586430191246e-07,
+      "shared_chapters": 11
+    },
+    {
+      "category": null,
+      "dice": 0.7234,
+      "encoded": "g5bf17f95b51b2ff92bf9",
+      "english": "wives",
+      "latin": "uxores",
+      "p": 2.4172839810061517e-10,
+      "shared_chapters": 17
+    },
+    {
+      "category": null,
+      "dice": 1.0,
+      "encoded": "gefa51e665b1e7515b02f",
+      "english": "woe",
+      "latin": "v",
+      "p": 1.2384851831192005e-16,
+      "shared_chapters": 14
+    },
+    {
+      "category": null,
+      "dice": 0.84,
+      "encoded": "gd982bc88797ee08a2ec2",
+      "english": "woman",
+      "latin": "mulier",
+      "p": 2.6889852854123654e-27,
+      "shared_chapters": 42
+    },
+    {
+      "category": null,
+      "dice": 0.70588,
+      "encoded": "g64549df7f66c12717aeb",
+      "english": "word",
+      "latin": "verbum",
+      "p": 4.662061222387432e-16,
+      "shared_chapters": 54
+    },
+    {
+      "category": null,
+      "dice": 0.75949,
+      "encoded": "g5b367b3a08f4f45cf60e",
+      "english": "written",
+      "latin": "scriptum",
+      "p": 2.4128319367030244e-19,
+      "shared_chapters": 30
+    },
+    {
+      "category": null,
+      "dice": 0.75,
+      "encoded": "g247a5b2ca2c623c68846",
+      "english": "wrote",
+      "latin": "scripsit",
+      "p": 3.0424187381651564e-08,
+      "shared_chapters": 12
+    },
+    {
+      "category": null,
+      "dice": 0.71028,
+      "encoded": "g42cd2b93e961575576ce",
+      "english": "years",
+      "latin": "annis",
+      "p": 7.274558223410252e-21,
+      "shared_chapters": 38
+    },
+    {
+      "category": null,
+      "dice": 0.85714,
+      "encoded": "g7ad75ecaa16ead5ca099",
+      "english": "yoke",
+      "latin": "jugum",
+      "p": 0.001309477574780278,
+      "shared_chapters": 6
+    },
+    {
+      "category": null,
+      "dice": 0.88889,
+      "encoded": "gb6d305f5c873b38a54e1",
+      "english": "zebedee",
+      "latin": "zebedi",
+      "p": 9.233051822882271e-07,
+      "shared_chapters": 8
+    }
+  ],
+  "controls": {
+    "global": [
+      {
+        "conflicts": 0,
+        "matches": 0,
+        "paired": 277,
+        "proposed": 0,
+        "seed": 0,
+        "source_only": 0,
+        "source_types": 2949,
+        "target_only": 0,
+        "target_types": 5401,
+        "tests": 15927549
+      },
+      {
+        "conflicts": 0,
+        "matches": 0,
+        "paired": 277,
+        "proposed": 0,
+        "seed": 1,
+        "source_only": 0,
+        "source_types": 2949,
+        "target_only": 0,
+        "target_types": 5401,
+        "tests": 15927549
+      },
+      {
+        "conflicts": 0,
+        "matches": 0,
+        "paired": 277,
+        "proposed": 0,
+        "seed": 2,
+        "source_only": 0,
+        "source_types": 2949,
+        "target_only": 0,
+        "target_types": 5401,
+        "tests": 15927549
+      }
+    ],
+    "within_book": [
+      {
+        "conflicts": 0,
+        "matches": 0,
+        "paired": 277,
+        "proposed": 0,
+        "seed": 0,
+        "source_only": 0,
+        "source_types": 2949,
+        "target_only": 0,
+        "target_types": 5401,
+        "tests": 15927549
+      },
+      {
+        "conflicts": 0,
+        "matches": 0,
+        "paired": 277,
+        "proposed": 0,
+        "seed": 1,
+        "source_only": 0,
+        "source_types": 2949,
+        "target_only": 0,
+        "target_types": 5401,
+        "tests": 15927549
+      },
+      {
+        "conflicts": 0,
+        "matches": 0,
+        "paired": 277,
+        "proposed": 0,
+        "seed": 2,
+        "source_only": 0,
+        "source_types": 2949,
+        "target_only": 0,
+        "target_types": 5401,
+        "tests": 15927549
+      }
+    ]
+  },
+  "fixed_list": {
+    "details": [
+      {
+        "category": "person",
+        "dice": 1.0,
+        "encoded": "g676145d2f8b3d554a957",
+        "english": "aaron",
+        "expected": [
+          "aaron",
+          "aaronem",
+          "aaronis"
+        ],
+        "in_fixed_list": true,
+        "latin": "aaron",
+        "p": 4.934644454223067e-51,
+        "shared_chapters": 53
+      },
+      {
+        "category": "person",
+        "dice": 0.98876,
+        "encoded": "gacca983a615a9eaa3d07",
+        "english": "abraham",
+        "expected": [
+          "abrahae",
+          "abraham",
+          "abrahamo",
+          "abrahamum"
+        ],
+        "in_fixed_list": true,
+        "latin": "abraham",
+        "p": 2.390090423259728e-43,
+        "shared_chapters": 44
+      },
+      {
+        "category": "object",
+        "dice": 0.88571,
+        "encoded": "g6d6caffc9b0fc62dbafb",
+        "english": "altar",
+        "expected": [
+          "altare",
+          "altari",
+          "altaris"
+        ],
+        "in_fixed_list": true,
+        "latin": "altare",
+        "p": 8.845591766639526e-27,
+        "shared_chapters": 31
+      },
+      {
+        "category": "object",
+        "dice": 0.9,
+        "encoded": "gc32f1f1cac169437e630",
+        "english": "ark",
+        "expected": [
+          "arca",
+          "arcae",
+          "arcam"
+        ],
+        "in_fixed_list": true,
+        "latin": "arcam",
+        "p": 1.4228755564986878e-17,
+        "shared_chapters": 18
+      },
+      {
+        "category": "place",
+        "dice": 1.0,
+        "encoded": "g4132e86f00339665f434",
+        "english": "bethlehem",
+        "expected": [
+          "bethleem",
+          "bethlehem"
+        ],
+        "in_fixed_list": true,
+        "latin": "bethlehem",
+        "p": 0.0012153334213719606,
+        "shared_chapters": 5
+      },
+      {
+        "category": "object",
+        "dice": 0.74,
+        "encoded": "gbf2b30512f70f9638e1d",
+        "english": "bread",
+        "expected": [
+          "pane",
+          "panem",
+          "panis"
+        ],
+        "in_fixed_list": true,
+        "latin": "panem",
+        "p": 4.1243027290327223e-22,
+        "shared_chapters": 37
+      },
+      {
+        "category": "animal",
+        "dice": 0.92308,
+        "encoded": "g8363bf4ff3b770b15708",
+        "english": "camels",
+        "expected": [
+          "cameli",
+          "camelis",
+          "camelorum",
+          "camelos"
+        ],
+        "in_fixed_list": true,
+        "latin": "camelos",
+        "p": 0.00018766177830008214,
+        "shared_chapters": 6
+      },
+      {
+        "category": "place",
+        "dice": 0.78261,
+        "encoded": "g8e5fa0b52dd001712458",
+        "english": "egypt",
+        "expected": [
+          "aegypti",
+          "aegypto",
+          "aegyptum",
+          "aegyptus"
+        ],
+        "in_fixed_list": false,
+        "latin": "gypti",
+        "p": 6.438837784760842e-29,
+        "shared_chapters": 54
+      },
+      {
+        "category": "person",
+        "dice": 1.0,
+        "encoded": "gebcb76c45f18f6b790b7",
+        "english": "isaac",
+        "expected": [
+          "isaac",
+          "isaaci",
+          "isaacum"
+        ],
+        "in_fixed_list": true,
+        "latin": "isaac",
+        "p": 1.1547009209239071e-39,
+        "shared_chapters": 37
+      },
+      {
+        "category": "place",
+        "dice": 0.97761,
+        "encoded": "gc9990e70f9477a7b0f4a",
+        "english": "israel",
+        "expected": [
+          "israel",
+          "israhel"
+        ],
+        "in_fixed_list": false,
+        "latin": "isral",
+        "p": 9.42201655083586e-65,
+        "shared_chapters": 131
+      },
+      {
+        "category": "person",
+        "dice": 0.97917,
+        "encoded": "g5889258a40066dd2ba6b",
+        "english": "jacob",
+        "expected": [
+          "iacob",
+          "iacobi",
+          "jacob",
+          "jacobi"
+        ],
+        "in_fixed_list": true,
+        "latin": "jacob",
+        "p": 9.493880586182117e-44,
+        "shared_chapters": 47
+      },
+      {
+        "category": "person",
+        "dice": 0.89247,
+        "encoded": "g7beb83045cffc36166df",
+        "english": "jesus",
+        "expected": [
+          "iesu",
+          "iesum",
+          "iesus",
+          "jesu",
+          "jesum",
+          "jesus"
+        ],
+        "in_fixed_list": true,
+        "latin": "jesus",
+        "p": 1.6438211221862062e-43,
+        "shared_chapters": 83
+      },
+      {
+        "category": "place",
+        "dice": 0.90323,
+        "encoded": "ge79df4dedb1198332327",
+        "english": "jordan",
+        "expected": [
+          "iordane",
+          "iordanem",
+          "iordanis",
+          "jordane",
+          "jordanem",
+          "jordanis"
+        ],
+        "in_fixed_list": true,
+        "latin": "jordanem",
+        "p": 1.09355952507212e-25,
+        "shared_chapters": 28
+      },
+      {
+        "category": "person",
+        "dice": 0.96552,
+        "encoded": "g902d3a0176e6a9ee11c6",
+        "english": "joseph",
+        "expected": [
+          "ioseph",
+          "iosephum",
+          "joseph",
+          "josephum"
+        ],
+        "in_fixed_list": true,
+        "latin": "joseph",
+        "p": 2.1905178729175407e-39,
+        "shared_chapters": 42
+      },
+      {
+        "category": "person",
+        "dice": 0.73171,
+        "encoded": "g9acbc0dcb82256d14825",
+        "english": "judas",
+        "expected": [
+          "iudae",
+          "iudam",
+          "iudas",
+          "judae",
+          "judam",
+          "judas"
+        ],
+        "in_fixed_list": true,
+        "latin": "judas",
+        "p": 2.5895017504857212e-09,
+        "shared_chapters": 15
+      },
+      {
+        "category": "person",
+        "dice": 0.85,
+        "encoded": "g9b23ce818a99295c80cf",
+        "english": "mary",
+        "expected": [
+          "maria",
+          "mariae",
+          "mariam"
+        ],
+        "in_fixed_list": true,
+        "latin": "maria",
+        "p": 2.792399023071602e-14,
+        "shared_chapters": 17
+      },
+      {
+        "category": "person",
+        "dice": 0.88172,
+        "encoded": "gf7eef7985289fa0cf87e",
+        "english": "moses",
+        "expected": [
+          "moses",
+          "moyse",
+          "moysen",
+          "moyses",
+          "moysi",
+          "moysis"
+        ],
+        "in_fixed_list": true,
+        "latin": "moyses",
+        "p": 4.8979143391267285e-43,
+        "shared_chapters": 82
+      },
+      {
+        "category": "person",
+        "dice": 0.95238,
+        "encoded": "ge41f3fd92b9f38a75bf0",
+        "english": "peter",
+        "expected": [
+          "petri",
+          "petro",
+          "petrum",
+          "petrus"
+        ],
+        "in_fixed_list": true,
+        "latin": "petrus",
+        "p": 6.806669203779105e-37,
+        "shared_chapters": 40
+      },
+      {
+        "category": "place",
+        "dice": 0.85437,
+        "encoded": "g9157be57822fab589d16",
+        "english": "sea",
+        "expected": [
+          "mare",
+          "mari",
+          "maris"
+        ],
+        "in_fixed_list": true,
+        "latin": "mare",
+        "p": 4.1156780444921587e-29,
+        "shared_chapters": 44
+      },
+      {
+        "category": "animal",
+        "dice": 0.7,
+        "encoded": "gc0bddef418739f38e885",
+        "english": "sheep",
+        "expected": [
+          "oves",
+          "ovibus",
+          "ovis",
+          "ovium"
+        ],
+        "in_fixed_list": true,
+        "latin": "oves",
+        "p": 8.861713083225776e-13,
+        "shared_chapters": 28
+      },
+      {
+        "category": "object",
+        "dice": 0.85714,
+        "encoded": "gca5c1c730dccd7ddeed4",
+        "english": "temple",
+        "expected": [
+          "templi",
+          "templo",
+          "templum"
+        ],
+        "in_fixed_list": true,
+        "latin": "templo",
+        "p": 9.710494072710946e-25,
+        "shared_chapters": 30
+      },
+      {
+        "category": "object",
+        "dice": 0.80769,
+        "encoded": "g387df0704ec4382b6a7f",
+        "english": "wine",
+        "expected": [
+          "vini",
+          "vino",
+          "vinum"
+        ],
+        "in_fixed_list": true,
+        "latin": "vinum",
+        "p": 2.749504188898597e-16,
+        "shared_chapters": 21
+      }
+    ],
+    "in_fixed_list": 20,
+    "matched": 22,
+    "not_in_fixed_list": 2,
+    "size": 47
+  },
+  "input": {
+    "books": [
+      "Gen",
+      "Exod",
+      "Num",
+      "Deut",
+      "Matt",
+      "Mark",
+      "Luke",
+      "John",
+      "Acts"
+    ],
+    "dataset_pin": "9586bd8228a747962df1ee8692730422fb7eb2ec",
+    "encoded_latin_input_hash": "30b308433ed79e32f31bb3c927f47486f1d89d1ed49c7e8890e44a5a655fc8ca",
+    "english": {
+      "sha256": "952c4b97e500261f183afa82d997909139797d6830fe464d1d7b45a7c130397d",
+      "url": "https://raw.githubusercontent.com/midvash/bible-data/9586bd8228a747962df1ee8692730422fb7eb2ec/versions/en/kjv/kjv.json"
+    },
+    "english_input_hash": "7f5144701d98266fc136d178abafdb5f0e0b6e1e93379f03b93406c99eb0150c",
+    "english_tokens": 240938,
+    "latin": {
+      "sha256": "0c88b01f5054e43a392cda0848f78d8c9311dfce6cae7112eb7a498eb15f62bd",
+      "url": "https://raw.githubusercontent.com/midvash/bible-data/9586bd8228a747962df1ee8692730422fb7eb2ec/versions/la/clem/clem.json"
+    },
+    "latin_tokens": 159427,
+    "notes": "Chapter IDs only; no verse IDs paired, no target categories. Versification can differ. Exact surface-word mappings are manually preregistered, non-exhaustive. Not a blind test on an unknown language.",
+    "paired_chapters": 277,
+    "semantic_check_size": 47
+  },
+  "order": {
+    "examples": [
+      {
+        "doc": "Acts:1",
+        "same": true,
+        "source": [
+          [
+            13,
+            5
+          ],
+          [
+            13,
+            14
+          ]
+        ],
+        "target": [
+          [
+            13,
+            4
+          ],
+          [
+            13,
+            10
+          ]
+        ]
+      },
+      {
+        "doc": "Acts:1",
+        "same": true,
+        "source": [
+          [
+            12,
+            33
+          ],
+          [
+            12,
+            22
+          ]
+        ],
+        "target": [
+          [
+            12,
+            21
+          ],
+          [
+            12,
+            13
+          ]
+        ]
+      },
+      {
+        "doc": "Acts:1",
+        "same": true,
+        "source": [
+          [
+            12,
+            33
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "target": [
+          [
+            12,
+            21
+          ],
+          [
+            12,
+            16
+          ]
+        ]
+      },
+      {
+        "doc": "Acts:1",
+        "same": true,
+        "source": [
+          [
+            12,
+            33
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "target": [
+          [
+            12,
+            21
+          ],
+          [
+            12,
+            6
+          ]
+        ]
+      },
+      {
+        "doc": "Acts:1",
+        "same": true,
+        "source": [
+          [
+            12,
+            22
+          ],
+          [
+            12,
+            25
+          ]
+        ],
+        "target": [
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            16
+          ]
+        ]
+      },
+      {
+        "doc": "Acts:1",
+        "same": true,
+        "source": [
+          [
+            12,
+            22
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "target": [
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            6
+          ]
+        ]
+      },
+      {
+        "doc": "Acts:1",
+        "same": true,
+        "source": [
+          [
+            12,
+            25
+          ],
+          [
+            12,
+            13
+          ]
+        ],
+        "target": [
+          [
+            12,
+            16
+          ],
+          [
+            12,
+            6
+          ]
+        ]
+      },
+      {
+        "doc": "Acts:13",
+        "same": true,
+        "source": [
+          [
+            20,
+            22
+          ],
+          [
+            20,
+            20
+          ]
+        ],
+        "target": [
+          [
+            20,
+            14
+          ],
+          [
+            20,
+            13
+          ]
+        ]
+      },
+      {
+        "doc": "Acts:13",
+        "same": false,
+        "source": [
+          [
+            19,
+            15
+          ],
+          [
+            19,
+            7
+          ]
+        ],
+        "target": [
+          [
+            19,
+            4
+          ],
+          [
+            19,
+            10
+          ]
+        ]
+      },
+      {
+        "doc": "Acts:14",
+        "same": true,
+        "source": [
+          [
+            2,
+            29
+          ],
+          [
+            2,
+            21
+          ]
+        ],
+        "target": [
+          [
+            2,
+            20
+          ],
+          [
+            2,
+            15
+          ]
+        ]
+      }
+    ],
+    "fraction": 0.9731,
+    "pairs": 484,
+    "same": 471
+  },
+  "prediction_sha256": "e6cad4a73398ce6056b76d0b7b4b9703548c11c5bc0878bbd0b376a3c944183f",
+  "summary": {
+    "conflicts": 0,
+    "matches": 261,
+    "paired": 277,
+    "proposed": 22,
+    "source_only": 0,
+    "source_types": 2949,
+    "target_only": 0,
+    "target_types": 5401,
+    "tests": 15927549
+  }
+}

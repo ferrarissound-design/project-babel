@@ -1,0 +1,1828 @@
+{
+ "schema": "babel-structure-analysis-v1",
+ "version": "0.1.4",
+ "input": {
+  "format": "babel-public",
+  "language_id": "dorabella-1897-20261213",
+  "level": "C",
+  "has_word_boundaries": false,
+  "corrections_applied": [],
+  "low_confidence_symbols": 0,
+  "uncertain_marked": 0
+ },
+ "mode": "short-corpus",
+ "config": {
+  "alpha": 0.05,
+  "permutations": 4999,
+  "max_n": 8,
+  "max_gap": 8,
+  "subsamples": 10,
+  "subsample_fraction": 0.7,
+  "perturbations": 6,
+  "perturbation_rate": 0.05,
+  "compression_reps": 19,
+  "seed": 0
+ },
+ "verdict": {
+  "code": "structure_unstable",
+  "text": "多重検定を通った規則性が 2 件あるが、いずれも部分標本または転写の攪乱で再現しにくい。暫定的な観測として扱う",
+  "hypotheses": 2,
+  "stable_hypotheses": 0,
+  "global_structure": true
+ },
+ "statistics": {
+  "lines": 3,
+  "documents": 1,
+  "symbols_total": 87,
+  "symbol_types": 20,
+  "type_token_ratio": 0.23,
+  "hapax_types": 4,
+  "mean_count_per_type": 4.35,
+  "line_length": {
+   "min": 27,
+   "median": 29,
+   "max": 31
+  },
+  "top_symbols": [
+   {
+    "symbol": "P",
+    "count": 11
+   },
+   {
+    "symbol": "M",
+    "count": 8
+   },
+   {
+    "symbol": "X",
+    "count": 8
+   },
+   {
+    "symbol": "S",
+    "count": 7
+   },
+   {
+    "symbol": "E",
+    "count": 7
+   },
+   {
+    "symbol": "L",
+    "count": 6
+   },
+   {
+    "symbol": "H",
+    "count": 5
+   },
+   {
+    "symbol": "W",
+    "count": 4
+   },
+   {
+    "symbol": "A",
+    "count": 4
+   },
+   {
+    "symbol": "F",
+    "count": 4
+   },
+   {
+    "symbol": "T",
+    "count": 4
+   },
+   {
+    "symbol": "B",
+    "count": 4
+   },
+   {
+    "symbol": "I",
+    "count": 4
+   },
+   {
+    "symbol": "D",
+    "count": 3
+   },
+   {
+    "symbol": "C",
+    "count": 2
+   }
+  ],
+  "repeated_ngrams": {
+   "2": {
+    "types": 16,
+    "top": [
+     {
+      "symbols": [
+       "M",
+       "I"
+      ],
+      "count": 3
+     },
+     {
+      "symbols": [
+       "P",
+       "M"
+      ],
+      "count": 3
+     },
+     {
+      "symbols": [
+       "L",
+       "P"
+      ],
+      "count": 2
+     },
+     {
+      "symbols": [
+       "S",
+       "F"
+      ],
+      "count": 2
+     },
+     {
+      "symbols": [
+       "M",
+       "A"
+      ],
+      "count": 2
+     },
+     {
+      "symbols": [
+       "A",
+       "S"
+      ],
+      "count": 2
+     },
+     {
+      "symbols": [
+       "A",
+       "P"
+      ],
+      "count": 2
+     },
+     {
+      "symbols": [
+       "T",
+       "P"
+      ],
+      "count": 2
+     }
+    ]
+   },
+   "3": {
+    "types": 4,
+    "top": [
+     {
+      "symbols": [
+       "M",
+       "A",
+       "S"
+      ],
+      "count": 2
+     },
+     {
+      "symbols": [
+       "M",
+       "I",
+       "X"
+      ],
+      "count": 2
+     },
+     {
+      "symbols": [
+       "A",
+       "S",
+       "F"
+      ],
+      "count": 2
+     },
+     {
+      "symbols": [
+       "P",
+       "M",
+       "I"
+      ],
+      "count": 2
+     }
+    ]
+   },
+   "4": {
+    "types": 1,
+    "top": [
+     {
+      "symbols": [
+       "M",
+       "A",
+       "S",
+       "F"
+      ],
+      "count": 2
+     }
+    ]
+   }
+  },
+  "longest_repeat": {
+   "length": 4,
+   "symbols": [
+    "M",
+    "A",
+    "S",
+    "F"
+   ]
+  },
+  "shared_line_prefixes": [],
+  "shared_line_suffixes": [
+   {
+    "symbols": [
+     "T",
+     "X"
+    ],
+    "lines": 2
+   }
+  ],
+  "context_variety": [
+   {
+    "symbol": "P",
+    "count": 11,
+    "distinct_next": 7,
+    "distinct_prev": 7
+   },
+   {
+    "symbol": "M",
+    "count": 8,
+    "distinct_next": 5,
+    "distinct_prev": 5
+   },
+   {
+    "symbol": "X",
+    "count": 8,
+    "distinct_next": 4,
+    "distinct_prev": 5
+   },
+   {
+    "symbol": "S",
+    "count": 7,
+    "distinct_next": 5,
+    "distinct_prev": 6
+   },
+   {
+    "symbol": "E",
+    "count": 7,
+    "distinct_next": 6,
+    "distinct_prev": 7
+   },
+   {
+    "symbol": "L",
+    "count": 6,
+    "distinct_next": 5,
+    "distinct_prev": 4
+   },
+   {
+    "symbol": "H",
+    "count": 5,
+    "distinct_next": 4,
+    "distinct_prev": 4
+   },
+   {
+    "symbol": "W",
+    "count": 4,
+    "distinct_next": 4,
+    "distinct_prev": 4
+   },
+   {
+    "symbol": "A",
+    "count": 4,
+    "distinct_next": 2,
+    "distinct_prev": 2
+   },
+   {
+    "symbol": "F",
+    "count": 4,
+    "distinct_next": 4,
+    "distinct_prev": 3
+   },
+   {
+    "symbol": "T",
+    "count": 4,
+    "distinct_next": 2,
+    "distinct_prev": 4
+   },
+   {
+    "symbol": "B",
+    "count": 4,
+    "distinct_next": 4,
+    "distinct_prev": 4
+   },
+   {
+    "symbol": "I",
+    "count": 4,
+    "distinct_next": 3,
+    "distinct_prev": 2
+   },
+   {
+    "symbol": "D",
+    "count": 3,
+    "distinct_next": 3,
+    "distinct_prev": 2
+   },
+   {
+    "symbol": "C",
+    "count": 2,
+    "distinct_next": 2,
+    "distinct_prev": 2
+   }
+  ],
+  "mean_relative_position": [
+   {
+    "symbol": "P",
+    "count": 11,
+    "mean": 0.474
+   },
+   {
+    "symbol": "M",
+    "count": 8,
+    "mean": 0.431
+   },
+   {
+    "symbol": "X",
+    "count": 8,
+    "mean": 0.592
+   },
+   {
+    "symbol": "S",
+    "count": 7,
+    "mean": 0.481
+   },
+   {
+    "symbol": "E",
+    "count": 7,
+    "mean": 0.696
+   },
+   {
+    "symbol": "L",
+    "count": 6,
+    "mean": 0.231
+   },
+   {
+    "symbol": "H",
+    "count": 5,
+    "mean": 0.468
+   },
+   {
+    "symbol": "W",
+    "count": 4,
+    "mean": 0.54
+   },
+   {
+    "symbol": "A",
+    "count": 4,
+    "mean": 0.22
+   },
+   {
+    "symbol": "F",
+    "count": 4,
+    "mean": 0.563
+   },
+   {
+    "symbol": "T",
+    "count": 4,
+    "mean": 0.722
+   },
+   {
+    "symbol": "B",
+    "count": 4,
+    "mean": 0.87
+   },
+   {
+    "symbol": "I",
+    "count": 4,
+    "mean": 0.406
+   },
+   {
+    "symbol": "D",
+    "count": 3,
+    "mean": 0.498
+   },
+   {
+    "symbol": "C",
+    "count": 2,
+    "mean": 0.552
+   }
+  ],
+  "top_cooccurrences": [
+   {
+    "symbols": [
+     "L",
+     "S"
+    ],
+    "lines": 3
+   },
+   {
+    "symbols": [
+     "L",
+     "M"
+    ],
+    "lines": 3
+   },
+   {
+    "symbols": [
+     "L",
+     "P"
+    ],
+    "lines": 3
+   },
+   {
+    "symbols": [
+     "L",
+     "H"
+    ],
+    "lines": 3
+   },
+   {
+    "symbols": [
+     "L",
+     "D"
+    ],
+    "lines": 3
+   },
+   {
+    "symbols": [
+     "L",
+     "E"
+    ],
+    "lines": 3
+   },
+   {
+    "symbols": [
+     "L",
+     "X"
+    ],
+    "lines": 3
+   },
+   {
+    "symbols": [
+     "S",
+     "M"
+    ],
+    "lines": 3
+   }
+  ],
+  "most_similar_lines": [
+   {
+    "lines": [
+     0,
+     1
+    ],
+    "bigram_jaccard": 0.188
+   },
+   {
+    "lines": [
+     1,
+     2
+    ],
+    "bigram_jaccard": 0.085
+   },
+   {
+    "lines": [
+     0,
+     2
+    ],
+    "bigram_jaccard": 0.02
+   }
+  ],
+  "most_similar_documents": []
+ },
+ "global_tests": {
+  "sequential_dependence": {
+   "observed": 2.0926,
+   "null_mean": 1.9309,
+   "null": "within",
+   "description": "隣り合う記号の相互情報量（並びの依存）",
+   "p": 0.0108,
+   "p_holm": 0.0416
+  },
+  "repetition": {
+   "observed": 5.0,
+   "null_mean": 0.6391,
+   "null": "within",
+   "description": "3〜6記号列の反復の総数",
+   "p": 0.003,
+   "p_holm": 0.015
+  },
+  "edge_position": {
+   "observed": 53.5419,
+   "null_mean": 36.9394,
+   "null": "within",
+   "description": "行頭・行末の記号の偏り（カイ二乗）",
+   "p": 0.1264,
+   "p_holm": 0.1264
+  },
+  "longest_repeat": {
+   "observed": 4.0,
+   "null_mean": 2.4797,
+   "null": "within",
+   "description": "最長反復部分列の長さ",
+   "p": 0.0306,
+   "p_holm": 0.0612
+  },
+  "line_similarity": {
+   "observed": 14.0,
+   "null_mean": 7.1846,
+   "null": "global",
+   "description": "行の間で共有される2記号列の数",
+   "p": 0.0104,
+   "p_holm": 0.0416
+  }
+ },
+ "hypotheses": [
+  {
+   "id": "H01",
+   "family": "linepair",
+   "kind": "似た記号列を共有する行",
+   "tier": "C",
+   "observation": "2 行（0, 1）が、偶然より多くの2〜4記号列を互いに共有する（有意な行の組 1）",
+   "evidence": [
+    {
+     "line_a": {
+      "line": 0,
+      "start": 0,
+      "length": 29,
+      "doc": "dorabella",
+      "sent": 0,
+      "symbols": [
+       "K",
+       "W",
+       "L",
+       "S",
+       "C",
+       "M",
+       "A",
+       "S",
+       "F",
+       "J",
+       "T",
+       "P",
+       "H",
+       "D",
+       "P",
+       "U",
+       "P",
+       "P",
+       "M",
+       "W",
+       "W",
+       "P",
+       "E",
+       "B",
+       "J",
+       "B",
+       "E",
+       "T",
+       "X"
+      ]
+     },
+     "line_b": {
+      "line": 1,
+      "start": 0,
+      "length": 31,
+      "doc": "dorabella",
+      "sent": 1,
+      "symbols": [
+       "A",
+       "P",
+       "H",
+       "M",
+       "A",
+       "S",
+       "F",
+       "N",
+       "S",
+       "L",
+       "P",
+       "P",
+       "L",
+       "M",
+       "E",
+       "H",
+       "A",
+       "P",
+       "T",
+       "P",
+       "M",
+       "I",
+       "X",
+       "H",
+       "D",
+       "B",
+       "F",
+       "F",
+       "B",
+       "T",
+       "X"
+      ]
+     },
+     "fixed_parts": [
+      [
+       "M",
+       "A",
+       "S",
+       "F"
+      ],
+      [
+       "T",
+       "P"
+      ],
+      [
+       "H",
+       "D"
+      ],
+      [
+       "B"
+      ],
+      [
+       "B"
+      ],
+      [
+       "T",
+       "X"
+      ]
+     ],
+     "variable_parts": [
+      {
+       "line_a": [
+        "K",
+        "W",
+        "L",
+        "S",
+        "C"
+       ],
+       "line_b": [
+        "A",
+        "P",
+        "H"
+       ]
+      },
+      {
+       "line_a": [
+        "J"
+       ],
+       "line_b": [
+        "N",
+        "S",
+        "L",
+        "P",
+        "P",
+        "L",
+        "M",
+        "E",
+        "H",
+        "A",
+        "P"
+       ]
+      },
+      {
+       "line_a": [],
+       "line_b": [
+        "M",
+        "I",
+        "X"
+       ]
+      },
+      {
+       "line_a": [
+        "P",
+        "U",
+        "P",
+        "P",
+        "M",
+        "W",
+        "W",
+        "P",
+        "E"
+       ],
+       "line_b": []
+      },
+      {
+       "line_a": [
+        "J"
+       ],
+       "line_b": [
+        "F",
+        "F"
+       ]
+      },
+      {
+       "line_a": [
+        "E"
+       ],
+       "line_b": []
+      }
+     ]
+    }
+   ],
+   "support": 1,
+   "support_lines": 2,
+   "counterexamples": {
+    "description": "一致しない部分の数",
+    "count": 6
+   },
+   "measures": {
+    "sequence_ratio": 0.4,
+    "representative_pair": [
+     0,
+     1
+    ]
+   },
+   "symbols": [],
+   "key": {
+    "family": "linepair",
+    "lines": [
+     0,
+     1
+    ],
+    "pairs": [
+     [
+      0,
+      1
+     ]
+    ]
+   },
+   "statistics": {
+    "p_family_corrected": 0.0008,
+    "p_raw": 0.0004,
+    "threshold": 0.00625,
+    "statistic": 4.948,
+    "statistic_kind": "共有する2〜4記号列の数を置換分布で標準化した z（行の組の最良値）",
+    "null_model": "全体シャッフル",
+    "permutations": 4999
+   },
+   "stability": {
+    "sampling": null,
+    "sampling_trials": 0,
+    "transcription": 0.17,
+    "transcription_trials": 6
+   },
+   "corroborated_by": [],
+   "interpretation": {
+    "status": "未検証（観測からは選べない候補の列挙）",
+    "candidates": [
+     "同じ文型・定型文",
+     "同じ句の再録",
+     "（転写の場合）同じ行の重複転写"
+    ]
+   },
+   "limits": [
+    "行が少なく、部分標本での再現性を測れない",
+    "転写を 5% 攪乱すると再現したのは 17% のみ: 画像認識・転写の誤差に弱い",
+    "短いコーパス: 規則の一般性（別の資料でも成り立つか）は検証できない"
+   ],
+   "needed_data": "同じ枠を持つ行がさらにあるか。行の対応部分の画像を人が照合すること"
+  },
+  {
+   "id": "H02",
+   "family": "ngram",
+   "kind": "記号列の反復・連接",
+   "tier": "C",
+   "observation": "記号列 M A S F が 2 回現れる",
+   "evidence": [
+    {
+     "line": 0,
+     "start": 5,
+     "length": 4,
+     "doc": "dorabella",
+     "sent": 0,
+     "symbols": [
+      "M",
+      "A",
+      "S",
+      "F"
+     ]
+    },
+    {
+     "line": 1,
+     "start": 3,
+     "length": 4,
+     "doc": "dorabella",
+     "sent": 1,
+     "symbols": [
+      "M",
+      "A",
+      "S",
+      "F"
+     ]
+    }
+   ],
+   "support": 2,
+   "support_lines": 2,
+   "counterexamples": {
+    "description": "M A S の後に F が続かない出現、A S F の前に M がない出現",
+    "count": 0,
+    "examples": []
+   },
+   "measures": {
+    "p_last_given_prefix": 1.0,
+    "p_first_given_suffix": 1.0,
+    "length": 4
+   },
+   "symbols": [
+    "M",
+    "A",
+    "S",
+    "F"
+   ],
+   "key": {
+    "family": "ngram",
+    "symbols": [
+     "M",
+     "A",
+     "S",
+     "F"
+    ]
+   },
+   "statistics": {
+    "p_family_corrected": 0.0046,
+    "p_raw": 0.0002,
+    "threshold": 0.00625,
+    "statistic": 5.623,
+    "statistic_kind": "-log10 Poisson 上側確率（行内シャッフルでの期待値）",
+    "null_model": "行内シャッフル",
+    "permutations": 4999
+   },
+   "stability": {
+    "sampling": null,
+    "sampling_trials": 0,
+    "transcription": 0.33,
+    "transcription_trials": 6
+   },
+   "corroborated_by": [
+    "単語境界の合議（方式の過半数）が、この列を語またはその端として切り出す"
+   ],
+   "interpretation": {
+    "status": "未検証（観測からは選べない候補の列挙）",
+    "candidates": [
+     "語・語幹・定型句の一部",
+     "接辞",
+     "（2記号の場合）画像認識で1文字が2つに分割された可能性"
+    ]
+   },
+   "limits": [
+    "行が少なく、部分標本での再現性を測れない",
+    "転写を 5% 攪乱すると再現したのは 33% のみ: 画像認識・転写の誤差に弱い",
+    "短いコーパス: 規則の一般性（別の資料でも成り立つか）は検証できない"
+   ],
+   "needed_data": "同じ記号列が別の文書・別の筆記者でも現れるか。前後の文脈が異なる出現例"
+  }
+ ],
+ "descriptive_observations": [
+  {
+   "family": "position",
+   "observation": "T X が 3 行中 2 行の行末にある",
+   "key": {
+    "family": "position",
+    "side": "$",
+    "symbols": [
+     "T",
+     "X"
+    ]
+   },
+   "p_raw": 0.0002,
+   "p_family_corrected": 0.0014,
+   "support": 2,
+   "status": "支持する観測が少なすぎる"
+  },
+  {
+   "family": "ngram",
+   "observation": "記号列 A S F が 2 回現れる",
+   "key": {
+    "family": "ngram",
+    "symbols": [
+     "A",
+     "S",
+     "F"
+    ]
+   },
+   "p_raw": 0.0002,
+   "p_family_corrected": 0.0758,
+   "support": 2,
+   "status": "多重検定の補正後は偶然と区別できない"
+  },
+  {
+   "family": "ngram",
+   "observation": "記号列 M A S が 2 回現れる",
+   "key": {
+    "family": "ngram",
+    "symbols": [
+     "M",
+     "A",
+     "S"
+    ]
+   },
+   "p_raw": 0.0004,
+   "p_family_corrected": 0.0946,
+   "support": 2,
+   "status": "多重検定の補正後は偶然と区別できない"
+  },
+  {
+   "family": "ngram",
+   "observation": "記号列 P M I が 2 回現れる",
+   "key": {
+    "family": "ngram",
+    "symbols": [
+     "P",
+     "M",
+     "I"
+    ]
+   },
+   "p_raw": 0.0006,
+   "p_family_corrected": 0.1128,
+   "support": 2,
+   "status": "多重検定の補正後は偶然と区別できない"
+  },
+  {
+   "family": "ngram",
+   "observation": "記号列 M I X が 2 回現れる",
+   "key": {
+    "family": "ngram",
+    "symbols": [
+     "M",
+     "I",
+     "X"
+    ]
+   },
+   "p_raw": 0.002,
+   "p_family_corrected": 0.3426,
+   "support": 2,
+   "status": "多重検定の補正後は偶然と区別できない"
+  },
+  {
+   "family": "ngram",
+   "observation": "記号 M の直後に I が 3 回現れる",
+   "key": {
+    "family": "ngram",
+    "symbols": [
+     "M",
+     "I"
+    ]
+   },
+   "p_raw": 0.0032,
+   "p_family_corrected": 0.5338,
+   "support": 3,
+   "status": "多重検定の補正後は偶然と区別できない"
+  },
+  {
+   "family": "ngram",
+   "observation": "記号 H の直後に D が 2 回現れる",
+   "key": {
+    "family": "ngram",
+    "symbols": [
+     "H",
+     "D"
+    ]
+   },
+   "p_raw": 0.0078,
+   "p_family_corrected": 0.5596,
+   "support": 2,
+   "status": "多重検定の補正後は偶然と区別できない"
+  },
+  {
+   "family": "substitution",
+   "observation": "記号 P と X が同じ直前の文脈 2 種・同じ直後の文脈 4 種を共有する",
+   "key": {
+    "family": "substitution",
+    "symbols": [
+     "P",
+     "X"
+    ]
+   },
+   "p_raw": 0.0114,
+   "p_family_corrected": 0.771,
+   "support": 8,
+   "status": "多重検定の補正後は偶然と区別できない"
+  },
+  {
+   "family": "ngram",
+   "observation": "記号 T の直後に X が 2 回現れる",
+   "key": {
+    "family": "ngram",
+    "symbols": [
+     "T",
+     "X"
+    ]
+   },
+   "p_raw": 0.0118,
+   "p_family_corrected": 0.6206,
+   "support": 2,
+   "status": "多重検定の補正後は偶然と区別できない"
+  },
+  {
+   "family": "substitution",
+   "observation": "記号 E と I が同じ直前の文脈 1 種・同じ直後の文脈 2 種を共有する",
+   "key": {
+    "family": "substitution",
+    "symbols": [
+     "E",
+     "I"
+    ]
+   },
+   "p_raw": 0.0184,
+   "p_family_corrected": 0.8038,
+   "support": 4,
+   "status": "多重検定の補正後は偶然と区別できない"
+  },
+  {
+   "family": "position",
+   "observation": "X が 3 行中 2 行の行末にある",
+   "key": {
+    "family": "position",
+    "side": "$",
+    "symbols": [
+     "X"
+    ]
+   },
+   "p_raw": 0.019,
+   "p_family_corrected": 0.2448,
+   "support": 2,
+   "status": "多重検定の補正後は偶然と区別できない"
+  },
+  {
+   "family": "ngram",
+   "observation": "記号 S の直後に F が 2 回現れる",
+   "key": {
+    "family": "ngram",
+    "symbols": [
+     "S",
+     "F"
+    ]
+   },
+   "p_raw": 0.0204,
+   "p_family_corrected": 0.8234,
+   "support": 2,
+   "status": "多重検定の補正後は偶然と区別できない"
+  }
+ ],
+ "experimental_observations": [],
+ "structures": {
+  "substitution_sets": [],
+  "line_templates": [
+   {
+    "lines": [
+     0,
+     1
+    ],
+    "pattern_on_first_line": "_ M A S F _ T P H D _ B _ B _ T X",
+    "fixed_symbols": 12,
+    "variable_slots": 5
+   }
+  ]
+ },
+ "boundaries": {
+  "candidates": [
+   {
+    "method": "branching",
+    "description_length_bits": 458.3,
+    "word_types": 11,
+    "word_tokens": 12,
+    "mean_agreement_with_others": 0.28,
+    "subsample_reproducibility": null,
+    "cuts": [
+     [
+      12
+     ],
+     [
+      1,
+      3,
+      20,
+      23
+     ],
+     [
+      1,
+      2,
+      5,
+      12
+     ]
+    ],
+    "rank_by_description_length": 1
+   },
+   {
+    "method": "repeats",
+    "description_length_bits": 474.5,
+    "word_types": 13,
+    "word_tokens": 16,
+    "mean_agreement_with_others": 0.315,
+    "subsample_reproducibility": null,
+    "cuts": [
+     [
+      12
+     ],
+     [
+      3,
+      18,
+      19,
+      20,
+      22,
+      23
+     ],
+     [
+      2,
+      4,
+      11,
+      12,
+      13,
+      15
+     ]
+    ],
+    "rank_by_description_length": 2
+   },
+   {
+    "method": "mdl",
+    "description_length_bits": 527.0,
+    "word_types": 20,
+    "word_tokens": 87,
+    "mean_agreement_with_others": 0.326,
+    "subsample_reproducibility": null,
+    "cuts": [
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+     ],
+     [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+     ]
+    ],
+    "rank_by_description_length": 3
+   },
+   {
+    "method": "transition",
+    "description_length_bits": 576.9,
+    "word_types": 22,
+    "word_tokens": 22,
+    "mean_agreement_with_others": 0.521,
+    "subsample_reproducibility": null,
+    "cuts": [
+     [
+      3,
+      12,
+      15,
+      17,
+      19,
+      22,
+      27
+     ],
+     [
+      2,
+      9,
+      11,
+      13,
+      15,
+      18,
+      23
+     ],
+     [
+      6,
+      17,
+      19,
+      23,
+      25
+     ]
+    ],
+    "rank_by_description_length": 4
+   },
+   {
+    "method": "unigram",
+    "description_length_bits": 576.9,
+    "word_types": 22,
+    "word_tokens": 22,
+    "mean_agreement_with_others": 0.521,
+    "subsample_reproducibility": null,
+    "cuts": [
+     [
+      3,
+      12,
+      15,
+      17,
+      19,
+      22,
+      27
+     ],
+     [
+      2,
+      9,
+      11,
+      13,
+      15,
+      18,
+      23
+     ],
+     [
+      6,
+      17,
+      19,
+      23,
+      25
+     ]
+    ],
+    "rank_by_description_length": 5
+   },
+   {
+    "method": "consensus",
+    "description_length_bits": 618.5,
+    "word_types": 26,
+    "word_tokens": 26,
+    "mean_agreement_with_others": 0.601,
+    "subsample_reproducibility": null,
+    "cuts": [
+     [
+      3,
+      12,
+      15,
+      17,
+      19,
+      22,
+      27
+     ],
+     [
+      2,
+      3,
+      9,
+      11,
+      13,
+      15,
+      18,
+      20,
+      23
+     ],
+     [
+      2,
+      6,
+      12,
+      17,
+      19,
+      23,
+      25
+     ]
+    ],
+    "rank_by_description_length": 6
+   }
+  ],
+  "top": [
+   "branching",
+   "repeats",
+   "mdl"
+  ],
+  "agreement": {
+   "transition": {
+    "unigram": 1.0,
+    "branching": 0.143,
+    "mdl": 0.369,
+    "repeats": 0.187,
+    "consensus": 0.905
+   },
+   "unigram": {
+    "transition": 1.0,
+    "branching": 0.143,
+    "mdl": 0.369,
+    "repeats": 0.187,
+    "consensus": 0.905
+   },
+   "branching": {
+    "transition": 0.143,
+    "unigram": 0.143,
+    "mdl": 0.194,
+    "repeats": 0.545,
+    "consensus": 0.375
+   },
+   "mdl": {
+    "transition": 0.369,
+    "unigram": 0.369,
+    "branching": 0.194,
+    "repeats": 0.268,
+    "consensus": 0.43
+   },
+   "repeats": {
+    "transition": 0.187,
+    "unigram": 0.187,
+    "branching": 0.545,
+    "mdl": 0.268,
+    "consensus": 0.389
+   },
+   "consensus": {
+    "transition": 0.905,
+    "unigram": 0.905,
+    "branching": 0.375,
+    "mdl": 0.43,
+    "repeats": 0.389
+   }
+  },
+  "baselines_bits": {
+   "no_cuts": 400.1,
+   "every_symbol": 527.0
+  },
+  "boundary_vote_share": [
+   {
+    "1": 0.2,
+    "2": 0.2,
+    "3": 0.6,
+    "4": 0.2,
+    "5": 0.2,
+    "6": 0.2,
+    "7": 0.2,
+    "8": 0.2,
+    "9": 0.2,
+    "10": 0.2,
+    "11": 0.2,
+    "12": 1.0,
+    "13": 0.2,
+    "14": 0.2,
+    "15": 0.6,
+    "16": 0.2,
+    "17": 0.6,
+    "18": 0.2,
+    "19": 0.6,
+    "20": 0.2,
+    "21": 0.2,
+    "22": 0.6,
+    "23": 0.2,
+    "24": 0.2,
+    "25": 0.2,
+    "26": 0.2,
+    "27": 0.6,
+    "28": 0.2
+   },
+   {
+    "1": 0.4,
+    "2": 0.6,
+    "3": 0.6,
+    "4": 0.2,
+    "5": 0.2,
+    "6": 0.2,
+    "7": 0.2,
+    "8": 0.2,
+    "9": 0.6,
+    "10": 0.2,
+    "11": 0.6,
+    "12": 0.2,
+    "13": 0.6,
+    "14": 0.2,
+    "15": 0.6,
+    "16": 0.2,
+    "17": 0.2,
+    "18": 0.8,
+    "19": 0.4,
+    "20": 0.6,
+    "21": 0.2,
+    "22": 0.4,
+    "23": 1.0,
+    "24": 0.2,
+    "25": 0.2,
+    "26": 0.2,
+    "27": 0.2,
+    "28": 0.2,
+    "29": 0.2,
+    "30": 0.2
+   },
+   {
+    "1": 0.4,
+    "2": 0.6,
+    "3": 0.2,
+    "4": 0.4,
+    "5": 0.4,
+    "6": 0.6,
+    "7": 0.2,
+    "8": 0.2,
+    "9": 0.2,
+    "10": 0.2,
+    "11": 0.4,
+    "12": 0.6,
+    "13": 0.4,
+    "14": 0.2,
+    "15": 0.4,
+    "16": 0.2,
+    "17": 0.6,
+    "18": 0.2,
+    "19": 0.6,
+    "20": 0.2,
+    "21": 0.2,
+    "22": 0.2,
+    "23": 0.6,
+    "24": 0.2,
+    "25": 0.6,
+    "26": 0.2
+   }
+  ],
+  "compression_test": {
+   "observed_ratio": 1.0,
+   "null_mean_ratio": 1.0002,
+   "null_min_ratio": 1.0,
+   "p": 0.95,
+   "reps": 19,
+   "description": "MDL 分割で記述長がどれだけ縮むか（小さいほど再利用される単位が多い）。行内シャッフルと比較"
+  }
+ },
+ "given_boundaries_agreement": null,
+ "detectability": {
+  "family_threshold_p": 0.00625,
+  "min_attainable_p": 0.0002,
+  "permutations_sufficient": true,
+  "ngram_family_threshold_statistic": 5.309,
+  "bigram_occurrences_needed": {
+   "two_most_frequent_symbols": {
+    "symbols": [
+     "P",
+     "M"
+    ],
+    "expected_count_under_null": 0.94,
+    "occurrences_needed": 9
+   },
+   "two_median_frequency_symbols": {
+    "symbols": [
+     "T",
+     "B"
+    ],
+    "expected_count_under_null": 0.267,
+    "occurrences_needed": 6
+   }
+  }
+ },
+ "data_limits": [
+  "短いコーパスモード: 行数 ≤ 30 または記号数 ≤ 600。高次の統計（条件付きエントロピー、語順、語の分布）は記述のみ",
+  "行が5行未満のため、部分標本による安定性は測っていない",
+  "文の境界は入力の行（または文）をそのまま使う。改行が文の区切りとは限らない",
+  "単語・形態素レベルの置き換え可能性（語の範疇）は、単語境界が不確かなため記号レベルでのみ検定している"
+ ],
+ "review_points": [
+  {
+   "what": "H01（似た記号列を共有する行）: 安定性が低い",
+   "why": "行が少なく、部分標本での再現性を測れない; 転写を 5% 攪乱すると再現したのは 17% のみ: 画像認識・転写の誤差に弱い",
+   "where": [
+    {
+     "line_a": {
+      "line": 0,
+      "start": 0,
+      "length": 29,
+      "doc": "dorabella",
+      "sent": 0,
+      "symbols": [
+       "K",
+       "W",
+       "L",
+       "S",
+       "C",
+       "M",
+       "A",
+       "S",
+       "F",
+       "J",
+       "T",
+       "P",
+       "H",
+       "D",
+       "P",
+       "U",
+       "P",
+       "P",
+       "M",
+       "W",
+       "W",
+       "P",
+       "E",
+       "B",
+       "J",
+       "B",
+       "E",
+       "T",
+       "X"
+      ]
+     },
+     "line_b": {
+      "line": 1,
+      "start": 0,
+      "length": 31,
+      "doc": "dorabella",
+      "sent": 1,
+      "symbols": [
+       "A",
+       "P",
+       "H",
+       "M",
+       "A",
+       "S",
+       "F",
+       "N",
+       "S",
+       "L",
+       "P",
+       "P",
+       "L",
+       "M",
+       "E",
+       "H",
+       "A",
+       "P",
+       "T",
+       "P",
+       "M",
+       "I",
+       "X",
+       "H",
+       "D",
+       "B",
+       "F",
+       "F",
+       "B",
+       "T",
+       "X"
+      ]
+     },
+     "fixed_parts": [
+      [
+       "M",
+       "A",
+       "S",
+       "F"
+      ],
+      [
+       "T",
+       "P"
+      ],
+      [
+       "H",
+       "D"
+      ],
+      [
+       "B"
+      ],
+      [
+       "B"
+      ],
+      [
+       "T",
+       "X"
+      ]
+     ],
+     "variable_parts": [
+      {
+       "line_a": [
+        "K",
+        "W",
+        "L",
+        "S",
+        "C"
+       ],
+       "line_b": [
+        "A",
+        "P",
+        "H"
+       ]
+      },
+      {
+       "line_a": [
+        "J"
+       ],
+       "line_b": [
+        "N",
+        "S",
+        "L",
+        "P",
+        "P",
+        "L",
+        "M",
+        "E",
+        "H",
+        "A",
+        "P"
+       ]
+      },
+      {
+       "line_a": [],
+       "line_b": [
+        "M",
+        "I",
+        "X"
+       ]
+      },
+      {
+       "line_a": [
+        "P",
+        "U",
+        "P",
+        "P",
+        "M",
+        "W",
+        "W",
+        "P",
+        "E"
+       ],
+       "line_b": []
+      },
+      {
+       "line_a": [
+        "J"
+       ],
+       "line_b": [
+        "F",
+        "F"
+       ]
+      },
+      {
+       "line_a": [
+        "E"
+       ],
+       "line_b": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "what": "H02（記号列の反復・連接）: 安定性が低い",
+   "why": "行が少なく、部分標本での再現性を測れない; 転写を 5% 攪乱すると再現したのは 33% のみ: 画像認識・転写の誤差に弱い",
+   "where": [
+    {
+     "line": 0,
+     "start": 5,
+     "length": 4,
+     "doc": "dorabella",
+     "sent": 0,
+     "symbols": [
+      "M",
+      "A",
+      "S",
+      "F"
+     ]
+    },
+    {
+     "line": 1,
+     "start": 3,
+     "length": 4,
+     "doc": "dorabella",
+     "sent": 1,
+     "symbols": [
+      "M",
+      "A",
+      "S",
+      "F"
+     ]
+    }
+   ]
+  },
+  {
+   "what": "方式によって判断が分かれる単語境界 29 箇所",
+   "why": "半数前後の方式だけが切る位置",
+   "where": [
+    {
+     "line": 0,
+     "cut_before_position": 3
+    },
+    {
+     "line": 0,
+     "cut_before_position": 15
+    },
+    {
+     "line": 0,
+     "cut_before_position": 17
+    },
+    {
+     "line": 0,
+     "cut_before_position": 19
+    },
+    {
+     "line": 0,
+     "cut_before_position": 22
+    },
+    {
+     "line": 0,
+     "cut_before_position": 27
+    },
+    {
+     "line": 1,
+     "cut_before_position": 1
+    },
+    {
+     "line": 1,
+     "cut_before_position": 2
+    },
+    {
+     "line": 1,
+     "cut_before_position": 3
+    },
+    {
+     "line": 1,
+     "cut_before_position": 9
+    }
+   ]
+  },
+  {
+   "what": "単語境界の候補はすべて暫定",
+   "why": "MDL 分割の圧縮が行内シャッフルと区別できない（p=0.95）",
+   "where": []
+  }
+ ],
+ "multiple_testing": {
+  "families": [
+   "ngram",
+   "position",
+   "gap",
+   "cooccurrence",
+   "dispersion",
+   "substitution",
+   "linepair",
+   "affix"
+  ],
+  "per_family_threshold": 0.00625,
+  "method": "族ごとに Westfall–Young single-step maxT（置換分布）、族の数で Bonferroni。大域検定は Holm"
+ },
+ "seconds": {
+  "describe": 0.0,
+  "tests": 8.41,
+  "boundaries": 0.03,
+  "subsample_stability": 0.0,
+  "transcription_stability": 1.8,
+  "total": 10.25
+ },
+ "notes": [
+  "観測された規則と、そこから考えられる機能（interpretation）は別物。機能は未検証。",
+  "規則が見つからないことは『無意味な記号列』の証明ではない。検出力（detectability）を併せて読むこと。",
+  "標本の揺れ（stability.sampling）と転写の誤差（stability.transcription）は別に測っている。"
+ ]
+}

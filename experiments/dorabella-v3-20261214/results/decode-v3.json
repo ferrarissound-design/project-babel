@@ -1,0 +1,125 @@
+{
+ "schema": "babel-decode-v2",
+ "version": "2.0.0",
+ "language_id": "dorabella-1897-20261213",
+ "config": {
+  "passes": 10,
+  "warmup_passes": 2,
+  "feature_weight": 0.5,
+  "feature_smoothing": 4.0,
+  "lexical_smoothing": 1.0,
+  "reverse_smoothing": 1.0,
+  "reverse_lexical": true,
+  "placement_smoothing": 1.0,
+  "agreement_weight": 0.5,
+  "cross_weight": 0.5,
+  "cross_templates": [
+   "w",
+   "s2",
+   "ms"
+  ],
+  "frequent_word": 3,
+  "teacher_power": 0.0,
+  "anchor_strength": 30.0,
+  "order_seed": 0,
+  "null_smoothing": 2.0,
+  "frequent_context": 8,
+  "wide_context": true,
+  "claim_threshold": 0.45,
+  "hypothesis_threshold": 0.45,
+  "min_translated": 20,
+  "use_anchors": false,
+  "strict_anchors": false,
+  "restarts": [
+   1,
+   2,
+   3
+  ],
+  "calibration": "auto",
+  "v3": true,
+  "discover_order": true
+ },
+ "input": {
+  "documents": 1,
+  "sentences": 3,
+  "translated_sentences": 0,
+  "role_model_trained": false
+ },
+ "structure": {
+  "boundaries": {
+   "source": "inferred (unsupervised unigram segmentation)",
+   "tokens": 22,
+   "types": 22
+  },
+  "morphology": {
+   "affix_position": "none",
+   "affixes": []
+  }
+ },
+ "lexicon": [],
+ "anchors": null,
+ "word_order": {
+  "verb_position_votes": {
+   "initial": 0,
+   "medial": 0,
+   "final": 0
+  },
+  "subject_object_votes": {},
+  "n": 0,
+  "p_value_vs_uniform": 1.0,
+  "verb_position": null,
+  "basis": "claimed triples of translated sentences",
+  "status": "undetermined"
+ },
+ "sentences": [],
+ "structural_hypotheses": [],
+ "summary": {
+  "translated": 0,
+  "sentences_with_hints": 0,
+  "role_hints": 0,
+  "claimed": 0,
+  "undetermined": 0,
+  "undetermined_reasons": {},
+  "structural_hypotheses_claimed": 0,
+  "structural_hypotheses_total": 0,
+  "order_candidates": 0,
+  "order_untranslated": 0
+ },
+ "warnings": [],
+ "fit_seconds": 0.0,
+ "order_patterns": {
+  "training_sentences": 0,
+  "votes": {
+   "SVO": 0,
+   "SOV": 0,
+   "VSO": 0,
+   "VOS": 0,
+   "OSV": 0,
+   "OVS": 0
+  },
+  "order": null,
+  "pattern": null,
+  "predictions": [],
+  "untranslated": []
+ },
+ "v3": {
+  "decisions": [],
+  "summary": {
+   "eligible": 0,
+   "claimed": 0,
+   "abstain": 0,
+   "reasons": {}
+  },
+  "context": {
+   "clues": [],
+   "conflicts": []
+  },
+  "smoothing": [
+   4.0,
+   100.0
+  ],
+  "threshold": 0.45,
+  "allow_patterns": true,
+  "second_fit_seconds": 0.0
+ }
+}

@@ -45,6 +45,14 @@ tests/              テスト
 
 コアの解読器は Python 標準ライブラリのみで動く（外部API・LLM不要）。オプションの画像解析のみ OpenCV/NumPy をローカルにインストールする。
 
+## v4.2 帳簿の数詞・周期・人名や地名の候補を調べる
+
+```bash
+python -m babel discover examples/v4/discover.json --out out/discover.json
+```
+
+[入力と検証結果](docs/DISCOVER_V42.md) · [出力例](examples/v4/discover-report.md)。分類には既知語の例を使う。周期は暦を調べる手がかりとして表示する。
+
 ## v4 対訳なしで欠けた1語を復元する
 
 ```bash

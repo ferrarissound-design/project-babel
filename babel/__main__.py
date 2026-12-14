@@ -19,6 +19,9 @@ def main(argv=None):
     d = sub.add_parser("decipher", help="public コーパスだけを読んで予測 JSON を書く")
     d.add_argument("public")
     d.add_argument("--out", required=True)
+    discover_cmd = sub.add_parser("discover", help="帳簿の数詞・周期・人名や地名などの分類候補を調べる")
+    discover_cmd.add_argument("public")
+    discover_cmd.add_argument("--out", required=True)
     restore_cmd = sub.add_parser("restore", help="v4: 対訳なしで他文書の用例から [MASK] を復元")
     restore_cmd.add_argument("public")
     restore_cmd.add_argument("--out", required=True, help="出力 JSON（同名の .md も書く）")
@@ -142,14 +145,19 @@ def main(argv=None):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(pred, ensure_ascii=False), encoding="utf-8")
         print(json.dumps({"verdict": pred["verdict"]["text"], **pred["summary"]}, ensure_ascii=False))
-    elif a.cmd == "restore":
-        from babel.restore import render, restore
+    elif a.cmd in ("discover", "restore"):
         out = Path(a.out)
         source = Path(a.public)
         if out.suffix != ".json" or source.resolve() in (out.resolve(), out.with_suffix(".md").resolve()):
             ap.error("入力と異なる .json を出力先に指定してください")
         try:
-            res = restore(json.loads(source.read_text(encoding="utf-8")), a.minimum, extended=a.extended, relations=a.relations)
+            public = json.loads(source.read_text(encoding="utf-8"))
+            if a.cmd == "discover":
+                from babel.discover import discover, render
+                res = discover(public)
+            else:
+                from babel.restore import render, restore
+                res = restore(public, a.minimum, extended=a.extended, relations=a.relations)
         except ValueError as error:
             ap.error(str(error))
         out.parent.mkdir(parents=True, exist_ok=True)

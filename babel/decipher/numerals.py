@@ -174,12 +174,12 @@ def infer_base(values):
     return min(scores), scores
 
 
-def solve_numerals(docs, is_inflected, all_counts, anchors=(), extra_equations=(), enable_solver=True, seed_variables=()):
+def solve_numerals(docs, is_inflected, all_counts, anchors=(), extra_equations=(), enable_solver=True, seed_variables=(), *, ledger_anchors=False):
     """数詞候補の補完を厳しめ・緩めの2通りで試し、より多くの式を満たす方を採る（競合仮説の比較）。
 
     seed_variables: 合計行がないときに、対訳などの別の証拠から得た数詞候補。
     """
-    results = [_solve(docs, is_inflected, all_counts, anchors, extra_equations, enable_solver, r, set(seed_variables))
+    results = [_solve(docs, is_inflected, all_counts, anchors, extra_equations, enable_solver, r, set(seed_variables), ledger_anchors)
                for r in (0.85, 0.6)]
     if not enable_solver:
         return results[0]
@@ -187,7 +187,7 @@ def solve_numerals(docs, is_inflected, all_counts, anchors=(), extra_equations=(
     return results[0]
 
 
-def _solve(docs, is_inflected, all_counts, anchors, extra_equations, enable_solver, anchor_ratio, seed_variables=frozenset()):
+def _solve(docs, is_inflected, all_counts, anchors, extra_equations, enable_solver, anchor_ratio, seed_variables=frozenset(), ledger_anchors=False):
     """
     docs: [(doc_id, 文ごとの語形列, 欠損有無)]
     is_inflected(w): 名詞・動詞クラスに属する語なら True（数詞候補から外す）
@@ -272,6 +272,9 @@ def _solve(docs, is_inflected, all_counts, anchors, extra_equations, enable_solv
         if not added:
             break
         variables |= added
+    # An anchored addend need never appear as a total. Keep legacy runs reproducible.
+    if marker is not None and ledger_anchors:
+        variables.update(w for w, _ in anchors)
     eqs, soft = [], []      # soft: 欠損のある文書の式（数詞が欠けていれば誤った式になる）
     for did, sents, const, damaged in (lists if marker is not None else []):
         co = Counter()

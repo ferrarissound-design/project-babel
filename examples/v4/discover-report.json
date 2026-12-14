@@ -1,0 +1,245 @@
+{
+  "summary": {
+    "numerals": 4,
+    "cycles": 1,
+    "categories": 2
+  },
+  "numerals": {
+    "normalized": false,
+    "known": {
+      "un": 1,
+      "do": 2
+    },
+    "inferred": {
+      "fi": 5,
+      "fo": 4,
+      "six": 6,
+      "tri": 3
+    },
+    "status": "solved",
+    "reason": "",
+    "relative": false,
+    "sum_marker": "sum",
+    "list_documents": 6,
+    "equations": 8,
+    "rejected": 0,
+    "ledger_candidates": [
+      "ledger-A",
+      "ledger-B",
+      "ledger-C",
+      "ledger-D",
+      "ledger-E",
+      "ledger-F"
+    ]
+  },
+  "cycles": [
+    {
+      "marker": "te",
+      "marker_position": 0,
+      "position": 1,
+      "order": [
+        "do",
+        "tri",
+        "un"
+      ],
+      "period": 3,
+      "values": [
+        2,
+        3,
+        1
+      ],
+      "sources": [
+        {
+          "doc": "cycle-A",
+          "rows": 6,
+          "first": "un"
+        },
+        {
+          "doc": "cycle-B",
+          "rows": 6,
+          "first": "tri"
+        }
+      ]
+    }
+  ],
+  "hints": [
+    {
+      "word": "pela",
+      "category": "人名",
+      "contexts": [
+        {
+          "left": "ka",
+          "right": "tu",
+          "sources": [
+            {
+              "doc": "letter-A",
+              "sent": 1,
+              "position": 1
+            },
+            {
+              "doc": "letter-B",
+              "sent": 1,
+              "position": 1
+            }
+          ],
+          "anchors": [
+            {
+              "word": "nemi",
+              "category": "人名",
+              "sources": [
+                {
+                  "doc": "letter-A",
+                  "sent": 0,
+                  "position": 1
+                }
+              ]
+            },
+            {
+              "word": "saru",
+              "category": "人名",
+              "sources": [
+                {
+                  "doc": "letter-B",
+                  "sent": 0,
+                  "position": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "left": "sa",
+          "right": "ta",
+          "sources": [
+            {
+              "doc": "letter-A",
+              "sent": 5,
+              "position": 1
+            },
+            {
+              "doc": "letter-B",
+              "sent": 5,
+              "position": 1
+            }
+          ],
+          "anchors": [
+            {
+              "word": "nemi",
+              "category": "人名",
+              "sources": [
+                {
+                  "doc": "letter-A",
+                  "sent": 4,
+                  "position": 1
+                }
+              ]
+            },
+            {
+              "word": "saru",
+              "category": "人名",
+              "sources": [
+                {
+                  "doc": "letter-B",
+                  "sent": 4,
+                  "position": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "linked": {},
+      "method": "additional",
+      "reason": "supported"
+    },
+    {
+      "word": "suro",
+      "category": "地名",
+      "contexts": [
+        {
+          "left": "vo",
+          "right": "ki",
+          "sources": [
+            {
+              "doc": "letter-A",
+              "sent": 3,
+              "position": 1
+            },
+            {
+              "doc": "letter-B",
+              "sent": 3,
+              "position": 1
+            }
+          ],
+          "anchors": [
+            {
+              "word": "rava",
+              "category": "地名",
+              "sources": [
+                {
+                  "doc": "letter-A",
+                  "sent": 2,
+                  "position": 1
+                }
+              ]
+            },
+            {
+              "word": "lofi",
+              "category": "地名",
+              "sources": [
+                {
+                  "doc": "letter-B",
+                  "sent": 2,
+                  "position": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "left": "ko",
+          "right": "nu",
+          "sources": [
+            {
+              "doc": "letter-A",
+              "sent": 7,
+              "position": 1
+            },
+            {
+              "doc": "letter-B",
+              "sent": 7,
+              "position": 1
+            }
+          ],
+          "anchors": [
+            {
+              "word": "rava",
+              "category": "地名",
+              "sources": [
+                {
+                  "doc": "letter-A",
+                  "sent": 6,
+                  "position": 1
+                }
+              ]
+            },
+            {
+              "word": "lofi",
+              "category": "地名",
+              "sources": [
+                {
+                  "doc": "letter-B",
+                  "sent": 6,
+                  "position": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "linked": {},
+      "method": "additional",
+      "reason": "supported"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "has_word_boundaries": true,
+  "categories": {"nemi": "人名", "saru": "人名", "rava": "地名", "lofi": "地名"},
+  "known": [{"form": "un", "meaning": "#1"}, {"form": "do", "meaning": "#2"}],
+  "documents": [
+    {"id": "ledger-A", "sentences": ["un za mi", "un za mi", "un za mi", "sum tri"]},
+    {"id": "ledger-B", "sentences": ["do za mi", "un za mi", "un za mi", "sum fo"]},
+    {"id": "ledger-C", "sentences": ["tri za mi", "un za mi", "un za mi", "sum fi"]},
+    {"id": "ledger-D", "sentences": ["do za mi", "do za mi", "un za mi", "sum fi"]},
+    {"id": "ledger-E", "sentences": ["do za mi", "do za mi", "do za mi", "sum six"]},
+    {"id": "ledger-F", "sentences": ["fo za mi", "un za mi", "un za mi", "sum six"]},
+    {"id": "cycle-A", "sentences": ["te un", "te do", "te tri", "te un", "te do", "te tri"]},
+    {"id": "cycle-B", "sentences": ["te tri", "te un", "te do", "te tri", "te un", "te do"]},
+    {"id": "letter-A", "sentences": ["ka nemi tu", "ka pela tu", "vo rava ki", "vo suro ki", "sa nemi ta", "sa pela ta", "ko rava nu", "ko suro nu"]},
+    {"id": "letter-B", "sentences": ["ka saru tu", "ka pela tu", "vo lofi ki", "vo suro ki", "sa saru ta", "sa pela ta", "ko lofi nu", "ko suro nu"]}
+  ]
+}

@@ -108,10 +108,7 @@ def supplement(base, scores, use_repeats=True):
     return extra
 
 
-def extend(source, target, *, ablation=False):
-    base = retrieve(source, target)
-    left, right = encode(source), encode(target)
-    scores = compare(left, right)
+def repeated_matches(base, scores, left, right):
     added = supplement(base, scores)
     for row in added:
         x, p = left[row["left"]]
@@ -120,7 +117,14 @@ def extend(source, target, *, ablation=False):
         shared = [(u*v, i, j) for (i, j), u, v in zip(pairs, p, q, strict=True) if u > 0 and v > 0]
         row["repeated_pairs"] = [[i, j] for _, i, j in sorted(shared, reverse=True)[:3]]
     # Correlation alone can arise from shared absences or one dominant formula.
-    added = [row for row in added if len(row["repeated_pairs"]) >= 2]
+    return [row for row in added if len(row["repeated_pairs"]) >= 2]
+
+
+def extend(source, target, *, ablation=False):
+    base = retrieve(source, target)
+    left, right = encode(source), encode(target)
+    scores = compare(left, right)
+    added = repeated_matches(base, scores, left, right)
     claimed = {r["left"] for r in added}
     reserved = {r["right"] for r in added}
     result = {"version": "5.5", "matches": base["matches"] + added, "baseline_count": len(base["matches"]),

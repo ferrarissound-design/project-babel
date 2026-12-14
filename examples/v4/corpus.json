@@ -1,0 +1,9 @@
+{
+  "has_word_boundaries": true,
+  "documents": [
+    {"id": "fragment", "sentences": ["mina [MASK] kelte", "sere [MASK] viku", "lome [MASK] gume", "[MASK] tala"]},
+    {"id": "A", "sentences": ["puso mina ki kelte", "sere za viku", "lome tu gume", "lome tu gume"]},
+    {"id": "B", "sentences": ["mina ki kelte tu", "sere za viku tu"]},
+    {"id": "C", "sentences": ["nimi sere ki viku"]}
+  ]
+}

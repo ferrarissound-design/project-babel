@@ -45,6 +45,14 @@ tests/              テスト
 
 コアの解読器は Python 標準ライブラリのみで動く（外部API・LLM不要）。オプションの画像解析のみ OpenCV/NumPy をローカルにインストールする。
 
+## v4 対訳なしで欠けた1語を復元する
+
+```bash
+python -m babel restore examples/v4/corpus.json --out out/restore.json
+```
+
+他の文書で両隣が一致する用例を探し、反例があれば候補を撤回する。[出典と判断の履歴](examples/v4/report.md)と[入力形式・11言語での検証](docs/RESTORE_V4.md)を参照。
+
 ## v3 統合判定を試す
 
 Python 3.11 以上でリポジトリのルートから実行する。外部APIは不要。

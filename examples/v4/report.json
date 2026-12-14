@@ -1,0 +1,129 @@
+{
+  "minimum": 2,
+  "summary": {
+    "gaps": 4,
+    "proposed": 1,
+    "withheld": 3,
+    "revoked": 1
+  },
+  "gaps": [
+    {
+      "doc": "fragment",
+      "sent": 0,
+      "position": 1,
+      "left": "mina",
+      "right": "kelte",
+      "selected": "ki",
+      "reason": "supported",
+      "candidates": {
+        "ki": [
+          {
+            "doc": "A",
+            "sent": 0,
+            "position": 2
+          },
+          {
+            "doc": "B",
+            "sent": 0,
+            "position": 1
+          }
+        ]
+      },
+      "history": [
+        {
+          "after_doc": "A",
+          "reason": "sparse",
+          "selected": null
+        },
+        {
+          "after_doc": "B",
+          "reason": "supported",
+          "selected": "ki"
+        }
+      ]
+    },
+    {
+      "doc": "fragment",
+      "sent": 1,
+      "position": 1,
+      "left": "sere",
+      "right": "viku",
+      "selected": null,
+      "reason": "conflict",
+      "candidates": {
+        "za": [
+          {
+            "doc": "A",
+            "sent": 1,
+            "position": 1
+          },
+          {
+            "doc": "B",
+            "sent": 1,
+            "position": 1
+          }
+        ],
+        "ki": [
+          {
+            "doc": "C",
+            "sent": 0,
+            "position": 2
+          }
+        ]
+      },
+      "history": [
+        {
+          "after_doc": "A",
+          "reason": "sparse",
+          "selected": null
+        },
+        {
+          "after_doc": "B",
+          "reason": "supported",
+          "selected": "za"
+        },
+        {
+          "after_doc": "C",
+          "reason": "conflict",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "doc": "fragment",
+      "sent": 2,
+      "position": 1,
+      "left": "lome",
+      "right": "gume",
+      "selected": null,
+      "reason": "sparse",
+      "candidates": {
+        "tu": [
+          {
+            "doc": "A",
+            "sent": 2,
+            "position": 1
+          }
+        ]
+      },
+      "history": [
+        {
+          "after_doc": "A",
+          "reason": "sparse",
+          "selected": null
+        }
+      ]
+    },
+    {
+      "doc": "fragment",
+      "sent": 3,
+      "position": 0,
+      "left": null,
+      "right": "tala",
+      "selected": null,
+      "reason": "incomplete",
+      "candidates": {},
+      "history": []
+    }
+  ]
+}

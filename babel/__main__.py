@@ -19,6 +19,10 @@ def main(argv=None):
     d = sub.add_parser("decipher", help="public コーパスだけを読んで予測 JSON を書く")
     d.add_argument("public")
     d.add_argument("--out", required=True)
+    restore_cmd = sub.add_parser("restore", help="v4: 対訳なしで他文書の用例から [MASK] を復元")
+    restore_cmd.add_argument("public")
+    restore_cmd.add_argument("--out", required=True, help="出力 JSON（同名の .md も書く）")
+    restore_cmd.add_argument("--minimum", type=int, default=2, help="必要な支持文書数（2以上）")
     dc = sub.add_parser("decode", help="解読エンジン v2: 語境界・形態・役割（主語/述語/目的語）・語彙を推定し JSON と Markdown を書く")
     dc.add_argument("public", help="public コーパス JSON（documents[, parallel]）")
     dc.add_argument("--out", required=True, help="出力 JSON（同名の .md も書く）")
@@ -136,6 +140,20 @@ def main(argv=None):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(pred, ensure_ascii=False), encoding="utf-8")
         print(json.dumps({"verdict": pred["verdict"]["text"], **pred["summary"]}, ensure_ascii=False))
+    elif a.cmd == "restore":
+        from babel.restore import render, restore
+        out = Path(a.out)
+        source = Path(a.public)
+        if out.suffix != ".json" or source.resolve() in (out.resolve(), out.with_suffix(".md").resolve()):
+            ap.error("入力と異なる .json を出力先に指定してください")
+        try:
+            res = restore(json.loads(source.read_text(encoding="utf-8")), a.minimum)
+        except ValueError as error:
+            ap.error(str(error))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        out.with_suffix(".md").write_text(render(res), encoding="utf-8")
+        print(json.dumps(res["summary"]))
     elif a.cmd == "decode":
         from babel.decode.engine import decode
         from babel.decode.report import render

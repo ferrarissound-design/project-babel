@@ -1,0 +1,29 @@
+{
+  "books": [
+    "Gen",
+    "Exod",
+    "Num",
+    "Deut",
+    "Matt",
+    "Mark",
+    "Luke",
+    "John",
+    "Acts"
+  ],
+  "dataset_pin": "9586bd8228a747962df1ee8692730422fb7eb2ec",
+  "encoded_latin_input_hash": "30b308433ed79e32f31bb3c927f47486f1d89d1ed49c7e8890e44a5a655fc8ca",
+  "english": {
+    "sha256": "952c4b97e500261f183afa82d997909139797d6830fe464d1d7b45a7c130397d",
+    "url": "https://raw.githubusercontent.com/midvash/bible-data/9586bd8228a747962df1ee8692730422fb7eb2ec/versions/en/kjv/kjv.json"
+  },
+  "english_input_hash": "7f5144701d98266fc136d178abafdb5f0e0b6e1e93379f03b93406c99eb0150c",
+  "english_tokens": 240938,
+  "latin": {
+    "sha256": "0c88b01f5054e43a392cda0848f78d8c9311dfce6cae7112eb7a498eb15f62bd",
+    "url": "https://raw.githubusercontent.com/midvash/bible-data/9586bd8228a747962df1ee8692730422fb7eb2ec/versions/la/clem/clem.json"
+  },
+  "latin_tokens": 159427,
+  "notes": "Chapter IDs only; no verse IDs paired, no target categories. Versification can differ. Exact surface-word mappings are manually preregistered, non-exhaustive. Not a blind test on an unknown language.",
+  "paired_chapters": 277,
+  "semantic_check_size": 47
+}

@@ -1,0 +1,138 @@
+"use strict";
+const $ = id => document.getElementById(id);
+function add(parent,tag,text,cls) {
+  const el=document.createElement(tag);
+  if (text!=null) el.textContent=text;
+  if (cls) el.className=cls;
+  parent.append(el);
+  return el;
+}
+const states={verified:"検証済み",tentative:"暫定採用",withdrawn:"撤回",held:"保留",untested:"未検証"};
+const reasons={replicated:"別の文書で再現",limited:"支持は限定的",contradiction:"既知の分類・数量と矛盾",counterevidence:"反例のみ",
+  weak:"支持不足または反例が多い",no_check:"独立した検証例なし",ambiguous:"複数候補が競合",derived_position:"述語の位置を集計",
+  consistent:"式の解が一致",conflict:"数値が競合",cycle:"循環または未解決の依存",insufficient:"入力値または演算子が未確定",lost_basis:"前提となる証拠が消失"};
+const title=n=>n.word+" → "+(n.meaning??"未定");
+const adopted=n=>["verified","tentative"].includes(n.state);
+const pct=x=>x==null?"—":(x*100).toFixed(1)+"%";
+let db,active,metrics,request=0;
+for(const [key,name] of Object.entries(states)) add($("filter"),"option",name).value=key;
+function detailJSON(parent,title,data) {
+  const d=add(parent,"details");
+  add(d,"summary",title);
+  add(d,"pre",JSON.stringify(data,null,2));
+}
+function selectNode(n,scroll=false) {
+  active=n;
+  const box=$("detail");
+  box.replaceChildren();
+  if (!n) {
+    add(box,"p","該当する仮説はありません。構造の観察を確認するか、別の文書や対応する資料を追加してください。");
+    return;
+  }
+  add(box,"p",states[n.state]+"　/　"+(n.role||"役割未定"),"eyebrow");
+  add(box,"h2",title(n));
+  add(box,"p",(reasons[n.reason]||n.reason)+"　・　支持 "+n.support.length+" 件　反証 "+n.against.length+" 件");
+  add(box,"p","発見時の指標 "+n.strength+"　/　"+(n.kind==="lexical"?"出現文書の類似度。正解確率ではありません。":"支持資料の件数"),"muted");
+  add(box,"h3","依存関係　上流から下流へ");
+  const flow=add(box,"div",null,"flow");
+  const parents=db.nodes.filter(x=>n.depends.includes(x.id));
+  const children=db.nodes.filter(x=>x.depends.includes(n.id));
+  function link(x){add(flow,"button",title(x)+" · "+states[x.state]).onclick=()=>selectNode(x,true)}
+  parents.forEach(link);
+  if(parents.length) add(flow,"span","↓");
+  add(flow,"b",title(n));
+  if(children.length) add(flow,"span","↓");
+  children.forEach(link);
+  if(!parents.length&&!children.length) add(flow,"span","他の仮説への依存なし","muted");
+  add(box,"h3","判断の履歴");
+  for(const h of n.history) add(box,"div","第"+h.revision+"版　"+states[h.state]+" · "+(reasons[h.reason]||h.reason)+(h.meaning!=null?"　"+h.meaning:""));
+  add(box,"h3","証拠と出典");
+  if (n.training) detailJSON(box,"候補発見に使った文書",n.training);
+  detailJSON(box,"支持証拠　"+n.support.length,n.support);
+  detailJSON(box,"反証　"+n.against.length,n.against);
+  if(n.rivals) detailJSON(box,"競合する語",db.nodes.filter(x=>n.rivals.includes(x.id)).map(title));
+  add(box,"h3","次に必要な資料");
+  const advice=n.kind==="quantity"?"別の帳簿の合計と、演算記号を判別できる既知の数量。":
+    n.kind==="grammar"?"述語が異なる位置に現れる文と、その役割を確認できる対訳。":
+    n.reason==="lost_basis"?"撤回された上流の仮説を検証できる独立した文書。":
+    n.against.length?"競合する語や数詞を区別できる文脈。片側しか現れなかった文書の欠損も確認してください。":
+    "同じ語が別の話題で現れる対応文書。既存の写しや上流で検証済みの文書は除いてください。";
+  add(box,"p",advice);
+  for(const button of $("list").children) button.setAttribute("aria-pressed",button.dataset.id===n.id);
+  if(scroll && innerWidth<=700) box.scrollIntoView({block:"start"});
+}
+function list(){
+  if(!db)return;
+  const filter=$("filter").value, query=$("search").value.toLowerCase();
+  const rows=db.nodes.filter(n=>(!filter||filter===n.state||(filter==="active"&&adopted(n))||
+    (filter==="chain"&&n.depends.length))&&title(n).toLowerCase().includes(query));
+  $("list").replaceChildren();
+  for(const n of rows){
+    const b=add($("list"),"button");
+    b.dataset.id=n.id;
+    add(b,"strong",title(n));
+    add(b,"span",states[n.state]+"　支持 "+n.support.length+" / 反証 "+n.against.length,"muted");
+    b.onclick=()=>selectNode(n,true);
+  }
+  selectNode(rows.includes(active)?active:rows[0]);
+}
+function display(data){
+  if(data.version!=="5.0"||!Array.isArray(data.nodes)||!data.inputs||!data.structure) throw Error("v5.0 の知識 JSON が必要です");
+  db=data;
+  $("search").value=$("filter").value="";
+  $("message").textContent="第"+db.revision+"版　発見 "+db.inputs.train.length+" 文書 ／ 検証 "+db.inputs.check.length+" 文書";
+  if($("dataset").value==="wrong") $("message").textContent+="　対照試験のため採用語はすべて誤検出です。";
+  $("stats").replaceChildren();
+  for(const [label,n] of [["採用中の語",Object.keys(db.dictionary).length],["仮説",db.nodes.length],["未検証・保留",(db.summary.untested||0)+(db.summary.held||0)],["撤回",db.summary.withdrawn||0]]){
+    const tile=add($("stats"),"div",null,"stat card");
+    add(tile,"b",n); add(tile,"span",label);
+  }
+  $("structure").replaceChildren();
+  add($("structure"),"p",db.structure.tokens+" 語 ／ "+db.structure.types+" 語形");
+  if (!db.nodes.length) $("structure").parentElement.open=true;
+  detailJSON($("structure"),"頻出の組・形態・周期",db.structure);
+  detailJSON($("structure"),"数量と計算の根拠",db.numbers);
+  detailJSON($("structure"),"除外した文書",db.inputs.excluded);
+  list();
+}
+async function load(local){
+  const ticket=++request;
+  try {
+    const data=local?JSON.parse(await local.text()):await (await fetch("data/chain-"+$("dataset").value+".json")).json();
+    if(ticket===request)display(data);
+  } catch(err){$("message").textContent="読み込み失敗　"+err.message}
+}
+$("dataset").onchange=()=>load();
+$("file").onchange=e=>{if(e.target.files.length){$("dataset").selectedIndex=-1;load(e.target.files[0])}};
+$("filter").onchange=$("search").oninput=list;
+function compare(){
+  if(!metrics)return;
+  const box=$("comparison"), r=metrics[$("phase").value][$("task").value];
+  box.replaceChildren();
+  for(const [key,name] of [["v44","v4.4"],["root","v5 連鎖なし"],["v5","v5 連鎖あり"]]){
+    const data=r[key], m=data[$("metric").value];
+    const card=add(box,"div",null,"card");
+    add(card,"strong",name+"　全対応候補 "+data.claims+" 件");
+    if(m){
+      const bar=add(card,"div",null,"bar");
+      add(bar,"i").style.width=pct(m.accuracy);
+      add(bar,"i").style.width=pct(m.error);
+      add(card,"div","正解 "+m.right+"　誤答 "+m.wrong+"　保留 "+m.held+" ／ "+m.n);
+      add(card,"div","回答中の正解率 "+pct(m.precision)+"　回答率 "+pct(m.coverage));
+      add(card,"div","全体の正解率 "+pct(m.accuracy)+"　誤答率 "+pct(m.error)+"　保留率 "+pct(m.abstain),"muted");
+      if(m.incorrect_items.length) detailJSON(card,"不一致だった項目",m.incorrect_items);
+    } else add(card,"p",data.false_positives!=null?"誤検出 "+data.false_positives+" 件":"この条件の採点対象外");
+    if(data.seconds!=null) add(card,"span",data.seconds+" 秒 ／ "+(data.peak_bytes/1048576).toFixed(2)+" MiB","muted");
+  }
+}
+function tasks(){
+  $("task").replaceChildren();
+  const names={latin:"ラテン語",artificial:"独立人工言語",few:"少量対訳",none:"対訳なし",noise:"欠損・誤字",unspaced:"境界なし",wrong:"誤った対応"};
+  const keys=Object.keys(metrics[$("phase").value]);
+  for(const k of ["latin",...keys.filter(k=>k!=="latin")]) add($("task"),"option",names[k]||k).value=k;
+  compare();
+}
+$("phase").onchange=tasks;
+$("task").onchange=$("metric").onchange=compare;
+load();
+fetch("data/chain-metrics.json").then(r=>r.json()).then(data=>{metrics=data;tasks()}).catch(()=>{$("comparison").textContent="集計を読み込めませんでした"});

@@ -1,0 +1,246 @@
+{
+ "language_id": "target",
+ "has_word_boundaries": true,
+ "documents": [
+  {
+   "id": "d00",
+   "phase": "train",
+   "sentences": [
+    "ena moki t0"
+   ]
+  },
+  {
+   "id": "d01",
+   "phase": "train",
+   "sentences": [
+    "ena moki t1"
+   ]
+  },
+  {
+   "id": "d02",
+   "phase": "train",
+   "sentences": [
+    "ena moki t2"
+   ]
+  },
+  {
+   "id": "d03",
+   "phase": "train",
+   "sentences": [
+    "ena moki t3"
+   ]
+  },
+  {
+   "id": "d04",
+   "phase": "train",
+   "sentences": [
+    "moki t4"
+   ]
+  },
+  {
+   "id": "d05",
+   "phase": "train",
+   "sentences": [
+    "moki t5"
+   ]
+  },
+  {
+   "id": "d06",
+   "phase": "train",
+   "sentences": [
+    "moki t6"
+   ]
+  },
+  {
+   "id": "d07",
+   "phase": "train",
+   "sentences": [
+    "moki t7"
+   ]
+  },
+  {
+   "id": "d08",
+   "phase": "train",
+   "sentences": [
+    "moki t8"
+   ]
+  },
+  {
+   "id": "d09",
+   "phase": "train",
+   "sentences": [
+    "moki t9"
+   ]
+  },
+  {
+   "id": "d10",
+   "phase": "train",
+   "sentences": [
+    "aru t10"
+   ]
+  },
+  {
+   "id": "d11",
+   "phase": "train",
+   "sentences": [
+    "aru t11"
+   ]
+  },
+  {
+   "id": "d12",
+   "phase": "train",
+   "sentences": [
+    "aru t12"
+   ]
+  },
+  {
+   "id": "d13",
+   "phase": "train",
+   "sentences": [
+    "aru t13"
+   ]
+  },
+  {
+   "id": "d14",
+   "phase": "train",
+   "sentences": [
+    "aru t14"
+   ]
+  },
+  {
+   "id": "d15",
+   "phase": "train",
+   "sentences": [
+    "aru t15"
+   ]
+  },
+  {
+   "id": "d16",
+   "phase": "train",
+   "sentences": [
+    "t16"
+   ]
+  },
+  {
+   "id": "d17",
+   "phase": "train",
+   "sentences": [
+    "t17"
+   ]
+  },
+  {
+   "id": "d18",
+   "phase": "train",
+   "sentences": [
+    "ena t18"
+   ]
+  },
+  {
+   "id": "d19",
+   "phase": "train",
+   "sentences": [
+    "ena t19"
+   ]
+  },
+  {
+   "id": "d20",
+   "phase": "train",
+   "sentences": [
+    "ena t20"
+   ]
+  },
+  {
+   "id": "d21",
+   "phase": "train",
+   "sentences": [
+    "ena t21"
+   ]
+  },
+  {
+   "id": "d22",
+   "phase": "train",
+   "sentences": [
+    "t22"
+   ]
+  },
+  {
+   "id": "d23",
+   "phase": "train",
+   "sentences": [
+    "t23"
+   ]
+  },
+  {
+   "id": "d24",
+   "phase": "check",
+   "sentences": [
+    "ena aru t24"
+   ]
+  },
+  {
+   "id": "d25",
+   "phase": "check",
+   "sentences": [
+    "ena t25"
+   ]
+  },
+  {
+   "id": "d26",
+   "phase": "check",
+   "sentences": [
+    "ena t26"
+   ]
+  },
+  {
+   "id": "d27",
+   "phase": "check",
+   "sentences": [
+    "moki t27"
+   ]
+  },
+  {
+   "id": "d28",
+   "phase": "check",
+   "sentences": [
+    "moki aru t28"
+   ]
+  },
+  {
+   "id": "d29",
+   "phase": "check",
+   "sentences": [
+    "moki aru t29"
+   ]
+  }
+ ],
+ "known": [
+  {
+   "form": "ti",
+   "meaning": "#2"
+  },
+  {
+   "form": "su",
+   "meaning": "#3"
+  }
+ ],
+ "equations": [
+  {
+   "doc": "d16",
+   "op": "+",
+   "args": [
+    "su",
+    "ti"
+   ],
+   "result": "ne"
+  },
+  {
+   "doc": "d17",
+   "op": "*",
+   "args": [
+    "ne",
+    "ti"
+   ],
+   "result": "nes"
+  }
+ ]
+}

@@ -45,6 +45,16 @@ tests/              テスト
 
 コアの解読器は Python 標準ライブラリのみで動く（外部API・LLM不要）。オプションの画像解析のみ OpenCV/NumPy をローカルにインストールする。
 
+## v5.0 実験版　証拠の連鎖・反証・撤回
+
+```bash
+python -m babel chain examples/v5/target.json --reference examples/v5/source.json --out out/knowledge.json
+```
+
+[研究報告と使い方](docs/CHAIN_V5.md) · [事前登録](docs/V5_PROTOCOL.md) · [研究画面](docs/chain.html)
+
+親の検証文書を子の検証から除き、根拠が失われた仮説を再計算する。最終試験では意味正解数の改善が確認できず、従来のコマンドは維持した。
+
 ## v4.4 対応する文書から2言語の語を照合する
 
 ```bash

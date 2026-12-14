@@ -19,6 +19,11 @@ def main(argv=None):
     d = sub.add_parser("decipher", help="public コーパスだけを読んで予測 JSON を書く")
     d.add_argument("public")
     d.add_argument("--out", required=True)
+    chain_cmd = sub.add_parser("chain", help="v5 仮説の連鎖・独立検証・撤回履歴を JSON に保存")
+    chain_cmd.add_argument("public")
+    chain_cmd.add_argument("--reference", help="文書IDが対応する参照側 JSON")
+    chain_cmd.add_argument("--previous", help="比較する前回の知識 JSON")
+    chain_cmd.add_argument("--out", required=True)
     transfer_cmd = sub.add_parser("transfer", help="共通の文書IDを手がかりに2言語の語形を照合し分類候補を出す")
     transfer_cmd.add_argument("reference", help="既知の分類がある言語の JSON")
     transfer_cmd.add_argument("public", help="調査する言語の JSON")
@@ -154,6 +159,22 @@ def main(argv=None):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(pred, ensure_ascii=False), encoding="utf-8")
         print(json.dumps({"verdict": pred["verdict"]["text"], **pred["summary"]}, ensure_ascii=False))
+    elif a.cmd == "chain":
+        from babel.chain import run
+        out = Path(a.out)
+        def load(path):
+            if path is None:
+                return None
+            if Path(path).resolve() == out.resolve():
+                ap.error("入力と履歴を上書きしない出力先を指定してください")
+            return json.loads(Path(path).read_text(encoding="utf-8"))
+        try:
+            res = run(load(a.public), load(a.reference), load(a.previous))
+        except ValueError as error:
+            ap.error(str(error))
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(res, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(res["summary"]))
     elif a.cmd in ("discover", "restore", "review", "transfer"):
         out = Path(a.out)
         source = Path(a.public)

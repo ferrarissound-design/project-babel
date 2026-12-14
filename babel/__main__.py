@@ -19,6 +19,10 @@ def main(argv=None):
     d = sub.add_parser("decipher", help="public コーパスだけを読んで予測 JSON を書く")
     d.add_argument("public")
     d.add_argument("--out", required=True)
+    lengths_cmd = sub.add_parser("cross-language", help="行ごとの長さから、文字を共有しない言語間の文書を照合")
+    lengths_cmd.add_argument("source")
+    lengths_cmd.add_argument("copy")
+    lengths_cmd.add_argument("--out", required=True)
     align_cmd = sub.add_parser("realign", help="共通の記号列から写しと原資料の対応候補を検査")
     align_cmd.add_argument("source")
     align_cmd.add_argument("copy")
@@ -165,8 +169,9 @@ def main(argv=None):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(pred, ensure_ascii=False), encoding="utf-8")
         print(json.dumps({"verdict": pred["verdict"]["text"], **pred["summary"]}, ensure_ascii=False))
-    elif a.cmd in ("chain", "realign"):
+    elif a.cmd in ("chain", "realign", "cross-language"):
         from babel.chain import run
+        from babel.chain.cross_language import retrieve
         from babel.chain.realign import realign
         out = Path(a.out)
         def load(path):
@@ -176,7 +181,9 @@ def main(argv=None):
                 ap.error("入力と履歴を上書きしない出力先を指定してください")
             return json.loads(Path(path).read_text(encoding="utf-8"))
         try:
-            if a.cmd == "realign":
+            if a.cmd == "cross-language":
+                res = retrieve(load(a.source), load(a.copy))
+            elif a.cmd == "realign":
                 res = realign(load(a.source), load(a.copy))
             else:
                 res = run(load(a.public), load(a.reference), load(a.previous), contrast=a.contrast, witnesses=load(a.witnesses))

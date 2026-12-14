@@ -19,6 +19,11 @@ def main(argv=None):
     d = sub.add_parser("decipher", help="public コーパスだけを読んで予測 JSON を書く")
     d.add_argument("public")
     d.add_argument("--out", required=True)
+    review_cmd = sub.add_parser("review", help="先頭の文書で分類規則を固定し、続く文書で仮説を再検証")
+    review_cmd.add_argument("public")
+    review_cmd.add_argument("--after", type=int, required=True, help="規則の作成に使う先頭の文書数")
+    review_cmd.add_argument("--checked-only", action="store_true", help="追加文書の票がすべて再計算と一致した分類だけ採用")
+    review_cmd.add_argument("--out", required=True)
     discover_cmd = sub.add_parser("discover", help="帳簿の数詞・周期・人名や地名などの分類候補を調べる")
     discover_cmd.add_argument("public")
     discover_cmd.add_argument("--out", required=True)
@@ -145,14 +150,17 @@ def main(argv=None):
         Path(a.out).parent.mkdir(parents=True, exist_ok=True)
         Path(a.out).write_text(json.dumps(pred, ensure_ascii=False), encoding="utf-8")
         print(json.dumps({"verdict": pred["verdict"]["text"], **pred["summary"]}, ensure_ascii=False))
-    elif a.cmd in ("discover", "restore"):
+    elif a.cmd in ("discover", "restore", "review"):
         out = Path(a.out)
         source = Path(a.public)
         if out.suffix != ".json" or source.resolve() in (out.resolve(), out.with_suffix(".md").resolve()):
             ap.error("入力と異なる .json を出力先に指定してください")
         try:
             public = json.loads(source.read_text(encoding="utf-8"))
-            if a.cmd == "discover":
+            if a.cmd == "review":
+                from babel.review import render, review
+                res = review(public, a.after, checked_only=a.checked_only)
+            elif a.cmd == "discover":
                 from babel.discover import discover, render
                 res = discover(public)
             else:

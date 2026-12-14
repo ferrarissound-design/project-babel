@@ -1,0 +1,11 @@
+{
+  "has_word_boundaries": true,
+  "categories": {"nemi": "人名", "saru": "人名", "rava": "地名", "lofi": "地名"},
+  "documents": [
+    {"id": "A", "sentences": ["nemi tu", "pela tu", "nemi ta", "pela ta", "vo rava ki", "ko rava nu"]},
+    {"id": "B", "sentences": ["saru tu", "pela tu", "saru ta", "pela ta", "vo lofi ki", "ko lofi nu"]},
+    {"id": "C", "sentences": ["vo pela ki", "vo pela ki", "miro tu"]},
+    {"id": "D", "sentences": ["ko pela nu", "miro ta", "rava tu", "lofi ta"]},
+    {"id": "E", "sentences": ["vo pela ki", "ko pela nu", "miro tu", "miro ta"]}
+  ]
+}

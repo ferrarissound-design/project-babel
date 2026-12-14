@@ -45,6 +45,14 @@ tests/              テスト
 
 コアの解読器は Python 標準ライブラリのみで動く（外部API・LLM不要）。オプションの画像解析のみ OpenCV/NumPy をローカルにインストールする。
 
+## v4.3 新しい文書で分類仮説を再検証する
+
+```bash
+python -m babel review examples/v4/review.json --after 2 --out out/review.json
+```
+
+先頭2文書から作った規則を後続の文書で検証し、全資料での再計算と照合する。[判断の履歴](examples/v4/review-report.md) · [候補の絞り込みと検証結果](docs/REVIEW_V43.md)
+
 ## v4.2 帳簿の数詞・周期・人名や地名の候補を調べる
 
 ```bash

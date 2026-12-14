@@ -1,0 +1,12 @@
+{
+  "changes": 0,
+  "checks": {
+    "missing_replay": true,
+    "natural": true,
+    "shuffle": true,
+    "stress": true
+  },
+  "control_count": 1626,
+  "lost": 0,
+  "passed": true
+}

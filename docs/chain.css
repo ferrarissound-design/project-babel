@@ -61,11 +61,23 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 .repeatMap .hot{outline:2px solid var(--ink);outline-offset:-2px}
 @media(max-width:620px){.repeats{grid-template-columns:minmax(0,1fr)}}
 
-.reviewCards,.reviewPath{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-variant-numeric:tabular-nums}
+.reviewCards,.reviewPath,.shortPath{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-variant-numeric:tabular-nums}
 .reviewCards .card{margin:0}
-.reviewPath div{text-align:center}
-.reviewPath>div{background:var(--bg);padding:10px 0;border-radius:8px}
+.reviewPath div,.shortPath div{text-align:center}
+.reviewPath>div,.shortPath>div{background:var(--bg);padding:10px 0;border-radius:8px}
 .reviewWrong{color:var(--bad)}
 #reviewPanel{margin-top:12px}
 #reviewPanel label{max-width:300px}
 @media(max-width:850px){.reviewCards{grid-template-columns:1fr}}
+
+#shortPanel label{max-width:340px}
+#shortPhase{min-width:0;width:100%}
+.shortChart{display:flex;gap:12px;margin-top:16px;text-align:center;font-size:14px}
+.shortChart>div{flex:1;min-width:0}
+.shortLine{display:flex;align-items:center;gap:6px;margin:4px 0;color:var(--muted)}
+.shortLine span{flex:1;position:relative;background:var(--bar);border-radius:3px;height:17px;line-height:17px}
+.shortLine span[role]::before{content:"";position:absolute;left:50%;border-left:1px solid var(--muted);height:100%}
+.shortLine i{position:absolute;top:3px;height:11px;background:var(--accent);border-radius:2px}
+.shortChart>div:first-child i{background:var(--ink)}
+.shortChart>div:nth-child(3) i{background:var(--ok)}
+@media(max-width:440px){.shortChart{gap:5px;font-size:12px}.shortLine{gap:3px}}

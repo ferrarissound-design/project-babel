@@ -1,0 +1,221 @@
+{
+ "language_id": "source",
+ "has_word_boundaries": true,
+ "documents": [
+  {
+   "id": "d00",
+   "phase": "train",
+   "sentences": [
+    "river boat s0"
+   ]
+  },
+  {
+   "id": "d01",
+   "phase": "train",
+   "sentences": [
+    "river boat s1"
+   ]
+  },
+  {
+   "id": "d02",
+   "phase": "train",
+   "sentences": [
+    "river boat s2"
+   ]
+  },
+  {
+   "id": "d03",
+   "phase": "train",
+   "sentences": [
+    "river boat s3"
+   ]
+  },
+  {
+   "id": "d04",
+   "phase": "train",
+   "sentences": [
+    "s4"
+   ]
+  },
+  {
+   "id": "d05",
+   "phase": "train",
+   "sentences": [
+    "s5"
+   ]
+  },
+  {
+   "id": "d06",
+   "phase": "train",
+   "sentences": [
+    "s6"
+   ]
+  },
+  {
+   "id": "d07",
+   "phase": "train",
+   "sentences": [
+    "s7"
+   ]
+  },
+  {
+   "id": "d08",
+   "phase": "train",
+   "sentences": [
+    "s8"
+   ]
+  },
+  {
+   "id": "d09",
+   "phase": "train",
+   "sentences": [
+    "s9"
+   ]
+  },
+  {
+   "id": "d10",
+   "phase": "train",
+   "sentences": [
+    "travel s10"
+   ]
+  },
+  {
+   "id": "d11",
+   "phase": "train",
+   "sentences": [
+    "travel s11"
+   ]
+  },
+  {
+   "id": "d12",
+   "phase": "train",
+   "sentences": [
+    "travel s12"
+   ]
+  },
+  {
+   "id": "d13",
+   "phase": "train",
+   "sentences": [
+    "travel s13"
+   ]
+  },
+  {
+   "id": "d14",
+   "phase": "train",
+   "sentences": [
+    "travel s14"
+   ]
+  },
+  {
+   "id": "d15",
+   "phase": "train",
+   "sentences": [
+    "travel s15"
+   ]
+  },
+  {
+   "id": "d16",
+   "phase": "train",
+   "sentences": [
+    "s16"
+   ]
+  },
+  {
+   "id": "d17",
+   "phase": "train",
+   "sentences": [
+    "s17"
+   ]
+  },
+  {
+   "id": "d18",
+   "phase": "train",
+   "sentences": [
+    "river s18"
+   ]
+  },
+  {
+   "id": "d19",
+   "phase": "train",
+   "sentences": [
+    "river s19"
+   ]
+  },
+  {
+   "id": "d20",
+   "phase": "train",
+   "sentences": [
+    "river s20"
+   ]
+  },
+  {
+   "id": "d21",
+   "phase": "train",
+   "sentences": [
+    "river s21"
+   ]
+  },
+  {
+   "id": "d22",
+   "phase": "train",
+   "sentences": [
+    "s22"
+   ]
+  },
+  {
+   "id": "d23",
+   "phase": "train",
+   "sentences": [
+    "s23"
+   ]
+  },
+  {
+   "id": "d24",
+   "phase": "check",
+   "sentences": [
+    "river travel s24"
+   ]
+  },
+  {
+   "id": "d25",
+   "phase": "check",
+   "sentences": [
+    "river s25"
+   ]
+  },
+  {
+   "id": "d26",
+   "phase": "check",
+   "sentences": [
+    "river s26"
+   ]
+  },
+  {
+   "id": "d27",
+   "phase": "check",
+   "sentences": [
+    "boat s27"
+   ]
+  },
+  {
+   "id": "d28",
+   "phase": "check",
+   "sentences": [
+    "boat travel s28"
+   ]
+  },
+  {
+   "id": "d29",
+   "phase": "check",
+   "sentences": [
+    "boat travel s29"
+   ]
+  }
+ ],
+ "categories": {
+  "river": "place",
+  "boat": "artifact",
+  "travel": "pred"
+ }
+}

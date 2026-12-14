@@ -1,0 +1,33 @@
+name: Dorabella v3 research
+on:
+  push:
+    branches: [research/dorabella-v3-20261214]
+    paths: ["experiments/dorabella-v3-20261214/corpus.json"]
+permissions:
+  contents: write
+env:
+  PYTHONHASHSEED: "0"
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Run BABEL v3 and structure analysis
+        run: |
+          set -eu
+          cd "$GITHUB_WORKSPACE"
+          d=experiments/dorabella-v3-20261214
+          mkdir -p "$d/results"
+          python -m babel analyze "$d/corpus.json" --out "$d/results/structure.json" --permutations 4999
+          python -m babel decode "$d/corpus.json" --v3 --no-anchors --discover-order --out "$d/results/decode-v3.json"
+      - name: Record results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/dorabella-v3-20261214/results
+          git commit -m "Record Dorabella v3 and structure results"
+          git push

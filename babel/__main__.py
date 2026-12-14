@@ -23,6 +23,7 @@ def main(argv=None):
     dc.add_argument("public", help="public コーパス JSON（documents[, parallel]）")
     dc.add_argument("--out", required=True, help="出力 JSON（同名の .md も書く）")
     dc.add_argument("--threshold", type=float, help="主張する確信度の下限（既定は較正器の設定、未較正時は0.5）")
+    dc.add_argument("--v3", action="store_true", help="文法設定2種と語順の規則を照合し、前後2文の語義候補を併記")
     dc.add_argument("--suffix-hints", action="store_true", help="語幹が共通する語尾と役割推定が一致した主語・目的語候補を別記")
     dc.add_argument("--discover-order", action="store_true", help="6通りの語順と前後の目印を比較して候補を別記")
     dc.add_argument("--case-patterns", action="store_true", help="役割の直後に反復する記号から主語・目的語・述語の順の候補を別記")
@@ -139,6 +140,8 @@ def main(argv=None):
         from babel.decode.engine import decode
         from babel.decode.report import render
         cfg = {"restarts": tuple(int(x) for x in a.restarts.split(","))}
+        if a.v3:
+            cfg["v3"] = True
         if a.suffix_hints:
             cfg["suffix_hints"] = True
         if a.discover_order:
@@ -162,7 +165,10 @@ def main(argv=None):
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
         out.with_suffix(".md").write_text(render(res), encoding="utf-8")
-        print(json.dumps(res["summary"], ensure_ascii=False))
+        summary = dict(res["summary"])
+        if "v3" in res:
+            summary["v3"] = res["v3"]["summary"]
+        print(json.dumps(summary, ensure_ascii=False))
     elif a.cmd == "evaluate":
         from babel.evaluate.score import score
         pub = json.loads(Path(a.public).read_text(encoding="utf-8")) if a.public else None

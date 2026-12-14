@@ -1,0 +1,2156 @@
+{
+  "language_id": "Babel-demo",
+  "has_word_boundaries": true,
+  "documents": [
+    {
+      "id": "d0",
+      "sentences": [
+        "nimi za banu ki kelte tu",
+        "lome za yaku ki kelte tu",
+        "reco za mina ki gume tu",
+        "reco za banu ki pelo tu",
+        "sere za hanu ki kelte tu",
+        "banu za puso ki pelo tu",
+        "hanu za yaku ki pelo tu",
+        "hanu za reco ki gume tu",
+        "mina za dora ki gume tu",
+        "sere za reco ki sadi tu",
+        "puso za reco ki gume tu",
+        "puso za dora ki pelo tu"
+      ]
+    },
+    {
+      "id": "d1",
+      "sentences": [
+        "kura za puso ki kelte tu",
+        "reco za lome ki viku tu",
+        "yaku za dora ki kelte tu",
+        "yaku za kura ki sadi tu",
+        "tala za reco ki pelo tu",
+        "kura za dora ki kelte tu",
+        "nimi za dora ki pelo tu",
+        "nimi za sere ki gume tu",
+        "sere za dora ki viku tu",
+        "kura za banu ki sadi tu",
+        "mina za lome ki viku tu",
+        "mina za lome ki kelte tu"
+      ]
+    },
+    {
+      "id": "d2",
+      "sentences": [
+        "lome za puso ki pelo tu",
+        "puso za tala ki sadi tu",
+        "reco za kura ki gume tu",
+        "reco za banu ki viku tu",
+        "hanu za dora ki sadi tu",
+        "dora za kura ki sadi tu",
+        "nimi za reco ki mese tu",
+        "nimi za sere ki sadi tu",
+        "kura za tala ki gume tu",
+        "banu za reco ki mese tu",
+        "lome za dora ki viku tu",
+        "lome za nimi ki viku tu"
+      ]
+    },
+    {
+      "id": "d3",
+      "sentences": [
+        "nimi za reco ki gume tu",
+        "lome za hanu ki kelte tu",
+        "banu za dora ki pelo tu",
+        "banu za tala ki pelo tu",
+        "lome za sere ki sadi tu",
+        "sere za yaku ki kelte tu",
+        "tala za kura ki mese tu",
+        "tala za hanu ki sadi tu",
+        "reco za kura ki mese tu",
+        "mina za reco ki viku tu",
+        "mina za lome ki viku tu",
+        "mina za lome ki pelo tu"
+      ]
+    },
+    {
+      "id": "d4",
+      "sentences": [
+        "hanu za yaku ki gume tu",
+        "sere za banu ki gume tu",
+        "kura za lome ki gume tu",
+        "kura za puso ki gume tu",
+        "reco za nimi ki gume tu",
+        "kura za hanu ki sadi tu",
+        "reco za puso ki viku tu",
+        "reco za banu ki mese tu",
+        "sere za yaku ki viku tu",
+        "nimi za hanu ki mese tu",
+        "nimi za dora ki pelo tu",
+        "nimi za sere ki gume tu"
+      ]
+    },
+    {
+      "id": "d5",
+      "sentences": [
+        "puso za tala ki kelte tu",
+        "dora za lome ki sadi tu",
+        "nimi za dora ki viku tu",
+        "nimi za sere ki mese tu",
+        "dora za puso ki viku tu",
+        "puso za banu ki gume tu",
+        "mina za nimi ki viku tu",
+        "mina za lome ki viku tu",
+        "kura za hanu ki mese tu",
+        "lome za dora ki sadi tu",
+        "hanu za nimi ki kelte tu",
+        "hanu za reco ki pelo tu"
+      ]
+    },
+    {
+      "id": "d6",
+      "sentences": [
+        "nimi za tala ki pelo tu",
+        "yaku za hanu ki gume tu",
+        "puso za nimi ki sadi tu",
+        "puso za dora ki viku tu",
+        "lome za dora ki viku tu",
+        "reco za nimi ki sadi tu",
+        "banu za dora ki gume tu",
+        "banu za tala ki viku tu",
+        "kura za sere ki kelte tu",
+        "hanu za dora ki gume tu",
+        "sere za dora ki kelte tu",
+        "sere za mina ki kelte tu"
+      ]
+    },
+    {
+      "id": "d7",
+      "sentences": [
+        "yaku za banu ki gume tu",
+        "mina za yaku ki viku tu",
+        "banu za mina ki gume tu",
+        "banu za tala ki sadi tu",
+        "puso za hanu ki viku tu",
+        "nimi za kura ki sadi tu",
+        "lome za hanu ki kelte tu",
+        "lome za nimi ki pelo tu",
+        "kura za mina ki pelo tu",
+        "nimi za yaku ki viku tu",
+        "hanu za reco ki sadi tu",
+        "hanu za reco ki mese tu"
+      ]
+    },
+    {
+      "id": "d8",
+      "sentences": [
+        "mina za nimi ki mese tu",
+        "yaku za nimi ki sadi tu",
+        "lome za mina ki mese tu",
+        "lome za nimi ki kelte tu",
+        "banu za lome ki viku tu",
+        "banu za dora ki sadi tu",
+        "hanu za dora ki pelo tu",
+        "hanu za reco ki gume tu",
+        "sere za mina ki mese tu",
+        "yaku za nimi ki viku tu",
+        "lome za sere ki kelte tu",
+        "lome za nimi ki kelte tu"
+      ]
+    },
+    {
+      "id": "d9",
+      "sentences": [
+        "puso za banu ki viku tu",
+        "nimi za lome ki mese tu",
+        "mina za yaku ki pelo tu",
+        "mina za lome ki gume tu",
+        "kura za reco ki gume tu",
+        "kura za lome ki gume tu",
+        "puso za banu ki pelo tu",
+        "puso za dora ki mese tu",
+        "dora za yaku ki gume tu",
+        "lome za tala ki sadi tu",
+        "dora za nimi ki viku tu",
+        "dora za yaku ki sadi tu"
+      ]
+    },
+    {
+      "id": "d10",
+      "sentences": [
+        "banu za sere ki mese tu",
+        "reco za tala ki kelte tu",
+        "reco za dora ki pelo tu",
+        "reco za banu ki viku tu",
+        "banu za dora ki sadi tu",
+        "hanu za reco ki sadi tu",
+        "kura za puso ki sadi tu",
+        "kura za puso ki viku tu",
+        "reco za sere ki sadi tu",
+        "kura za sere ki mese tu",
+        "reco za puso ki pelo tu",
+        "reco za banu ki kelte tu"
+      ]
+    },
+    {
+      "id": "d11",
+      "sentences": [
+        "yaku za nimi ki viku tu",
+        "mina za lome ki mese tu",
+        "mina za banu ki gume tu",
+        "mina za lome ki kelte tu",
+        "nimi za reco ki pelo tu",
+        "lome za mina ki sadi tu",
+        "dora za hanu ki mese tu",
+        "dora za yaku ki gume tu",
+        "hanu za reco ki gume tu",
+        "tala za kura ki gume tu",
+        "kura za hanu ki pelo tu",
+        "kura za puso ki sadi tu"
+      ]
+    }
+  ],
+  "parallel": [
+    {
+      "doc": "d0",
+      "sent": 0,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "queen"
+          },
+          {
+            "role": "object",
+            "head": "soldier"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d0",
+      "sent": 1,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "teacher"
+          },
+          {
+            "role": "object",
+            "head": "artist"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d0",
+      "sent": 2,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "sailor"
+          },
+          {
+            "role": "object",
+            "head": "hunter"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d0",
+      "sent": 4,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "child"
+          },
+          {
+            "role": "object",
+            "head": "merchant"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d0",
+      "sent": 5,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "soldier"
+          },
+          {
+            "role": "object",
+            "head": "priest"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d0",
+      "sent": 6,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "merchant"
+          },
+          {
+            "role": "object",
+            "head": "artist"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d0",
+      "sent": 8,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "hunter"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d0",
+      "sent": 9,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "child"
+          },
+          {
+            "role": "object",
+            "head": "sailor"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d0",
+      "sent": 10,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "priest"
+          },
+          {
+            "role": "object",
+            "head": "sailor"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d1",
+      "sent": 0,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "priest"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d1",
+      "sent": 1,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "sailor"
+          },
+          {
+            "role": "object",
+            "head": "teacher"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d1",
+      "sent": 2,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "artist"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d1",
+      "sent": 4,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "king"
+          },
+          {
+            "role": "object",
+            "head": "sailor"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d1",
+      "sent": 5,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d1",
+      "sent": 6,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "queen"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d1",
+      "sent": 8,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "child"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d1",
+      "sent": 9,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "soldier"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d1",
+      "sent": 10,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "hunter"
+          },
+          {
+            "role": "object",
+            "head": "teacher"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d2",
+      "sent": 0,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "teacher"
+          },
+          {
+            "role": "object",
+            "head": "priest"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d2",
+      "sent": 1,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "priest"
+          },
+          {
+            "role": "object",
+            "head": "king"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d2",
+      "sent": 2,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "sailor"
+          },
+          {
+            "role": "object",
+            "head": "farmer"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d2",
+      "sent": 4,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "merchant"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d2",
+      "sent": 5,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "scribe"
+          },
+          {
+            "role": "object",
+            "head": "farmer"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d2",
+      "sent": 6,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "queen"
+          },
+          {
+            "role": "object",
+            "head": "sailor"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d2",
+      "sent": 8,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "king"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d2",
+      "sent": 9,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "soldier"
+          },
+          {
+            "role": "object",
+            "head": "sailor"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d2",
+      "sent": 10,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "teacher"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d3",
+      "sent": 0,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "queen"
+          },
+          {
+            "role": "object",
+            "head": "sailor"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d3",
+      "sent": 1,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "teacher"
+          },
+          {
+            "role": "object",
+            "head": "merchant"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d3",
+      "sent": 2,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "soldier"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d3",
+      "sent": 4,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "teacher"
+          },
+          {
+            "role": "object",
+            "head": "child"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d3",
+      "sent": 5,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "child"
+          },
+          {
+            "role": "object",
+            "head": "artist"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d3",
+      "sent": 6,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "king"
+          },
+          {
+            "role": "object",
+            "head": "farmer"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d3",
+      "sent": 8,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "sailor"
+          },
+          {
+            "role": "object",
+            "head": "farmer"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d3",
+      "sent": 9,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "hunter"
+          },
+          {
+            "role": "object",
+            "head": "sailor"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d3",
+      "sent": 10,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "hunter"
+          },
+          {
+            "role": "object",
+            "head": "teacher"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d4",
+      "sent": 0,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "merchant"
+          },
+          {
+            "role": "object",
+            "head": "artist"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d4",
+      "sent": 1,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "child"
+          },
+          {
+            "role": "object",
+            "head": "soldier"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d4",
+      "sent": 2,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "teacher"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d4",
+      "sent": 4,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "sailor"
+          },
+          {
+            "role": "object",
+            "head": "queen"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d4",
+      "sent": 5,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "merchant"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d4",
+      "sent": 6,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "sailor"
+          },
+          {
+            "role": "object",
+            "head": "priest"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d4",
+      "sent": 8,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "child"
+          },
+          {
+            "role": "object",
+            "head": "artist"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d4",
+      "sent": 9,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "queen"
+          },
+          {
+            "role": "object",
+            "head": "merchant"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d4",
+      "sent": 10,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "queen"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d5",
+      "sent": 0,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "priest"
+          },
+          {
+            "role": "object",
+            "head": "king"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d5",
+      "sent": 1,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "scribe"
+          },
+          {
+            "role": "object",
+            "head": "teacher"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d5",
+      "sent": 2,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "queen"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d5",
+      "sent": 4,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "scribe"
+          },
+          {
+            "role": "object",
+            "head": "priest"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d5",
+      "sent": 5,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "priest"
+          },
+          {
+            "role": "object",
+            "head": "soldier"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d5",
+      "sent": 6,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "hunter"
+          },
+          {
+            "role": "object",
+            "head": "queen"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d5",
+      "sent": 8,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "merchant"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d5",
+      "sent": 9,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "teacher"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d5",
+      "sent": 10,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "merchant"
+          },
+          {
+            "role": "object",
+            "head": "queen"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d6",
+      "sent": 0,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "queen"
+          },
+          {
+            "role": "object",
+            "head": "king"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d6",
+      "sent": 1,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "artist"
+          },
+          {
+            "role": "object",
+            "head": "merchant"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d6",
+      "sent": 2,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "priest"
+          },
+          {
+            "role": "object",
+            "head": "queen"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d6",
+      "sent": 4,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "teacher"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d6",
+      "sent": 5,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "sailor"
+          },
+          {
+            "role": "object",
+            "head": "queen"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d6",
+      "sent": 6,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "soldier"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d6",
+      "sent": 8,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "child"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d6",
+      "sent": 9,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "merchant"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d6",
+      "sent": 10,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "child"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d7",
+      "sent": 0,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "artist"
+          },
+          {
+            "role": "object",
+            "head": "soldier"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d7",
+      "sent": 1,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "hunter"
+          },
+          {
+            "role": "object",
+            "head": "artist"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d7",
+      "sent": 2,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "soldier"
+          },
+          {
+            "role": "object",
+            "head": "hunter"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d7",
+      "sent": 4,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "priest"
+          },
+          {
+            "role": "object",
+            "head": "merchant"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d7",
+      "sent": 5,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "queen"
+          },
+          {
+            "role": "object",
+            "head": "farmer"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d7",
+      "sent": 6,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "teacher"
+          },
+          {
+            "role": "object",
+            "head": "merchant"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d7",
+      "sent": 8,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "hunter"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d7",
+      "sent": 9,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "queen"
+          },
+          {
+            "role": "object",
+            "head": "artist"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d7",
+      "sent": 10,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "merchant"
+          },
+          {
+            "role": "object",
+            "head": "sailor"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d8",
+      "sent": 0,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "hunter"
+          },
+          {
+            "role": "object",
+            "head": "queen"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d8",
+      "sent": 1,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "artist"
+          },
+          {
+            "role": "object",
+            "head": "queen"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d8",
+      "sent": 2,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "teacher"
+          },
+          {
+            "role": "object",
+            "head": "hunter"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d8",
+      "sent": 4,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "soldier"
+          },
+          {
+            "role": "object",
+            "head": "teacher"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d8",
+      "sent": 5,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "soldier"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d8",
+      "sent": 6,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "merchant"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d8",
+      "sent": 8,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "child"
+          },
+          {
+            "role": "object",
+            "head": "hunter"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d8",
+      "sent": 9,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "artist"
+          },
+          {
+            "role": "object",
+            "head": "queen"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d8",
+      "sent": 10,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "teacher"
+          },
+          {
+            "role": "object",
+            "head": "child"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d9",
+      "sent": 0,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "priest"
+          },
+          {
+            "role": "object",
+            "head": "soldier"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d9",
+      "sent": 1,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "queen"
+          },
+          {
+            "role": "object",
+            "head": "teacher"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d9",
+      "sent": 2,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "hunter"
+          },
+          {
+            "role": "object",
+            "head": "artist"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d9",
+      "sent": 4,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "sailor"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d9",
+      "sent": 5,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "teacher"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d9",
+      "sent": 6,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "priest"
+          },
+          {
+            "role": "object",
+            "head": "soldier"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d9",
+      "sent": 8,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "scribe"
+          },
+          {
+            "role": "object",
+            "head": "artist"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d9",
+      "sent": 9,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "teacher"
+          },
+          {
+            "role": "object",
+            "head": "king"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d9",
+      "sent": 10,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "scribe"
+          },
+          {
+            "role": "object",
+            "head": "queen"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d10",
+      "sent": 0,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "soldier"
+          },
+          {
+            "role": "object",
+            "head": "child"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d10",
+      "sent": 1,
+      "translation": {
+        "kind": "clause",
+        "pred": "greet",
+        "args": [
+          {
+            "role": "subject",
+            "head": "sailor"
+          },
+          {
+            "role": "object",
+            "head": "king"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d10",
+      "sent": 2,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "sailor"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d10",
+      "sent": 4,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "soldier"
+          },
+          {
+            "role": "object",
+            "head": "scribe"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d10",
+      "sent": 5,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "merchant"
+          },
+          {
+            "role": "object",
+            "head": "sailor"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d10",
+      "sent": 6,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "priest"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d10",
+      "sent": 8,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "sailor"
+          },
+          {
+            "role": "object",
+            "head": "child"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d10",
+      "sent": 9,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "child"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d10",
+      "sent": 10,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "sailor"
+          },
+          {
+            "role": "object",
+            "head": "priest"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d11",
+      "sent": 0,
+      "translation": {
+        "kind": "clause",
+        "pred": "help",
+        "args": [
+          {
+            "role": "subject",
+            "head": "artist"
+          },
+          {
+            "role": "object",
+            "head": "queen"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d11",
+      "sent": 1,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "hunter"
+          },
+          {
+            "role": "object",
+            "head": "teacher"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d11",
+      "sent": 2,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "hunter"
+          },
+          {
+            "role": "object",
+            "head": "soldier"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d11",
+      "sent": 4,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "queen"
+          },
+          {
+            "role": "object",
+            "head": "sailor"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d11",
+      "sent": 5,
+      "translation": {
+        "kind": "clause",
+        "pred": "teach",
+        "args": [
+          {
+            "role": "subject",
+            "head": "teacher"
+          },
+          {
+            "role": "object",
+            "head": "hunter"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d11",
+      "sent": 6,
+      "translation": {
+        "kind": "clause",
+        "pred": "see",
+        "args": [
+          {
+            "role": "subject",
+            "head": "scribe"
+          },
+          {
+            "role": "object",
+            "head": "merchant"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d11",
+      "sent": 8,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "merchant"
+          },
+          {
+            "role": "object",
+            "head": "sailor"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d11",
+      "sent": 9,
+      "translation": {
+        "kind": "clause",
+        "pred": "thank",
+        "args": [
+          {
+            "role": "subject",
+            "head": "king"
+          },
+          {
+            "role": "object",
+            "head": "farmer"
+          }
+        ]
+      }
+    },
+    {
+      "doc": "d11",
+      "sent": 10,
+      "translation": {
+        "kind": "clause",
+        "pred": "follow",
+        "args": [
+          {
+            "role": "subject",
+            "head": "farmer"
+          },
+          {
+            "role": "object",
+            "head": "merchant"
+          }
+        ]
+      }
+    }
+  ]
+}

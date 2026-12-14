@@ -1,0 +1,878 @@
+[
+  {
+    "code": "es_pud",
+    "group": "design",
+    "mismatch": false,
+    "inputs": [
+      "bf7f15a0094668284fd2bfd643bc5865f5c9f19f96eef644a523c34476d268b1",
+      "f46af08dc1819939f683cf14727578bdc6b4a59bd555310c1284e214f6bdaa93"
+    ],
+    "decisions_sha256": "6dc91cf027bb2d5e9341698cc87eb36f7752113be20944f302cedde67af755f3",
+    "baseline": {
+      "correct": 24,
+      "wrong": 20,
+      "abstain": 169
+    },
+    "smooth": {
+      "correct": 29,
+      "wrong": 21,
+      "abstain": 163
+    },
+    "agreement": {
+      "correct": 21,
+      "wrong": 19,
+      "abstain": 173
+    },
+    "v3": {
+      "correct": 21,
+      "wrong": 19,
+      "abstain": 173
+    },
+    "explicit_thresholds": {
+      "0.5": {
+        "correct": 20,
+        "wrong": 13,
+        "abstain": 180
+      },
+      "0.55": {
+        "correct": 19,
+        "wrong": 8,
+        "abstain": 186
+      },
+      "0.6": {
+        "correct": 15,
+        "wrong": 8,
+        "abstain": 190
+      },
+      "0.65": {
+        "correct": 13,
+        "wrong": 8,
+        "abstain": 192
+      },
+      "0.7": {
+        "correct": 9,
+        "wrong": 5,
+        "abstain": 199
+      },
+      "0.75": {
+        "correct": 7,
+        "wrong": 1,
+        "abstain": 205
+      },
+      "0.8": {
+        "correct": 4,
+        "wrong": 1,
+        "abstain": 208
+      }
+    },
+    "reasons": {
+      "model_conflict": 68,
+      "agreement": 40,
+      "low_score": 96,
+      "missing": 9
+    }
+  },
+  {
+    "code": "fr_pud",
+    "group": "design",
+    "mismatch": false,
+    "inputs": [
+      "f43b94e3b2a7fb10c4aa29e5b62558210560953f2e7e982ad2a635a607c5bc5e",
+      "eba6e12d0d587b909595cf8b7bef43a6dfe00e2157a90126c2d9798d3016c05c"
+    ],
+    "decisions_sha256": "433fe34fa682a1150aaba750882f98f35b439f81c9165bad4d5104dd86d74168",
+    "baseline": {
+      "correct": 24,
+      "wrong": 13,
+      "abstain": 176
+    },
+    "smooth": {
+      "correct": 26,
+      "wrong": 15,
+      "abstain": 172
+    },
+    "agreement": {
+      "correct": 23,
+      "wrong": 12,
+      "abstain": 178
+    },
+    "v3": {
+      "correct": 23,
+      "wrong": 12,
+      "abstain": 178
+    },
+    "explicit_thresholds": {
+      "0.5": {
+        "correct": 19,
+        "wrong": 10,
+        "abstain": 184
+      },
+      "0.55": {
+        "correct": 18,
+        "wrong": 9,
+        "abstain": 186
+      },
+      "0.6": {
+        "correct": 14,
+        "wrong": 5,
+        "abstain": 194
+      },
+      "0.65": {
+        "correct": 12,
+        "wrong": 3,
+        "abstain": 198
+      },
+      "0.7": {
+        "correct": 10,
+        "wrong": 2,
+        "abstain": 201
+      },
+      "0.75": {
+        "correct": 9,
+        "wrong": 2,
+        "abstain": 202
+      },
+      "0.8": {
+        "correct": 3,
+        "wrong": 2,
+        "abstain": 208
+      }
+    },
+    "reasons": {
+      "low_score": 90,
+      "agreement": 35,
+      "model_conflict": 83,
+      "missing": 5
+    }
+  },
+  {
+    "code": "it_pud",
+    "group": "design",
+    "mismatch": false,
+    "inputs": [
+      "616a6ecd2791bb1f8f7b3c2d1d063b4ca126faabac09177b4766fc2a788b607e",
+      "44d9df5445a9e75b468ce8664e5ffd45a242803c84d30ff47a7fef0a6a4ed630"
+    ],
+    "decisions_sha256": "99c8620b7523e2d5032d0c7738c2dc203241fef78ea50d43010c3df939133ce0",
+    "baseline": {
+      "correct": 27,
+      "wrong": 14,
+      "abstain": 172
+    },
+    "smooth": {
+      "correct": 29,
+      "wrong": 12,
+      "abstain": 172
+    },
+    "agreement": {
+      "correct": 28,
+      "wrong": 11,
+      "abstain": 174
+    },
+    "v3": {
+      "correct": 28,
+      "wrong": 11,
+      "abstain": 174
+    },
+    "explicit_thresholds": {
+      "0.5": {
+        "correct": 26,
+        "wrong": 7,
+        "abstain": 180
+      },
+      "0.55": {
+        "correct": 20,
+        "wrong": 5,
+        "abstain": 188
+      },
+      "0.6": {
+        "correct": 16,
+        "wrong": 2,
+        "abstain": 195
+      },
+      "0.65": {
+        "correct": 12,
+        "wrong": 2,
+        "abstain": 199
+      },
+      "0.7": {
+        "correct": 10,
+        "wrong": 2,
+        "abstain": 201
+      },
+      "0.75": {
+        "correct": 8,
+        "wrong": 1,
+        "abstain": 204
+      },
+      "0.8": {
+        "correct": 6,
+        "wrong": 0,
+        "abstain": 207
+      }
+    },
+    "reasons": {
+      "model_conflict": 75,
+      "low_score": 92,
+      "agreement": 39,
+      "missing": 7
+    }
+  },
+  {
+    "code": "pt_pud",
+    "group": "design",
+    "mismatch": false,
+    "inputs": [
+      "c9580b96b730eda0c20341f8233955cb42c96f032f175aca48d636f031a11616",
+      "db48ab450c8bdd59a7f3ded1c194b276dfa1cff23d4f96877855437d0d6b25da"
+    ],
+    "decisions_sha256": "cca85e09a7464b0d8d6477068358ebd7c3712ee5d1b42b7b14ad12c24469aa97",
+    "baseline": {
+      "correct": 54,
+      "wrong": 15,
+      "abstain": 144
+    },
+    "smooth": {
+      "correct": 56,
+      "wrong": 14,
+      "abstain": 143
+    },
+    "agreement": {
+      "correct": 54,
+      "wrong": 12,
+      "abstain": 147
+    },
+    "v3": {
+      "correct": 54,
+      "wrong": 12,
+      "abstain": 147
+    },
+    "explicit_thresholds": {
+      "0.5": {
+        "correct": 47,
+        "wrong": 7,
+        "abstain": 159
+      },
+      "0.55": {
+        "correct": 35,
+        "wrong": 5,
+        "abstain": 173
+      },
+      "0.6": {
+        "correct": 29,
+        "wrong": 2,
+        "abstain": 182
+      },
+      "0.65": {
+        "correct": 20,
+        "wrong": 1,
+        "abstain": 192
+      },
+      "0.7": {
+        "correct": 15,
+        "wrong": 0,
+        "abstain": 198
+      },
+      "0.75": {
+        "correct": 11,
+        "wrong": 0,
+        "abstain": 202
+      },
+      "0.8": {
+        "correct": 9,
+        "wrong": 0,
+        "abstain": 204
+      }
+    },
+    "reasons": {
+      "low_score": 85,
+      "agreement": 66,
+      "model_conflict": 57,
+      "missing": 5
+    }
+  },
+  {
+    "code": "de_pud",
+    "group": "design",
+    "mismatch": false,
+    "inputs": [
+      "2ab548645517a8597cd7d4c64a1042f32530cdfd93691b0a82847c4d0b7000ea",
+      "9ab63c4bc072cc916e9a66f479ffc699ab14d950e60437db05b1e3153267caba"
+    ],
+    "decisions_sha256": "d8964d0181e180c03d81ce26c4610800f183e5ce7a29daf550e67ee2d6e0f64d",
+    "baseline": {
+      "correct": 9,
+      "wrong": 10,
+      "abstain": 194
+    },
+    "smooth": {
+      "correct": 14,
+      "wrong": 15,
+      "abstain": 184
+    },
+    "agreement": {
+      "correct": 12,
+      "wrong": 7,
+      "abstain": 194
+    },
+    "v3": {
+      "correct": 12,
+      "wrong": 7,
+      "abstain": 194
+    },
+    "explicit_thresholds": {
+      "0.5": {
+        "correct": 10,
+        "wrong": 5,
+        "abstain": 198
+      },
+      "0.55": {
+        "correct": 6,
+        "wrong": 4,
+        "abstain": 203
+      },
+      "0.6": {
+        "correct": 4,
+        "wrong": 4,
+        "abstain": 205
+      },
+      "0.65": {
+        "correct": 3,
+        "wrong": 3,
+        "abstain": 207
+      },
+      "0.7": {
+        "correct": 2,
+        "wrong": 2,
+        "abstain": 209
+      },
+      "0.75": {
+        "correct": 1,
+        "wrong": 1,
+        "abstain": 211
+      },
+      "0.8": {
+        "correct": 1,
+        "wrong": 0,
+        "abstain": 212
+      }
+    },
+    "reasons": {
+      "missing": 12,
+      "low_score": 86,
+      "model_conflict": 96,
+      "agreement": 19
+    }
+  },
+  {
+    "code": "sv_pud",
+    "group": "design",
+    "mismatch": false,
+    "inputs": [
+      "65376386469169a3dcd2e99eb1739003dc1af6bf367389feb0e1592ddc4d4909",
+      "bac88ae9f65356934369deed29111b8d441828bad57ef8aa084672da6858debb"
+    ],
+    "decisions_sha256": "294580af73f1d1b96304b16dee9a4d8ba791b74362a7393d41c21466fac57aac",
+    "baseline": {
+      "correct": 23,
+      "wrong": 12,
+      "abstain": 178
+    },
+    "smooth": {
+      "correct": 22,
+      "wrong": 12,
+      "abstain": 179
+    },
+    "agreement": {
+      "correct": 22,
+      "wrong": 9,
+      "abstain": 182
+    },
+    "v3": {
+      "correct": 22,
+      "wrong": 9,
+      "abstain": 182
+    },
+    "explicit_thresholds": {
+      "0.5": {
+        "correct": 16,
+        "wrong": 8,
+        "abstain": 189
+      },
+      "0.55": {
+        "correct": 14,
+        "wrong": 3,
+        "abstain": 196
+      },
+      "0.6": {
+        "correct": 11,
+        "wrong": 2,
+        "abstain": 200
+      },
+      "0.65": {
+        "correct": 7,
+        "wrong": 1,
+        "abstain": 205
+      },
+      "0.7": {
+        "correct": 5,
+        "wrong": 1,
+        "abstain": 207
+      },
+      "0.75": {
+        "correct": 3,
+        "wrong": 1,
+        "abstain": 209
+      },
+      "0.8": {
+        "correct": 2,
+        "wrong": 0,
+        "abstain": 211
+      }
+    },
+    "reasons": {
+      "low_score": 95,
+      "model_conflict": 80,
+      "agreement": 31,
+      "missing": 7
+    }
+  },
+  {
+    "code": "ja_pud",
+    "group": "design",
+    "mismatch": false,
+    "inputs": [
+      "e2bf1b887a9d3cbd3c1bffea11c6de9cac8411333f009c55c87a02aae11219e3",
+      "32128f33bbd54200549d9da5154f171317feb278a2fdcead57d4d22980fbe637"
+    ],
+    "decisions_sha256": "047e5e5c78353282a467d39f5731ea34b2fa72a78d197522ef1bb75ac4a3b13d",
+    "baseline": {
+      "correct": 0,
+      "wrong": 1,
+      "abstain": 212
+    },
+    "smooth": {
+      "correct": 0,
+      "wrong": 0,
+      "abstain": 213
+    },
+    "agreement": {
+      "correct": 0,
+      "wrong": 1,
+      "abstain": 212
+    },
+    "v3": {
+      "correct": 29,
+      "wrong": 7,
+      "abstain": 177
+    },
+    "explicit_thresholds": {
+      "0.5": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 213
+      },
+      "0.55": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 213
+      },
+      "0.6": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 213
+      },
+      "0.65": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 213
+      },
+      "0.7": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 213
+      },
+      "0.75": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 213
+      },
+      "0.8": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 213
+      }
+    },
+    "reasons": {
+      "low_score": 84,
+      "model_conflict": 88,
+      "marker_pair": 35,
+      "missing": 5,
+      "agreement": 1
+    }
+  },
+  {
+    "code": "ru_pud",
+    "group": "design",
+    "mismatch": false,
+    "inputs": [
+      "b769b43e7e488bf5b5e7e22471e0e5b2d13d1db443c533c886bfdd27915ef7e3",
+      "9eb4bdfc7a5ba2ee89e570148c9be5b646105a5471c2599731167d1253d00542"
+    ],
+    "decisions_sha256": "fdb325b63a5a95f1ebdfaccbc140926e6f8de24bc7b4f0ecfa97974b0851ecfc",
+    "baseline": {
+      "correct": 5,
+      "wrong": 3,
+      "abstain": 205
+    },
+    "smooth": {
+      "correct": 4,
+      "wrong": 2,
+      "abstain": 207
+    },
+    "agreement": {
+      "correct": 6,
+      "wrong": 4,
+      "abstain": 203
+    },
+    "v3": {
+      "correct": 6,
+      "wrong": 4,
+      "abstain": 203
+    },
+    "explicit_thresholds": {
+      "0.5": {
+        "correct": 2,
+        "wrong": 2,
+        "abstain": 209
+      },
+      "0.55": {
+        "correct": 2,
+        "wrong": 0,
+        "abstain": 211
+      },
+      "0.6": {
+        "correct": 1,
+        "wrong": 0,
+        "abstain": 212
+      },
+      "0.65": {
+        "correct": 1,
+        "wrong": 0,
+        "abstain": 212
+      },
+      "0.7": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 213
+      },
+      "0.75": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 213
+      },
+      "0.8": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 213
+      }
+    },
+    "reasons": {
+      "model_conflict": 86,
+      "low_score": 82,
+      "missing": 35,
+      "agreement": 10
+    }
+  },
+  {
+    "code": "cs_pud",
+    "group": "check",
+    "mismatch": false,
+    "inputs": [
+      "d6c01b6c767961313d44004f7447dde7641cecacec961c0faea9218f794ad151",
+      "4f30c349be38ed07e10566cfb84609fcaf9dd0b50c625e05481964c572eb6b86"
+    ],
+    "decisions_sha256": "745287480ce2a6c5c59a2c85f4e4d70f5e314d6d354ef573c8f8adcaedd59e9b",
+    "baseline": {
+      "correct": 5,
+      "wrong": 5,
+      "abstain": 203
+    },
+    "smooth": {
+      "correct": 9,
+      "wrong": 7,
+      "abstain": 197
+    },
+    "agreement": {
+      "correct": 6,
+      "wrong": 5,
+      "abstain": 202
+    },
+    "v3": {
+      "correct": 6,
+      "wrong": 5,
+      "abstain": 202
+    },
+    "explicit_thresholds": {
+      "0.5": {
+        "correct": 4,
+        "wrong": 5,
+        "abstain": 204
+      },
+      "0.55": {
+        "correct": 4,
+        "wrong": 4,
+        "abstain": 205
+      },
+      "0.6": {
+        "correct": 4,
+        "wrong": 3,
+        "abstain": 206
+      },
+      "0.65": {
+        "correct": 4,
+        "wrong": 1,
+        "abstain": 208
+      },
+      "0.7": {
+        "correct": 3,
+        "wrong": 1,
+        "abstain": 209
+      },
+      "0.75": {
+        "correct": 2,
+        "wrong": 0,
+        "abstain": 211
+      },
+      "0.8": {
+        "correct": 2,
+        "wrong": 0,
+        "abstain": 211
+      }
+    },
+    "reasons": {
+      "model_conflict": 123,
+      "low_score": 49,
+      "agreement": 11,
+      "missing": 30
+    }
+  },
+  {
+    "code": "id_pud",
+    "group": "check",
+    "mismatch": false,
+    "inputs": [
+      "53c93629a32f7ad281d93f01caa1f5889c755e14bccdd36936f4855287d6ac11",
+      "4bb1163e5f8baa21de7e815855c9f5e9a88ec3baf3563d73f426e0b851a692e9"
+    ],
+    "decisions_sha256": "db02d69985a5648e067ff47762a8e5f8122402a34843736836befda5fa0449de",
+    "baseline": {
+      "correct": 38,
+      "wrong": 11,
+      "abstain": 164
+    },
+    "smooth": {
+      "correct": 48,
+      "wrong": 18,
+      "abstain": 147
+    },
+    "agreement": {
+      "correct": 41,
+      "wrong": 9,
+      "abstain": 163
+    },
+    "v3": {
+      "correct": 41,
+      "wrong": 9,
+      "abstain": 163
+    },
+    "explicit_thresholds": {
+      "0.5": {
+        "correct": 35,
+        "wrong": 8,
+        "abstain": 170
+      },
+      "0.55": {
+        "correct": 30,
+        "wrong": 4,
+        "abstain": 179
+      },
+      "0.6": {
+        "correct": 20,
+        "wrong": 1,
+        "abstain": 192
+      },
+      "0.65": {
+        "correct": 15,
+        "wrong": 1,
+        "abstain": 197
+      },
+      "0.7": {
+        "correct": 8,
+        "wrong": 1,
+        "abstain": 204
+      },
+      "0.75": {
+        "correct": 4,
+        "wrong": 1,
+        "abstain": 208
+      },
+      "0.8": {
+        "correct": 4,
+        "wrong": 0,
+        "abstain": 209
+      }
+    },
+    "reasons": {
+      "model_conflict": 77,
+      "low_score": 69,
+      "agreement": 50,
+      "missing": 17
+    }
+  },
+  {
+    "code": "gl_pud",
+    "group": "additional",
+    "mismatch": false,
+    "inputs": [
+      "f2cdd0cc969eaca2784a315a3f6f706639ba88ab201d6032b4ef8c40c0e7e13e",
+      "62ad707df4393905c1a8e8a45dcaf20aa624d97eed73f51f916a4d76b23b37fd"
+    ],
+    "decisions_sha256": "281ef38ad6c3d61d3cacca67500cec3523660fe85388978dea37b09cf3e2788c",
+    "baseline": {
+      "correct": 32,
+      "wrong": 18,
+      "abstain": 162
+    },
+    "smooth": {
+      "correct": 35,
+      "wrong": 15,
+      "abstain": 162
+    },
+    "agreement": {
+      "correct": 32,
+      "wrong": 15,
+      "abstain": 165
+    },
+    "v3": {
+      "correct": 32,
+      "wrong": 15,
+      "abstain": 165
+    },
+    "explicit_thresholds": {
+      "0.5": {
+        "correct": 27,
+        "wrong": 13,
+        "abstain": 172
+      },
+      "0.55": {
+        "correct": 25,
+        "wrong": 11,
+        "abstain": 176
+      },
+      "0.6": {
+        "correct": 23,
+        "wrong": 9,
+        "abstain": 180
+      },
+      "0.65": {
+        "correct": 18,
+        "wrong": 8,
+        "abstain": 186
+      },
+      "0.7": {
+        "correct": 12,
+        "wrong": 6,
+        "abstain": 194
+      },
+      "0.75": {
+        "correct": 8,
+        "wrong": 1,
+        "abstain": 203
+      },
+      "0.8": {
+        "correct": 4,
+        "wrong": 0,
+        "abstain": 208
+      }
+    },
+    "reasons": {
+      "low_score": 100,
+      "model_conflict": 57,
+      "agreement": 47,
+      "missing": 8
+    }
+  },
+  {
+    "code": "gl_pud",
+    "group": "additional",
+    "mismatch": true,
+    "inputs": [
+      "c89296795e347b5d3f2fea1addf4f9b3442b8e58849b95bbd475d7d69c5e4b11",
+      "983d663df9f06f6c7314f453cfc980876479dde8b1ae8af362fa7bcca4a470dc"
+    ],
+    "decisions_sha256": "111bca2e2e69a5764d3a6507711c9f339210b1ba29a9950c2a7d93c85c3f9c66",
+    "baseline": {
+      "correct": 0,
+      "wrong": 1,
+      "abstain": 211
+    },
+    "smooth": {
+      "correct": 0,
+      "wrong": 0,
+      "abstain": 212
+    },
+    "agreement": {
+      "correct": 0,
+      "wrong": 0,
+      "abstain": 212
+    },
+    "v3": {
+      "correct": 0,
+      "wrong": 0,
+      "abstain": 212
+    },
+    "explicit_thresholds": {
+      "0.5": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 212
+      },
+      "0.55": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 212
+      },
+      "0.6": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 212
+      },
+      "0.65": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 212
+      },
+      "0.7": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 212
+      },
+      "0.75": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 212
+      },
+      "0.8": {
+        "correct": 0,
+        "wrong": 0,
+        "abstain": 212
+      }
+    },
+    "reasons": {
+      "model_conflict": 170,
+      "low_score": 28,
+      "missing": 14
+    }
+  }
+]

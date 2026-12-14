@@ -18,6 +18,7 @@ precision on development data.
 """
 from __future__ import annotations
 
+import copy
 import math
 import time
 from collections import Counter, defaultdict
@@ -25,7 +26,7 @@ from collections import Counter, defaultdict
 from babel.decipher.morph import Morphology
 from babel.decipher.segment import unigram_segment
 
-from . import calibration, case_patterns, order_patterns, suffix_hints
+from . import calibration, case_patterns, fusion, order_patterns, suffix_hints
 from .anchors import NameAnchors
 from .hints import supported_roles
 from .model import DEFAULTS, LACUNA, ROLES, UNKNOWN, Corpus, RoleModel
@@ -332,6 +333,26 @@ def decode(public: dict, config: dict | None = None, hypotheses: bool = True) ->
         out[key] = patterns
         out["summary"][prefix + "_candidates"] = len(patterns["predictions"])
         out["summary"][prefix + "_untranslated"] = len(patterns["untranslated"])
+    if d.cfg.get("v3"):
+        other_smoothing = 100.0 if d.cfg["feature_smoothing"] != 100.0 else 4.0
+        # Smoothing changes only the role fit. Share the same tokenization,
+        # morphology and anchors, but give each run fresh model counts.
+        start = time.monotonic()
+        alt = copy.copy(d)
+        alt.cfg = dict(d.cfg, v3=False, feature_smoothing=other_smoothing)
+        alt.models = [RoleModel(d.corpus, d.items, dict(alt.cfg, order_seed=seed)).fit()
+                      for seed in d.cfg["restarts"]] if d.trained else []
+        alt.fit_seconds = round(time.monotonic() - start, 2)
+        allow_patterns = (config or {}).get("claim_threshold") is None
+        decisions = fusion.combine(grounded, alt.grounded(), d.cfg["claim_threshold"], allow_patterns)
+        translated_keys = set(d.item_keys)
+        context_inputs = ((key, words) for key, words in zip(d.keys, d.sentences, strict=True)
+                          if hypotheses or key in translated_keys)
+        out["v3"] = {"decisions": decisions, "summary": fusion.summarize(decisions),
+                     "context": fusion.context(decisions, grounded, context_inputs),
+                     "smoothing": [d.cfg["feature_smoothing"], other_smoothing],
+                     "threshold": d.cfg["claim_threshold"], "allow_patterns": allow_patterns,
+                     "second_fit_seconds": alt.fit_seconds}
     if d.cfg.get("suffix_hints"):
         hints = suffix_hints.predict(grounded)
         out["suffix_hints"] = hints

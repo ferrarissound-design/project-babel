@@ -45,6 +45,18 @@ tests/              テスト
 
 コアの解読器は Python 標準ライブラリのみで動く（外部API・LLM不要）。オプションの画像解析のみ OpenCV/NumPy をローカルにインストールする。
 
+## v3 統合判定を試す
+
+Python 3.11 以上でリポジトリのルートから実行する。外部APIは不要。
+
+```bash
+python -m babel decode examples/v3/corpus.json --v3 --out out/demo.json
+```
+
+`out/demo.md` の冒頭に統合結果、食い違いで保留した文、前後2文から推定した語義候補が出る。全件は `out/demo.json` の `v3` に保存する。
+[出力例](examples/v3/report.md)も確認できる。同梱データは仕組みを試すための単純な人工言語。自分のコーパスでは入力ファイルを差し替える。
+[判定方法・実在言語での成績と限界](docs/DECODE_V3.md)も参照。
+
 ## 解読エンジン v2（`python -m babel decode`）
 
 未知言語のコーパス（任意で構造化対訳）から、語境界・接辞・役割ごとの手がかり・語彙・主語/述語/目的語・語順を推定し、

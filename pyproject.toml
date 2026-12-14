@@ -29,3 +29,6 @@ addopts = "-q"
 
 [tool.setuptools.packages.find]
 include = ["babel*"]
+
+[tool.setuptools.package-data]
+"babel.decode" = ["calibration.json"]

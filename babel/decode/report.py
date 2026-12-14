@@ -20,6 +20,36 @@ def _fmt_role(rec, name):
     return f"`{top['token']}`@{top['position']}（{top['p']:.2f}{extra}）"
 
 
+def _fusion_lines(result, limit):
+    layer = result["v3"]
+    summary = layer["summary"]
+    rows = layer["decisions"]
+    reasons = summary["reasons"]
+    conflicts = [r for r in rows if r["reason"] in ("model_conflict", "rule_conflict")]
+    lines = ["## v3 統合結果", "",
+             f"3役の対訳がある{summary['eligible']}文のうち、採用{summary['claimed']}文、保留{summary['abstain']}文。",
+             f"2設定の一致で{reasons.get('agreement', 0)}文、反復記号の規則で{reasons.get('marker_pair', 0)}文を採用しました。",
+             "数値は各設定のスコアです。規則による採用には共通の確信度を付けていません。", "",
+             "| 文 | 主語 | 述語 | 目的語 | 根拠 |", "|---|---|---|---|---|"]
+    for r in [r for r in rows if r["selected"]][:limit]:
+        group = " | ".join(f"`{w}`@{i}" for w, i in zip(r["words"], r["selected"], strict=True))
+        reason = "反復記号" if r["reason"] == "marker_pair" else "2設定の一致 " + " / ".join(f"{p:.2f}" for p in r["scores"])
+        lines.append(f"| {r['doc']}#{r['sent']} | {group} | {reason} |")
+    lines += ["", f"### 食い違いによる保留（{len(conflicts)}文）", "", "位置は主語・述語・目的語の順で、0から数えます。"]
+    for r in conflicts[:limit]:
+        extra = f"、規則 {r['marker_positions']}" if r["reason"] == "rule_conflict" else ""
+        lines.append(f"- {r['doc']}#{r['sent']} {r['positions'][0]} と {r['positions'][1]}{extra}")
+    context = layer["context"]
+    lines += ["", "### 前後2文からの語義候補", "",
+              "同じ文書の語形が一致した場合の参考情報です。複数の意味が競合する場合は保留します。"]
+    for field, label in (("clues", "候補"), ("conflicts", "保留")):
+        lines.append(f"- {label} {len(context[field])}件")
+        for clue in context[field][:limit]:
+            sources = "、".join(f"{c}（参照文 {ids}）" for c, ids in clue["sources"].items())
+            lines.append(f"  - {clue['doc']}#{clue['sent']} `{clue['token']}`@{clue['position']} → {sources}")
+    return lines + ["", "## 比較用の単独設定", ""]
+
+
 def render(result, max_sentences=40):
     s = result["summary"]
     inp = result["input"]
@@ -44,8 +74,10 @@ def render(result, max_sentences=40):
         "",
         f"- 語境界: {st['boundaries']['source']}（{st['boundaries']['tokens']} 語、{st['boundaries']['types']} 種）",
         f"- 接辞の位置: {st['morphology']['affix_position']}。頻度の高い接辞: "
-        + "、".join(f"`{a['affix']}`（語幹 {a['stem_types']} 種）" for a in st["morphology"]["affixes"][:10]),
+        + ("、".join(f"`{a['affix']}`（語幹 {a['stem_types']} 種）" for a in st["morphology"]["affixes"][:10]) or "なし"),
     ]
+    if "v3" in result:
+        lines[4:4] = _fusion_lines(result, max_sentences)
     wo = result.get("word_order") or {}
     if wo:
         v = wo["verb_position_votes"]
@@ -70,7 +102,7 @@ def render(result, max_sentences=40):
     if an:
         lines += ["", "## 固有名詞・借用語のアンカー", "",
                   f"記号と英字の対応 {an['symbols_mapped']} 個を学習、確度 0.5 以上の対 {an['confident_pairs']} 件。例: "
-                  + "、".join(f"{e['concept']}≈`{e['token']}`（{e['p']}）" for e in an["examples"][:10])]
+                  + ("、".join(f"{e['concept']}≈`{e['token']}`（{e['p']}）" for e in an["examples"][:10]) or "なし")]
     hinted = [r for r in result["sentences"] if r.get("role_hints")]
     if hinted:
         labels = {"subject": "主語", "verb": "動詞", "object": "目的語"}

@@ -14,9 +14,13 @@ from .recurrence import similarity, unit
 from .swap_search import apply_search, rank_swaps
 
 
+def forms(line):
+    return re.findall(r"[^\W\d_]+", normalize("NFC", line).casefold())
+
+
 def features(line):
     # Prefixes are surface cues, never merged entries in the dictionary.
-    return tuple(w[:5] for w in re.findall(r"[^\W\d_]+", normalize("NFC", line).casefold()))
+    return tuple(w[:5] for w in forms(line))
 
 
 def references(rows):

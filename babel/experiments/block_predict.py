@@ -1,5 +1,5 @@
 """Compute the v6.2 baseline once, then compare restricted and unrestricted reviews."""
-from babel.chain.block_moves import decide, evidence
+from babel.chain.block_moves import decide, evidence, guarded
 from babel.chain.context_audit import learn, recovered_pair
 from babel.experiments.block_data import METHODS, cli, load, save
 from babel.experiments.chain_data import digest
@@ -23,10 +23,12 @@ def predict(phase):
         result["v62"].append(encode(old))
         result["restricted"].append(encode(decide(old, trace, unrestricted=False)))
         item = decide(old, trace)
+        result["v63"].append(encode(item))
+        item = guarded(x, y, model, old, item)
         row = encode(item)
         if trace:
             row.append(item["order_check"])
-        result["v63"].append(row)
+        result["guarded"].append(row)
     save(phase, "predictions", result)
 
 

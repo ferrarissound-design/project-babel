@@ -1,4 +1,5 @@
 """Compare simple swaps with a single rotated interval and unrestricted disorder."""
+import random
 from functools import lru_cache
 from itertools import permutations
 from math import log
@@ -103,3 +104,39 @@ def decide(old, trace, *, unrestricted=True):
     if reasons:
         return {**old, "order_check": audit}
     return {**proposal, "reason": "order_competition", "order_check": audit, "previous": old}
+
+
+@lru_cache(maxsize=7)
+def shuffles(n):
+    rng = random.Random(6300)
+    draws = []
+    for _ in range(255):
+        order = list(range(n))
+        rng.shuffle(order)
+        draws.append(tuple(order))
+    return tuple(draws)
+
+
+def prefix_control(left, right, model):
+    usable, word = usable_rows(left, right, model)
+    first = [i for i in usable if i < 12]
+    x, y = [list(map(line_length, rows[:12])) for rows in (left, right)]
+    offset = average([log(a/b) for a, b in zip(x, y, strict=True)])
+    matrix = [[word(i, j) - .10 * abs(log(x[i]/y[j]) - offset) for j in first] for i in first]
+
+    def score(order):
+        return round(sum(matrix[i][j] for i, j in enumerate(order)), 6)
+
+    observed = score(range(len(first)))
+    draws = [score(order) for order in shuffles(len(first))]
+    return {"observed": observed, "max_shuffled": max(draws), "at_least": sum(s >= observed for s in draws)}
+
+
+def guarded(left, right, model, old, primary):
+    if primary["kind"] not in ("block", "disorder"):
+        return primary
+    control = prefix_control(left, right, model)
+    trace = {**primary["order_check"], "control": control}
+    if control["at_least"]:
+        return {**old, "order_check": {**trace, "reasons": ["prefix_permutation"]}}
+    return {**primary, "order_check": trace}

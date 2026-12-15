@@ -10,7 +10,7 @@ SEED = {"dev": 630, "lv-el": 631, "he-hy": 632}
 FINAL = ("lv-el", "he-hy")
 BOOKS = dict(zip(FINAL, context_data.BOOKS.values(), strict=True))
 CASES = (*context_data.CASES, "rotate", "block", "disorder")
-METHODS = ("v62", "restricted", "v63")
+METHODS = ("v62", "restricted", "v63", "guarded")
 EDITIONS = {
     "lv-el": [("LvGluck8", "b781bdfbb7e3d205af4e16b7afee5d287100845c4d13a823c57b455fbb7fe03b"),
               ("GreVamvas", "2f72c1e19619237b972d97429b3af91dbdf5b0a8b5187afdf0cec2eb521a9063")],

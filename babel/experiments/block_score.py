@@ -36,14 +36,14 @@ def score(phase):
     save(phase, "report", report)
 
 
-def verdict(reports):
-    def total(case, metric, method="v63"):
+def verdict(reports, candidate):
+    def total(case, metric, method=candidate):
         return sum(reports[p][case][method][metric] for p in FINAL)
 
     before = total("rotate", "local", "v62")
     old_hits = total("swap", "correct", "v62")
     checks = {
-        "both": all(reports[p]["block"]["v63"]["correct"] > reports[p]["block"]["v62"]["correct"] for p in FINAL),
+        "both": all(reports[p]["block"][candidate]["correct"] > reports[p]["block"]["v62"]["correct"] for p in FINAL),
         "rotate_swaps": before > 0 and 2 * total("rotate", "local") <= before,
         "retained": old_hits > 0 and 100 * total("swap", "lost") <= 2 * old_hits,
         "specificity": 10 * total("disorder", "block") <= total("disorder", "n"),

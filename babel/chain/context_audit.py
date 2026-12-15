@@ -214,7 +214,7 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
     state = audit(initial, extra, matches)
     model = learn(parallel)
     if block_moves:
-        from .block_moves import decide, evidence
+        from .block_moves import decide, evidence, guarded
     judge = recovered_pair if recover_swaps or block_moves else reviewed_pair if review_swaps else inspect_pair
     docs = []
     for old, new in zip(initial, extra, strict=True):
@@ -227,7 +227,8 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
             a, b = row["left"], row["right"]
             decision = judge(docs[0][a], docs[1][b], model, ordered=ordered)
             if block_moves:
-                decision = decide(decision, evidence(docs[0][a], docs[1][b], model, decision))
+                primary = decide(decision, evidence(docs[0][a], docs[1][b], model, decision))
+                decision = guarded(docs[0][a], docs[1][b], model, decision, primary)
             state["diagnostics"][i] = {"left": a, "right": b, **decision}
     version = "6.3" if block_moves else "6.2" if recover_swaps else "6.1" if review_swaps else "6.0"
     state.update(version=version, ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))

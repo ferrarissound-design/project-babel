@@ -102,8 +102,8 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 @media(max-width:660px){.damageCards{grid-template-columns:1fr;gap:0}}
 @media(max-width:420px){.damageRow{font-size:12px;gap:2px;padding:3px}.damageSides{gap:6px}}
 
-#context select{min-width:0;width:100%}
-#contextPanel label{max-width:340px}
+#conflict select,#context select{min-width:0;width:100%}
+#conflictPanel label,#contextPanel label{max-width:340px}
 .contextCards,.contextChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .contextCards .card{margin:0}
 .contextChoices>div{padding:10px;background:var(--bg);border-radius:8px}

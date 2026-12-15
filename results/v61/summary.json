@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "clean": true,
+    "coverage": true,
+    "each": true,
+    "random": true,
+    "retained": true,
+    "wrong": true
+  },
+  "passed": true
+}

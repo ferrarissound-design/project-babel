@@ -14,11 +14,11 @@ def gain(x, y, old, cut, weights):
     return score(cut) - score(old)
 
 
-def candidates(left, right, weights):
+def candidates(left, right, weights, *, position=None):
     """Compare each possible cut to the observed cut, leaving the other four rows fixed."""
     lengths = [line_length(s) for s in left]
     offset = average([log(lengths[i]/line_length(right[i])) for i in range(12)])
-    for i in range(12, 17):
+    for i in range(12, 17) if position is None else (position,):
         a, b = lengths[i:i+2]
         parts = [forms(line) for line in right[i:i+2]]
         old = len(parts[0])

@@ -10,6 +10,10 @@ from babel.experiments.chain_data import digest
 
 def predict(phase):
     inputs = load(phase)
+    save(phase, "predictions", infer(inputs))
+
+
+def infer(inputs, *, refine=None):
     primary = learn(inputs["parallel"])
     secondary = learn(separate(inputs["parallel"], inputs["secondary"]))
     result = {"input": digest(inputs), "lines": [len(m[1][0]) for m in (primary, secondary)], "rows": []}
@@ -21,8 +25,10 @@ def predict(phase):
         check = inspect_boundary(x, y, primary, secondary, base, scores)
         if check:
             row["check"] = check
+            if refine and check["supported"]:
+                row["cuts"] = refine(x, y, primary, secondary, check)
         result["rows"].append(row)
-    save(phase, "predictions", result)
+    return result
 
 
 if __name__ == "__main__":

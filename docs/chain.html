@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#damage">行の破損と取り違え ↓</a>
 <a href="#withdrawal">代替候補なしの撤回 ↓</a>
 <a href="#short">短い続きで再検査 ↓</a>
 <a href="#recheck">採用後の再検査 ↓</a>
@@ -62,6 +63,24 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="damage">
+<p class="eyebrow">v5.9　 /　 行の破損と文書の取り違え</p>
+<h2>ずれているのは、行か文書か</h2>
+<p>先頭12行で長さの尺度を合わせ、続く6行を比べます。右側の行を加工した試験で、種類と位置の両方が合った場合だけ正解とします。元の文書対応は変更しません。</p>
+<div class="tools">
+<label>資料<select id="damagePhase"><option value="final">最終 · ノルウェー語 / エスペラント</option><option value="dev">開発 · オランダ語 / スウェーデン語</option></select></label>
+<label>条件<select id="damageCase"><option value="swap">隣り合う2行を交換</option><option value="missing">1行を欠損</option><option value="split">1行を分割</option><option value="join">2行を結合</option><option value="clean">未加工</option><option value="wrong">別の章と取り違え</option><option value="random">行順を無作為化</option></select></label>
+</div>
+<div id="damageReport" aria-live="polite"></div>
+<div class="card" id="damagePanel" hidden>
+<h3>診断と実際の加工を照合する</h3>
+<label>試験例<select id="damageExample"></select></label>
+<div id="damageTrace" aria-live="polite"></div>
+<p class="muted">棒の長さは各言語の表示区間で最長の行を基準にした文字数です。枠は採点後に照合した加工位置を示します。欠損の空欄は表示用に補っています。</p>
+</div>
+<p class="muted">同じ章を各条件で使っています。保留は回答に含めません。文書の取り違えという判定は、二つの区間がともに一致しにくいことを示す仮説です。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/DAMAGE_V59.md">診断の規則と限界を読む →</a>
+</section>
 <section id="withdrawal">
 <p class="eyebrow">v5.8　 /　 代替候補なしの撤回</p>
 <h2>正しい相手が見つからなくても、誤った組を外せるか</h2>
@@ -212,4 +231,5 @@
 <script src="recheck.js"></script>
 <script src="short-review.js"></script>
 <script src="withdrawal.js"></script>
+<script src="damage.js"></script>
 </html>

@@ -49,14 +49,18 @@ def collect(info, books, dev):
 
 
 def prepare(phase):
+    prepare_study(phase, CACHE, SEED, EDITIONS, BOOKS)
+
+
+def prepare_study(phase, cache, seeds, sources, groups):
     dev = phase == "dev"
     if dev:
         meta = json.loads((RESULTS / "latin-meta.json").read_text())
         editions = [meta[k] for k in ("english", "latin")]
         fit, test = FIT, DEV
     else:
-        editions = [{"url": cross_data.PIN + name + ".json", "sha256": sha} for name, sha in EDITIONS[phase]]
-        fit, test = [NAMES[k] for k in FIT], BOOKS[phase]
+        editions = [{"url": cross_data.PIN + name + ".json", "sha256": sha} for name, sha in sources[phase]]
+        fit, test = [NAMES[k] for k in FIT], groups[phase]
     if set(fit) & set(test):
         raise ValueError("overlapping books")
     left, right = [collect(e, fit + test, dev) for e in editions]
@@ -68,7 +72,7 @@ def prepare(phase):
             train.extend([[a[n], b[n]] for n in range(1, 13) if n in a and n in b])
         elif all(n in a and n in b for n in range(1, 19)):
             pairs.append([[side[n] for n in range(1, 19)] for side in (a, b)])
-    rng = random.Random(SEED[phase])
+    rng = random.Random(seeds[phase])
     events = []
     for i, (x, y) in enumerate(pairs):
         for case in CASES:
@@ -90,14 +94,14 @@ def prepare(phase):
     rng.shuffle(events)
     public, key = zip(*events, strict=True)
     inputs = {"parallel": train, "pairs": public}
-    folder = CACHE / phase
+    folder = cache / phase
     folder.mkdir(exist_ok=True, parents=True)
     (folder / "inputs.json").write_text(json.dumps(inputs, ensure_ascii=False))
     (folder / "key.json").write_text(json.dumps({"input": digest(inputs), "gold": key}))
 
 
-def load(phase):
-    return json.loads((CACHE / phase / "inputs.json").read_text())
+def load(phase, cache=CACHE):
+    return json.loads((cache / phase / "inputs.json").read_text())
 
 
 def save(phase, name, value):

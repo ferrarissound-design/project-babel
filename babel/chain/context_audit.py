@@ -84,6 +84,10 @@ def lexical(x, y, weights, ordered):
     return score
 
 
+def word_score(a, b, weights, ordered):
+    return lexical(a, b, weights, ordered) / sqrt(max(1, len(a)*len(b)))
+
+
 def reference_decision(left, right):
     # Same textual replay check as v5.9 for a single input pair.
     for side in (left, right):
@@ -110,7 +114,7 @@ def inspect_pair(left, right, model, *, ordered=True, local=False):
         repeat = similarity(rx[i], ry[j])
         word = 0.
         if not local and a not in seen[0] and b not in seen[1]:
-            word = lexical(a, b, weights, ordered) / sqrt(max(1, len(a)*len(b)))
+            word = word_score(a, b, weights, ordered)
         return length, repeat, word
 
     straight = [compare(i, i) for i in range(6)]
@@ -133,7 +137,47 @@ def inspect_pair(left, right, model, *, ordered=True, local=False):
     return {**old, "context": details}
 
 
-def context_audit(initial, extra, matches, parallel, *, ordered=True):
+def swap_evidence(left, right, model, position):
+    """Challenge a proposed swap without using its two rows as surrounding support."""
+    weights, seen = model
+    x, y = [list(map(features, seq)) for seq in (left, right)]
+    cx, cy = Counter(x), Counter(y)
+    usable = [i for i, (a, b) in enumerate(zip(x, y, strict=True))
+              if a and b and cx[a] == cy[b] == 1 and a not in seen[0] and b not in seen[1]]
+    other = [i for i in usable if i not in (position, position+1)]
+
+    def score(i, j):
+        return word_score(x[i], y[j], weights, False)
+
+    a, b = position, position+1
+    delta = None
+    if a in usable and b in usable:
+        delta = round(score(a, b) + score(b, a) - score(a, a) - score(b, b), 6)
+    margin = None
+    if len(other) >= 6:
+        direct = average([score(i, i) for i in other])
+        shifted = average([score(i, other[(j+k) % len(other)]) for j, i in enumerate(other) for k in (-1, 1)])
+        margin = round(direct - shifted, 6)
+    return {"lexical_delta": delta, "surrounding_rows": len(other), "surrounding_margin": margin}
+
+
+def reconsider(decision, evidence, *, check_local=True, check_surroundings=True):
+    """Only a swap can be held. Never turn rejection into a clean verdict."""
+    if decision["kind"] != "swap":
+        return decision
+    reasons = []
+    delta, margin = evidence["lexical_delta"], evidence["surrounding_margin"]
+    if check_local and delta is not None and delta <= -.020:
+        reasons.append("lexical_conflict")
+    if check_surroundings and (margin is None or margin <= .005):
+        reasons.append("insufficient_surrounding_support")
+    review = {**evidence, "reasons": reasons}
+    if reasons:
+        return {**held("swap_reconsidered"), "previous": decision, "review": review}
+    return {**decision, "review": review}
+
+
+def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swaps=False):
     state = audit(initial, extra, matches)
     model = learn(parallel)
     docs = []
@@ -146,6 +190,9 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True):
         if row["reason"] != "missing_or_reused":
             a, b = row["left"], row["right"]
             decision = inspect_pair(docs[0][a], docs[1][b], model, ordered=ordered)
+            if review_swaps and decision["kind"] == "swap":
+                evidence = swap_evidence(docs[0][a], docs[1][b], model, decision["position"])
+                decision = reconsider(decision, evidence)
             state["diagnostics"][i] = {"left": a, "right": b, **decision}
-    state.update(version="6.0", ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))
+    state.update(version="6.1" if review_swaps else "6.0", ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))
     return state

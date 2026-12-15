@@ -211,10 +211,10 @@ def recovered_pair(left, right, model, *, ordered=True):
 
 
 def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swaps=False, recover_swaps=False,
-                  block_moves=False, restore_order=False, check_edges=False):
+                  block_moves=False, restore_order=False):
     state = audit(initial, extra, matches)
     model = learn(parallel)
-    if restore_order or check_edges:
+    if restore_order:
         from .restoration import refine
         block_moves = True
     if block_moves:
@@ -232,12 +232,12 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
             decision = judge(docs[0][a], docs[1][b], model, ordered=ordered)
             if block_moves:
                 decision, scores = inspect_order(docs[0][a], docs[1][b], model, decision)
-                if restore_order or check_edges:
-                    decision = refine(decision, scores, restore=restore_order, check_edges=check_edges)
+                if restore_order:
+                    decision = refine(decision, scores)
             state["diagnostics"][i] = {"left": a, "right": b, **decision}
     version = "6.3" if block_moves else "6.2" if recover_swaps else "6.1" if review_swaps else "6.0"
-    if restore_order or check_edges:
+    if restore_order:
         version = "6.4"
-        state.update(restore_order=restore_order, check_edges=check_edges)
+        state["restore_order"] = True
     state.update(version=version, ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))
     return state

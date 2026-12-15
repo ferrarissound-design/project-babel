@@ -24,15 +24,14 @@ def test_partial_ambiguity_and_no_feedback():
     scores = order_scores(words, [[0.]*6 for _ in range(6)])
     base = {"kind": "disorder", "position": None}
     previous = deepcopy((base, scores))
-    r = refine(base, scores, restore=True, check_edges=True)["restoration"]
+    r = refine(base, scores)["restoration"]
     assert r["original_positions"] == [None, None, 14, 15, 16, 17]
     assert r["read_right_in_order"] is None and r["gaps"][:2] == [0., 0.]
     assert (base, scores) == previous
-    assert refine(base, None, restore=True, check_edges=True) == base
-    assert refine(base, scores, restore=False, check_edges=True) == base
+    assert refine(base, None) == base
     for kind in ("held", "swap", "clean", "wrong"):
         row = {"kind": kind}
-        assert refine(row, scores, restore=True, check_edges=True) == row
+        assert refine(row, scores) == row
     ties = restoration(*placement([[0.]*6 for _ in range(6)]))
     assert ties["original_positions"] == [None]*6 and ties["read_right_in_order"] is None
     assert restoration(range(6), [.035]*6)["read_right_in_order"] == list(range(12, 18))
@@ -49,7 +48,7 @@ def test_both_interval_ends_and_preserved_history(edge):
     assert answer["edge_deltas"][0 if edge == 1 else 1] == -.020
     scores[edge][edge] = .019999
     assert review_edges(old, scores)["kind"] == "block"
-    assert refine(old, scores, restore=True, check_edges=False) == old
+    assert refine(old, scores) == old
 
 
 def test_scoring_holds_and_permutation_validation():
@@ -65,7 +64,7 @@ def test_scoring_holds_and_permutation_validation():
         evaluate({"input": "a"}, {"input": "b"}, {})
 
 
-def test_cli_flags_are_independent_and_preserve_matches(tmp_path):
+def test_restore_is_opt_in_and_preserves_matches(tmp_path):
     def store(name, obj):
         f = tmp_path / name
         f.write_text(json.dumps(obj))
@@ -78,12 +77,13 @@ def test_cli_flags_are_independent_and_preserve_matches(tmp_path):
     matches = [{"left": "d", "right": "d"}]
     out = tmp_path / "result"
     args = ["cross-language", first, first, "--line-audit", tail, tail, "--prior-links", store("links", {"matches": matches}), "--out", str(out)]
-    for options in (["--restore-order"], ["--check-edges"], ["--restore-order", "--check-edges"]):
-        with pytest.raises(SystemExit):
-            main([*args, *options])
-        main([*args, "--context-pairs", store("ref", {"parallel": []}), *options])
-        data = json.loads(out.read_text())
-        assert data["matches"] == matches and data["diagnostic_only"] and data["version"] == "6.4"
-        assert data["restore_order"] == ("--restore-order" in options)
-        assert data["check_edges"] == ("--check-edges" in options)
-        assert data["diagnostics"][0]["kind"] == "clean"
+    with pytest.raises(SystemExit):
+        main([*args, "--restore-order"])
+    args.extend(["--context-pairs", store("ref", {"parallel": []})])
+    main([*args, "--block-moves"])
+    before = json.loads(out.read_text())
+    assert before["version"] == "6.3" and "restore_order" not in before
+    main([*args, "--restore-order"])
+    data = json.loads(out.read_text())
+    assert data["matches"] == matches and data["diagnostic_only"] and data["version"] == "6.4"
+    assert data["restore_order"] and data["diagnostics"] == before["diagnostics"]

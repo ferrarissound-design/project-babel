@@ -31,10 +31,7 @@ def review_edges(decision, scores):
     return {**decision, "edge_deltas": deltas}
 
 
-def refine(decision, scores, *, restore, check_edges):
-    if scores is not None:
-        if restore and decision["kind"] == "disorder":
-            return {**decision, "restoration": restoration(*placement(scores))}
-        if check_edges and decision["kind"] == "block":
-            return review_edges(decision, scores)
+def refine(decision, scores):
+    if scores is not None and decision["kind"] == "disorder":
+        return {**decision, "restoration": restoration(*placement(scores))}
     return decision

@@ -40,7 +40,6 @@ def main(argv=None):
     lengths_cmd.add_argument("--recover-swaps", action="store_true", help="--review-swaps を含め、未加工判定でも交換の見落としを検査")
     lengths_cmd.add_argument("--block-moves", action="store_true", help="--recover-swaps を含め、区間移動と複雑な乱れを検査")
     lengths_cmd.add_argument("--restore-order", action="store_true", help="--block-moves を含め、複雑な乱れの確かな行対応と復元順を出す")
-    lengths_cmd.add_argument("--check-edges", action="store_true", help="--block-moves を含め、移動区間の両端に反証があれば保留する")
     lengths_cmd.add_argument("--prior-links", help="--withdraw または --line-audit の初回対応 JSON")
     lengths_cmd.add_argument("--out", required=True)
     align_cmd = sub.add_parser("realign", help="共通の記号列から写しと原資料の対応候補を検査")
@@ -205,8 +204,8 @@ def main(argv=None):
             if a.cmd == "cross-language":
                 if (a.context_pairs or a.local_context) and not a.line_audit:
                     ap.error("文脈の指定には --line-audit が必要です")
-                if (a.restore_order or a.check_edges) and not a.context_pairs:
-                    ap.error("復元・区間端の検査には --context-pairs が必要です")
+                if a.restore_order and not a.context_pairs:
+                    ap.error("--restore-order には --context-pairs が必要です")
                 if a.block_moves and not a.context_pairs:
                     ap.error("--block-moves には --context-pairs が必要です")
                 if a.recover_swaps and not a.context_pairs:
@@ -243,7 +242,7 @@ def main(argv=None):
                             ap.error("parallel に対応行の配列が必要です")
                         res = context_audit(initial, followup, prior, data["parallel"], ordered=not a.ignore_order,
                                             review_swaps=a.review_swaps, recover_swaps=a.recover_swaps, block_moves=a.block_moves,
-                                            restore_order=a.restore_order, check_edges=a.check_edges)
+                                            restore_order=a.restore_order)
                     elif a.line_audit:
                         res = audit(initial, followup, prior)
                     else:

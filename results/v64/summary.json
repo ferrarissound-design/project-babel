@@ -1,0 +1,24 @@
+{
+  "edges": {
+    "checks": {
+      "block": true,
+      "more_errors_than_hits": false,
+      "rotate": true
+    },
+    "lost": 8,
+    "passed": false,
+    "withheld_errors": 0
+  },
+  "restoration": {
+    "checks": {
+      "both": true,
+      "clean": true,
+      "coverage": true,
+      "positions": true,
+      "precision": true,
+      "random": true,
+      "wrong": true
+    },
+    "passed": true
+  }
+}

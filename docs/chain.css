@@ -132,3 +132,11 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 :is(#restoreTrace,#confirmTrace) .blockOrder span.blank{border:1px dashed var(--hold);color:var(--muted)}
 :is(#restoreTrace,#confirmTrace) .gaps span{font-size:12px;padding:4px 0}
 @media(max-width:400px){:is(#restoreTrace,#confirmTrace) .gaps span{font-size:10px}}
+
+#boundaryReport .contextCards{margin-top:12px}
+#boundaryTrace .cutBar{height:14px;display:flex;gap:3px;max-width:540px;margin:5px 0 12px}
+#boundaryTrace .cutBar span{background:var(--accent);border-radius:3px 0 0 3px}
+#boundaryTrace .cutBar span+span{background:var(--muted);border-radius:0 3px 3px 0}
+#boundaryTrace .cutBar.expected span:first-child{background:var(--ok)}
+#boundaryTrace .cutBar.miss span:first-child{background:var(--bad)}
+#boundary label{min-width:0;max-width:100%}#boundary select{min-width:0;width:100%}

@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v6.6　行の区切りと並べ替えを比較する
+
+境界をずらした700例で、不要な行移動の提案28件中26件を取り消した。対象の行と修正方向は594例で正解し、切れ目まで一致したのは207例。`--check-boundaries all` または `moves` で候補と以前の診断を確認できる。本文は自動修正しない。
+
+[結果と使い方](docs/BOUNDARY_V66.md) · [事前登録](docs/V66_PROTOCOL.md) · [区切りの比較](docs/chain.html#boundary)
+
 ### v6.5　別の資料で行の位置を再検証する
 
 検出済みの乱れに限り、別の10書で再検証すると最終351章中の完全一致が297章から307章に増えた。追加28行の誤答は0件。未検出の章まで広げると誤答も増えたため、限定版だけを `--confirm-pairs` で試せる。既定動作は維持した。

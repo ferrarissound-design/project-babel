@@ -90,3 +90,17 @@ def refine_cuts(left, right, primary, secondary, check, *, style, modes=MODES):
                          "style_bonus": round(bonus, 6), "local_delta": round(delta, 6), "order_margin": margin,
                          "lexical_gain": item["lexical_gain"], "length_gain": item["length_gain"], "gain": item["gain"]}
     return reviews
+
+
+def apply_style(left, right, primary, secondary, decision, style):
+    """Keep the old audit intact, even if the new candidate fails the veto."""
+    if decision["kind"] != "boundary":
+        return decision
+    old = decision["boundary_check"]
+    review = refine_cuts(left, right, primary, secondary, old, style=style, modes=("style",))["style"]
+    if review["cut"] == old["cut"]:
+        return {**decision, "cut_review": review}
+    # The rival margin belongs to the original pair selection, not the new offset.
+    updated = {k: review.get(k, v) for k, v in old.items() if k != "rival_margin"}
+    return {"kind": "boundary", "position": old["position"], "reason": "boundary_style",
+            "boundary_check": updated, "cut_review": review, "previous": decision}

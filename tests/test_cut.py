@@ -61,3 +61,42 @@ def test_credit_requires_correct_pair_and_direction():
     assert m["near"] == m["correct"] == 2 and m["answered"] == 4
     with pytest.raises(ValueError, match="input mismatch"):
         evaluate({"input": "a"}, {"input": "b"}, {})
+
+
+def test_refinement_preserves_evidence_and_abstentions(monkeypatch):
+    from babel.chain import cut
+
+    check = {"cut": 5, "rival_margin": .1, "position": 13, "second_gain": .02}
+    original = {"kind": "boundary", "boundary_check": check}
+    review = {"candidate": 7, "cut": 7, "second_gain": .03}
+    monkeypatch.setattr(cut, "refine_cuts", lambda *a, **kw: {"style": review})
+    result = cut.apply_style(None, None, None, None, original, {})
+    assert result["previous"] == original and original["boundary_check"]["cut"] == 5
+    assert result["boundary_check"] == {"cut": 7, "position": 13, "second_gain": .03}
+    assert cut.apply_style(None, None, None, None, {"kind": "held"}, {}) == {"kind": "held"}
+
+
+def test_cli_requires_boundary_scope(tmp_path):
+    import json
+
+    from babel.__main__ import main
+
+    def store(name, value):
+        path = tmp_path / name
+        path.write_text(json.dumps(value))
+        return str(path)
+
+    def doc(rows):
+        return {"documents": [{"id": "d", "sentences": list(rows)}]}
+
+    a, b = store("a", doc("abcdefghijkl")), store("b", doc("mnopqr"))
+    links = [{"left": "d", "right": "d"}]
+    out = tmp_path / "out"
+    args = ["cross-language", a, a, "--line-audit", b, b, "--prior-links", store("prior", {"matches": links}),
+            "--context-pairs", store("first", {"parallel": []}), "--confirm-pairs", store("second", {"parallel": []}),
+            "--refine-cuts", "--out", str(out)]
+    with pytest.raises(SystemExit):
+        main(args)
+    main([*args, "--check-boundaries", "all"])
+    data = json.loads(out.read_text())
+    assert data["version"] == "6.7" and data["refine_cuts"] == "style" and data["matches"] == links

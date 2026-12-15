@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#cut">切れ目の比較 ↓</a>
 <a href="#boundary">行の区切り ↓</a>
 <a href="#confirm">別資料で再検証 ↓</a>
 <a href="#restore">行順の復元 ↓</a>
@@ -70,6 +71,26 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="cut">
+<p class="eyebrow">v6.7　 /　 切れ目の比較</p>
+<h2>何語目の後で行を区切るか</h2>
+<p>v6.6 が対象の2行と修正方向を選んだ後、切れ目だけを再検討します。周囲3行の文字数と、別の資料から学んだ句読点や大文字の手掛かりを比較できます。</p>
+<div class="note" id="cutSummary"></div>
+<div class="tools">
+<label>資料<select id="cutPhase"><option value="cs-fr">最終 · チェコ語 / フランス語</option><option value="fi-pt">最終 · フィンランド語 / ポルトガル語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+</div>
+<div id="cutReport" aria-live="polite"></div>
+<div class="card">
+<div class="tools">
+<label>比較対象<select id="cutMode"><option value="both">3行と表記</option><option value="local">3行の長さ</option><option value="style">表記の手掛かり</option></select></label>
+<label>結果<select id="cutFilter"></select></label>
+<label>試験例<select id="cutPair"></select></label>
+</div>
+<div id="cutTrace" aria-live="polite"></div>
+</div>
+<p class="muted">同一の章を2方向に加工した結果です。新しい切れ目を参照資料Bが支持しない場合は、元の候補を維持します。本文は変更しません。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/CUT_V67.md">比較結果と限界を読む →</a>
+</section>
 <section id="boundary">
 <p class="eyebrow">v6.6　 /　 行の区切り</p>
 <h2>行を入れ替えるべきか、区切りがずれたのか</h2>
@@ -378,4 +399,5 @@
 <script src="restore.js"></script>
 <script src="confirm.js"></script>
 <script src="boundary.js"></script>
+<script src="cut.js"></script>
 </html>

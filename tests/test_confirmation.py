@@ -53,7 +53,12 @@ def test_rescue_and_guards():
         assert held["kind"] == "held" and held["confirmation"]["status"] == reason
 
 
-def test_cli_opt_in(tmp_path):
+def test_cli_opt_in(tmp_path, monkeypatch):
+    def reject_rescue(*args):
+        pytest.fail("the CLI must never reopen an undetected case")
+
+    monkeypatch.setattr("babel.chain.confirmation.confirm", reject_rescue)
+
     def store(name, data):
         path = tmp_path / name
         path.write_text(json.dumps(data))
@@ -73,4 +78,5 @@ def test_cli_opt_in(tmp_path):
     main([*args, "--context-pairs", store("b", {"source": "B", "parallel": [["a", "y"]]})])
     data = json.loads(out.read_text())
     assert data["matches"] == links and data["diagnostic_only"] and data["version"] == "6.5"
+    assert data["confirmation_scope"] == "existing"
     assert data["second_lines"] == 0 and data["restore_order"]

@@ -40,7 +40,7 @@ def main(argv=None):
     lengths_cmd.add_argument("--recover-swaps", action="store_true", help="--review-swaps を含め、未加工判定でも交換の見落としを検査")
     lengths_cmd.add_argument("--block-moves", action="store_true", help="--recover-swaps を含め、区間移動と複雑な乱れを検査")
     lengths_cmd.add_argument("--restore-order", action="store_true", help="--block-moves を含め、複雑な乱れの確かな行対応と復元順を出す")
-    lengths_cmd.add_argument("--confirm-pairs", help="--restore-order を含め、別資料の対応行 JSON で位置を再検査（実験）")
+    lengths_cmd.add_argument("--confirm-pairs", help="--restore-order を含め、別資料の対応行 JSON で検出済みの乱れだけ再検査（実験）")
     lengths_cmd.add_argument("--prior-links", help="--withdraw または --line-audit の初回対応 JSON")
     lengths_cmd.add_argument("--out", required=True)
     align_cmd = sub.add_parser("realign", help="共通の記号列から写しと原資料の対応候補を検査")

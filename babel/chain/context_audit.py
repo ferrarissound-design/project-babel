@@ -240,7 +240,8 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
             decision = judge(docs[0][a], docs[1][b], model, ordered=ordered)
             if block_moves:
                 decision, scores = inspect_order(docs[0][a], docs[1][b], model, decision)
-                if confirm_pairs is not None:
+                # Reopening undetected cases failed the preregistered safety checks.
+                if confirm_pairs is not None and decision["kind"] == "disorder":
                     decision = confirm(docs[0][a], docs[1][b], model, secondary, decision, scores)
                 elif restore_order:
                     decision = refine(decision, scores)
@@ -251,6 +252,6 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
         state["restore_order"] = True
     if confirm_pairs is not None:
         version = "6.5"
-        state.update(second_lines=len(secondary[1][0]), second_associations=len(secondary[0]))
+        state.update(confirmation_scope="existing", second_lines=len(secondary[1][0]), second_associations=len(secondary[0]))
     state.update(version=version, ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))
     return state

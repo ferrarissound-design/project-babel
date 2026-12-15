@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#confirm">別資料で再検証 ↓</a>
 <a href="#restore">行順の復元 ↓</a>
 <a href="#blocks">複数行の移動 ↓</a>
 <a href="#recovery">交換の見落とし ↓</a>
@@ -68,6 +69,26 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="confirm">
+<p class="eyebrow">v6.5　 /　 別資料で再検証</p>
+<h2>保留した行はどこに戻せるか</h2>
+<p>最初の6書で推定した行の位置を、別の10書から学んだ語の対応で確かめます。両方が同じ位置を支持すれば保留を解除し、強い反証があれば回答を撤回します。</p>
+<div class="note" id="confirmSummary"></div>
+<div class="tools">
+<label>資料<select id="confirmPhase"><option value="de-fr">最終 · ドイツ語 / フランス語</option><option value="fi-nl">最終 · フィンランド語 / オランダ語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+</div>
+<div id="confirmReport" aria-live="polite"></div>
+<div class="card">
+<div class="tools">
+<label>結果<select id="confirmFilter"></select></label>
+<label>試験例<select id="confirmPair"></select></label>
+</div>
+<div id="confirmTrace" aria-live="polite"></div>
+</div>
+<p>フィンランド語とオランダ語の例907では、同じ内容が異なる節にまたがり、資料AとBが同じ2行を取り違えました。「行の誤答あり」で確認できます。</p>
+<p class="muted">正解を照合したのは両群の予測を保存した後です。別の書でも同じ翻訳の癖は残るため、両方が一致しても誤りは起こり得ます。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/CONFIRM_V65.md">比較実験と採用条件を読む →</a>
+</section>
 <section id="restore">
 <p class="eyebrow">v6.4　 /　 行順の復元</p>
 <h2>どの行を元の位置に戻せるか</h2>
@@ -335,4 +356,5 @@
 <script src="recovery.js"></script>
 <script src="blocks.js"></script>
 <script src="restore.js"></script>
+<script src="confirm.js"></script>
 </html>

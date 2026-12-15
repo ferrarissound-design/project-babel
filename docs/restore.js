@@ -8,28 +8,19 @@
     if(!r.read_right_in_order)return "partial";
     return r.original_positions.every((v,i)=>v===e.gold[i])?"exact":"incorrect";
   };
-  function line(box,label,values,expected,cls=""){
-    add(box,"div",label,"muted");
-    const grid=add(box,"div",null,"blockOrder "+cls);
-    values.forEach((v,i)=>{
-      const style=v===null?"blank":!expected?"":v===expected[i]?"good":"bad";
-      const cell=add(grid,"span",v===null?"–":cls?v.toFixed(3):v+1,style);
-      if(expected)cell.title=v===null?"保留":v===expected[i]?"正解":"誤答";
-    });
-  }
   function showOrder(box,e){
     add(box,"h3",status[kind(e)]);
-    line(box,"観測した順に見た元の行番号（正解）",e.gold);
+    placementLine(box,"観測した順に見た元の行番号（正解）",e.gold);
     if(!e.result){
       add(box,"p","旧版が「複雑な乱れ」と判定しなかったため、行順の復元は行いませんでした。");
       return;
     }
     const r=e.result;
-    line(box,"推定した元の行番号（– は保留）",r.original_positions,e.gold);
-    line(box,"その位置を禁止したときの得点の低下",r.gaps,null,"gaps");
+    placementLine(box,"推定した元の行番号（– は保留）",r.original_positions,e.gold);
+    placementLine(box,"その位置を禁止したときの得点の低下",r.gaps,null,"gaps");
     add(box,"p","差が0.035未満なら位置を保留します。表示は小数点以下3桁に丸めています。","muted");
     if(r.read_right_in_order){
-      line(box,"元の順序に戻すために右側を読む順",r.read_right_in_order,e.gold.map((_,i)=>e.gold.indexOf(12+i)+12));
+      placementLine(box,"元の順序に戻すために右側を読む順",r.read_right_in_order,e.gold.map((_,i)=>e.gold.indexOf(12+i)+12));
       if(kind(e)==="incorrect")add(box,"p","赤い番号は正解と異なります。得点差が十分でも、候補を誤ることがあります。");
     }else add(box,"p","位置の確定しない行があるため、読む順番は提示していません。");
   }

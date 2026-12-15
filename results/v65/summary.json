@@ -1,0 +1,66 @@
+{
+  "checks": {
+    "block": false,
+    "both": true,
+    "clean": true,
+    "incorrect": false,
+    "random": true,
+    "rotate": false,
+    "row_errors": false,
+    "shuffled_reference": true,
+    "swap": false,
+    "two_points": true,
+    "wrong": true
+  },
+  "passed": false,
+  "totals": {
+    "existing": {
+      "exact": 307,
+      "full": 307,
+      "incorrect": 0,
+      "n": 351,
+      "none": 29,
+      "partial": 15,
+      "partial_placed": 58,
+      "partial_right": 58,
+      "placed": 1900,
+      "right": 1900
+    },
+    "shuffled": {
+      "exact": 297,
+      "full": 297,
+      "incorrect": 0,
+      "n": 351,
+      "none": 29,
+      "partial": 25,
+      "partial_placed": 90,
+      "partial_right": 90,
+      "placed": 1872,
+      "right": 1872
+    },
+    "v64": {
+      "exact": 297,
+      "full": 297,
+      "incorrect": 0,
+      "n": 351,
+      "none": 29,
+      "partial": 25,
+      "partial_placed": 90,
+      "partial_right": 90,
+      "placed": 1872,
+      "right": 1872
+    },
+    "v65": {
+      "exact": 316,
+      "full": 317,
+      "incorrect": 1,
+      "n": 351,
+      "none": 19,
+      "partial": 15,
+      "partial_placed": 58,
+      "partial_right": 58,
+      "placed": 1960,
+      "right": 1958
+    }
+  }
+}

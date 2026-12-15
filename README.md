@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v6.5　別の資料で行の位置を再検証する
+
+検出済みの乱れに限り、別の10書で再検証すると最終351章中の完全一致が297章から307章に増えた。追加28行の誤答は0件。未検出の章まで広げると誤答も増えたため、限定版だけを `--confirm-pairs` で試せる。既定動作は維持した。
+
+[比較と失敗例](docs/CONFIRM_V65.md) · [事前登録](docs/V65_PROTOCOL.md) · [行ごとの判定履歴](docs/chain.html#confirm)
+
 ### v6.4　複雑に乱れた6行の順番を復元する
 
 `--context-pairs` と `--restore-order` で、確かな位置だけを出し、6行とも対応が得られた場合に読む順序を提示する。最終538章で完全一致443件、誤った完全回答1件、部分回答50件、無回答44件。区間の両端の検査は正解を8件失ったため採用しなかった。

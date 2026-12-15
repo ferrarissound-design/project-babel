@@ -1,0 +1,14 @@
+{
+  "checks": {
+    "both": true,
+    "clean": true,
+    "gain": true,
+    "near": true,
+    "precision": true,
+    "random": true,
+    "retained": true,
+    "rotate": true,
+    "wrong": true
+  },
+  "passed": true
+}

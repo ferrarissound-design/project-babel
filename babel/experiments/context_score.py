@@ -13,7 +13,7 @@ def assess(events, method, baseline="v59"):
         counts["held"] += label == "held"
         counts["local"] += label == "swap"
         counts["mismatch"] += label == "wrong"
-        if gold[0] != "random":
+        if gold[0] not in ("random", "rotate"):
             prior = rows[baseline][:2] == gold[:2]
             hit = rows[method][:2] == gold[:2]
             counts["correct"] += hit
@@ -30,14 +30,14 @@ def score(phase):
     save(phase, "report", report)
 
 
-def compare(phase, locked, key, inputs, methods):
+def compare(phase, locked, key, inputs, methods, cases=CASES):
     if key["input"] != locked["input"] or key["input"] != digest(inputs):
         raise ValueError("input mismatch")
     gold = key["gold"]
     if any(len(locked[m]) != len(gold) for m in methods):
         raise ValueError("incomplete predictions")
     report = {"key": digest(key), "predictions": digest(locked)}
-    for case in (*CASES, "near"):
+    for case in (*cases, "near"):
         events = [(g, {m: locked[m][i] for m in methods}) for i, g in enumerate(gold)
                   if (g[2] if case == "near" else g[0] == case)]
         row = report[case] = {m: assess(events, m, methods[0]) for m in methods}

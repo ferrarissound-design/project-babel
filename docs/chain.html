@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#recovery">交換の見落とし ↓</a>
 <a href="#conflict">交換の再検査 ↓</a>
 <a href="#context">文脈と行順 ↓</a>
 <a href="#damage">行の破損と取り違え ↓</a>
@@ -65,6 +66,24 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="recovery">
+<p class="eyebrow">v6.2　 /　 隣接交換の見落とし</p>
+<h2>「未加工」の判定を見直すと、何が見つかるか</h2>
+<p>後続6行を左右で総当たりにし、交換先が両方向から見て有力か、周囲の対応も保たれているかを確かめます。</p>
+<div class="note" id="recoverySummary"></div>
+<div class="tools">
+<label>資料<select id="recoveryPhase"><option value="pt-mg">最終 · ポルトガル語 / マダガスカル語</option><option value="sq-sl">最終 · アルバニア語 / スロベニア語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+<label>条件<select id="recoveryCase"><option value="swap">交換 · 全例</option><option value="near">交換 · 長さが近い行</option><option value="clean">未加工</option><option value="wrong">別章との取り違え</option><option value="random">右の行順を無作為化</option><option value="rotate">後続6行を2行ずらす</option></select></label>
+</div>
+<div id="recoveryReport" aria-live="polite"></div>
+<div class="card" id="recoveryPanel" hidden>
+<h3>v6.1 が未加工と判定した例</h3>
+<label>試験例<select id="recoveryPair"></select></label>
+<div id="recoveryTrace" aria-live="polite"></div>
+</div>
+<p class="muted">「長さが近い」は短い行が長い行の80%以上。無作為化と巡回移動では単一の隣接交換を提案した場合を誤検出と数えます。交換位置は採点時に照合しました。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/RECOVERY_V62.md">結果と追加の誤検出を読む →</a>
+</section>
 <section id="conflict">
 <p class="eyebrow">v6.1　 /　 交換の再検査</p>
 <h2>行の交換を疑ったとき、反証はあるか</h2>
@@ -273,4 +292,5 @@
 <script src="damage.js"></script>
 <script src="context.js"></script>
 <script src="conflict.js"></script>
+<script src="recovery.js"></script>
 </html>

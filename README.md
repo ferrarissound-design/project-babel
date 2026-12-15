@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v6.2　未加工と判定した行の交換を再検査する
+
+`--context-pairs` に `--recover-swaps` を加えると、v6.1 の検査に続いて後続6行を総当たりで照合する。最終556章で交換位置の正解は463件から495件に増え、回答率は93.17%を維持した。無作為化での交換誤検出は13件から14件に増えた。
+
+[結果と再現手順](docs/RECOVERY_V62.md) · [事前登録](docs/V62_PROTOCOL.md) · [36通りの対応を比較](docs/chain.html#recovery)
+
 ### v6.1　交換の反証を調べて保留に戻す
 
 `--context-pairs` に `--review-swaps` を加えると、交換候補の2行と周囲の行を分けて再検査する。新しい2言語対551章で交換位置の正解320件を維持し、行順を無作為化した対照の交換誤検出は13件から4件に減った。交換の回答率は77.3%から76.8%になった。

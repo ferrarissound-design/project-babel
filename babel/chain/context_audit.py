@@ -11,6 +11,7 @@ from .cross_language import line_length
 from .damage import audit, average, diagnose, held
 from .recheck import lines
 from .recurrence import similarity, unit
+from .swap_search import apply_search, rank_swaps
 
 
 def features(line):
@@ -137,18 +138,26 @@ def inspect_pair(left, right, model, *, ordered=True, local=False):
     return {**old, "context": details}
 
 
-def swap_evidence(left, right, model, position):
-    """Challenge a proposed swap without using its two rows as surrounding support."""
+def usable_rows(left, right, model):
     weights, seen = model
     x, y = [list(map(features, seq)) for seq in (left, right)]
     cx, cy = Counter(x), Counter(y)
     usable = [i for i, (a, b) in enumerate(zip(x, y, strict=True))
               if a and b and cx[a] == cy[b] == 1 and a not in seen[0] and b not in seen[1]]
-    other = [i for i in usable if i not in (position, position+1)]
 
     def score(i, j):
         return word_score(x[i], y[j], weights, False)
 
+    return usable, score
+
+
+def swap_evidence(left, right, model, position):
+    """Challenge a proposed swap without using its two rows as surrounding support."""
+    return contrast(*usable_rows(left, right, model), position)
+
+
+def contrast(usable, score, position):
+    other = [i for i in usable if i not in (position, position+1)]
     a, b = position, position+1
     delta = None
     if a in usable and b in usable:
@@ -177,9 +186,27 @@ def reconsider(decision, evidence, *, check_local=True, check_surroundings=True)
     return {**decision, "review": review}
 
 
-def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swaps=False):
+def search_evidence(left, right, model):
+    usable, score = usable_rows(left, right, model)
+    tail = range(12, 18)
+    if not all(i in usable for i in tail):
+        return {}
+    ranked = rank_swaps([[score(i, j) for j in tail] for i in tail])
+    evidence = contrast(usable, score, ranked["position"])
+    return {**ranked, "surrounding_rows": evidence["surrounding_rows"], "surrounding_margin": evidence["surrounding_margin"]}
+
+
+def reviewed_pair(left, right, model, *, ordered=True):
+    decision = inspect_pair(left, right, model, ordered=ordered)
+    if decision["kind"] == "swap":
+        return reconsider(decision, swap_evidence(left, right, model, decision["position"]))
+    return decision
+
+
+def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swaps=False, recover_swaps=False):
     state = audit(initial, extra, matches)
     model = learn(parallel)
+    judge = reviewed_pair if review_swaps or recover_swaps else inspect_pair
     docs = []
     for old, new in zip(initial, extra, strict=True):
         if any("sentences" not in d for side in (old, new) for d in side["documents"]):
@@ -189,10 +216,10 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
     for i, row in enumerate(state["diagnostics"]):
         if row["reason"] != "missing_or_reused":
             a, b = row["left"], row["right"]
-            decision = inspect_pair(docs[0][a], docs[1][b], model, ordered=ordered)
-            if review_swaps and decision["kind"] == "swap":
-                evidence = swap_evidence(docs[0][a], docs[1][b], model, decision["position"])
-                decision = reconsider(decision, evidence)
+            decision = judge(docs[0][a], docs[1][b], model, ordered=ordered)
+            if recover_swaps and decision["kind"] == "clean":
+                decision = apply_search(decision, search_evidence(docs[0][a], docs[1][b], model))
             state["diagnostics"][i] = {"left": a, "right": b, **decision}
-    state.update(version="6.1" if review_swaps else "6.0", ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))
+    version = "6.2" if recover_swaps else "6.1" if review_swaps else "6.0"
+    state.update(version=version, ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))
     return state

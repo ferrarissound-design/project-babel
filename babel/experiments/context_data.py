@@ -52,7 +52,7 @@ def prepare(phase):
     prepare_study(phase, CACHE, SEED, EDITIONS, BOOKS)
 
 
-def prepare_study(phase, cache, seeds, sources, groups):
+def prepare_study(phase, cache, seeds, sources, groups, cases=CASES):
     dev = phase == "dev"
     if dev:
         meta = json.loads((RESULTS / "latin-meta.json").read_text())
@@ -75,7 +75,7 @@ def prepare_study(phase, cache, seeds, sources, groups):
     rng = random.Random(seeds[phase])
     events = []
     for i, (x, y) in enumerate(pairs):
-        for case in CASES:
+        for case in cases:
             pos, near = None, False
             target = y.copy()
             if case == "swap":
@@ -85,6 +85,8 @@ def prepare_study(phase, cache, seeds, sources, groups):
                 target[pos], target[pos+1] = target[pos+1], target[pos]
             elif case == "wrong":
                 target = pairs[(i+1) % len(pairs)][1]
+            elif case == "rotate":
+                target = y[:12] + y[14:] + y[12:14]
             elif case == "random":
                 first, last = y[:12], y[12:]
                 rng.shuffle(first)

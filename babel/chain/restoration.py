@@ -16,7 +16,11 @@ def restoration(order, gaps):
     # First map each observed right row to the original. To read the right text
     # in original order we need the inverse, not the same permutation again.
     original = [12+j if gap >= .035 else None for j, gap in zip(order, gaps, strict=True)]
-    reading = None if None in original else [12+order.index(j) for j in range(6)]
+    return mapping(original, gaps)
+
+
+def mapping(original, gaps):
+    reading = None if None in original else [12+original.index(j) for j in range(12, 18)]
     return {"original_positions": original, "read_right_in_order": reading, "gaps": gaps}
 
 

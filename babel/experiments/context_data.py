@@ -52,7 +52,7 @@ def prepare(phase):
     prepare_study(phase, CACHE, SEED, EDITIONS, BOOKS)
 
 
-def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=None):
+def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=None, second_books=()):
     dev = phase == "dev"
     if dev:
         meta = json.loads((RESULTS / "latin-meta.json").read_text())
@@ -61,15 +61,17 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=
     else:
         editions = [{"url": cross_data.PIN + name + ".json", "sha256": sha} for name, sha in sources[phase]]
         fit, test = [NAMES[k] for k in FIT], groups[phase]
-    if set(fit) & set(test):
+    books = fit + list(second_books) + test
+    if len(set(books)) != len(books):
         raise ValueError("overlapping books")
-    left, right = [collect(e, fit + test, dev) for e in editions]
-    keys = sorted(left.keys() & right.keys(), key=lambda k: ((fit + test).index(k[0]), k[1]))
-    train, pairs = [], []
+    left, right = [collect(e, books, dev) for e in editions]
+    keys = sorted(left.keys() & right.keys(), key=lambda k: (books.index(k[0]), k[1]))
+    train, secondary, pairs = [], [], []
     for key in keys:
         a, b = left[key], right[key]
-        if key[0] in fit:
-            train.extend([[a[n], b[n]] for n in range(1, 13) if n in a and n in b])
+        if key[0] in fit or key[0] in second_books:
+            rows = train if key[0] in fit else secondary
+            rows.extend([[a[n], b[n]] for n in range(1, 13) if n in a and n in b])
         elif all(n in a and n in b for n in range(1, 19)):
             pairs.append([[side[n] for n in range(1, 19)] for side in (a, b)])
     if not pairs:
@@ -102,6 +104,8 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=
     rng.shuffle(events)
     public, key = zip(*events, strict=True)
     inputs = {"parallel": train, "pairs": public}
+    if second_books:
+        inputs["secondary"] = secondary
     folder = cache / phase
     folder.mkdir(exist_ok=True, parents=True)
     (folder / "inputs.json").write_text(json.dumps(inputs, ensure_ascii=False))

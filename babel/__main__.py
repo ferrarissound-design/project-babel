@@ -40,6 +40,7 @@ def main(argv=None):
     lengths_cmd.add_argument("--recover-swaps", action="store_true", help="--review-swaps を含め、未加工判定でも交換の見落としを検査")
     lengths_cmd.add_argument("--block-moves", action="store_true", help="--recover-swaps を含め、区間移動と複雑な乱れを検査")
     lengths_cmd.add_argument("--restore-order", action="store_true", help="--block-moves を含め、複雑な乱れの確かな行対応と復元順を出す")
+    lengths_cmd.add_argument("--confirm-pairs", help="--restore-order を含め、別資料の対応行 JSON で位置を再検査（実験）")
     lengths_cmd.add_argument("--prior-links", help="--withdraw または --line-audit の初回対応 JSON")
     lengths_cmd.add_argument("--out", required=True)
     align_cmd = sub.add_parser("realign", help="共通の記号列から写しと原資料の対応候補を検査")
@@ -204,6 +205,8 @@ def main(argv=None):
             if a.cmd == "cross-language":
                 if (a.context_pairs or a.local_context) and not a.line_audit:
                     ap.error("文脈の指定には --line-audit が必要です")
+                if a.confirm_pairs and not a.context_pairs:
+                    ap.error("--confirm-pairs には --context-pairs が必要です")
                 if a.restore_order and not a.context_pairs:
                     ap.error("--restore-order には --context-pairs が必要です")
                 if a.block_moves and not a.context_pairs:
@@ -240,9 +243,14 @@ def main(argv=None):
                         data = load(a.context_pairs) if a.context_pairs else {"parallel": []}
                         if not isinstance(data, dict) or "parallel" not in data:
                             ap.error("parallel に対応行の配列が必要です")
+                        second = load(a.confirm_pairs) if a.confirm_pairs else {"parallel": []}
+                        if not isinstance(second, dict) or not isinstance(second.get("parallel"), list):
+                            ap.error("--confirm-pairs の parallel に対応行の配列が必要です")
+                        if a.confirm_pairs and data.get("source") and data["source"] == second.get("source"):
+                            ap.error("異なる出典の対応行を指定してください")
                         res = context_audit(initial, followup, prior, data["parallel"], ordered=not a.ignore_order,
                                             review_swaps=a.review_swaps, recover_swaps=a.recover_swaps, block_moves=a.block_moves,
-                                            restore_order=a.restore_order)
+                                            restore_order=a.restore_order, confirm_pairs=second["parallel"] if a.confirm_pairs else None)
                     elif a.line_audit:
                         res = audit(initial, followup, prior)
                     else:

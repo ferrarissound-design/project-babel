@@ -89,3 +89,15 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 .withdrawTrack{position:relative;background:var(--bar);height:12px;border-radius:3px}
 .withdrawTrack i{display:block;height:100%;border-radius:3px;background:var(--accent)}
 .withdrawTrack b{position:absolute;top:-3px;height:18px;width:2px;background:var(--ink)}
+
+#damage select{min-width:0;width:100%}
+#damagePanel label{max-width:340px}
+.damageSides,.damageCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.damageColumn{min-width:0}
+.damageRow{display:grid;grid-template-columns:2em minmax(0,1fr) 2.5em;align-items:center;gap:4px;font-size:14px;padding:4px;font-variant-numeric:tabular-nums}
+.damageRow span:last-child{text-align:right}
+.damageRow.mark{outline:1px solid var(--accent);background:var(--bg)}
+.damageRow i{height:10px;background:var(--ink);border-radius:2px}
+.damageColumn:last-child i{background:var(--accent)}
+@media(max-width:660px){.damageCards{grid-template-columns:1fr;gap:0}}
+@media(max-width:420px){.damageRow{font-size:12px;gap:2px;padding:3px}.damageSides{gap:6px}}

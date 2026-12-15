@@ -30,7 +30,9 @@ def main(argv=None):
                         help="初回12行の組を後続の最大6行で再検査（実験用）")
     checks.add_argument("--withdraw", nargs=2, metavar=("LEFT", "RIGHT"),
                         help="短い続きで再検査し、代替先がなくても強い反証があれば保留に戻す")
-    lengths_cmd.add_argument("--prior-links", help="--withdraw で初回採用に使う文書対応 JSON")
+    checks.add_argument("--line-audit", nargs=2, metavar=("LEFT", "RIGHT"),
+                        help="採用した組の後続行の欠損・分割・結合・交換を診断。対応は変更しない")
+    lengths_cmd.add_argument("--prior-links", help="--withdraw または --line-audit の初回対応 JSON")
     lengths_cmd.add_argument("--out", required=True)
     align_cmd = sub.add_parser("realign", help="共通の記号列から写しと原資料の対応候補を検査")
     align_cmd.add_argument("source")
@@ -192,10 +194,11 @@ def main(argv=None):
             return json.loads(Path(path).read_text(encoding="utf-8"))
         try:
             if a.cmd == "cross-language":
-                if a.prior_links and not a.withdraw:
-                    ap.error("--prior-links は --withdraw と組み合わせてください")
-                extra = a.recheck or a.short_recheck or a.withdraw
+                if a.prior_links and not (a.withdraw or a.line_audit):
+                    ap.error("--prior-links は --withdraw または --line-audit と組み合わせてください")
+                extra = a.recheck or a.short_recheck or a.withdraw or a.line_audit
                 if extra:
+                    from babel.chain.damage import audit
                     from babel.chain.recheck import review
                     from babel.chain.short_review import short_review
                     from babel.chain.withdrawal import withdraw
@@ -207,9 +210,14 @@ def main(argv=None):
                             isinstance(m, dict) and all(isinstance(m.get(k), str) for k in ("left", "right")) for m in prior
                         ):
                             ap.error("matches に left と right の文書IDが必要です")
+                    elif a.line_audit and not a.recurrence:
+                        prior = retrieve(*initial)["matches"]
                     else:
                         prior = extend(*initial)["matches"]
-                    method = withdraw if a.withdraw else short_review if a.short_recheck else review
+                    if a.line_audit:
+                        method = audit
+                    else:
+                        method = withdraw if a.withdraw else short_review if a.short_recheck else review
                     res = method(initial, tuple(load(p) for p in extra), prior)
                 else:
                     match = extend if a.recurrence else retrieve

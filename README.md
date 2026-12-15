@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v5.9　行の破損を診断する
+
+`cross-language --line-audit` で、右側の1行欠損・分割・結合・隣接交換の候補を調べる。元の文書対応は変更しない。最終の加工488件で種類と位置が一致したのは302件、誤答45件、保留141件。交換の誤答は44件あった。
+
+[使い方と失敗例](docs/DAMAGE_V59.md) · [事前登録](docs/V59_PROTOCOL.md) · [診断と実際の加工](docs/chain.html#damage)
+
 ### v5.8　代わりの相手がなくても誤対応を保留に戻す
 
 `cross-language --withdraw` は v5.7 の再検査後、後続行に複数の反証が残る組を撤回する。相手を除いた人工試験で誤答84件中30件を撤回し、正解397件を維持。新しい部分対応試験で残った自然誤答1件は撤回できなかった。既定の動作は変えず、選択式で提供する。

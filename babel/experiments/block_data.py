@@ -6,16 +6,16 @@ from babel.experiments.chain_data import ROOT
 
 CACHE = ROOT / ".cache/v63"
 OUTPUT = ROOT / "results/v63"
-SEED = {"dev": 630, "lv-el": 631, "he-hy": 632}
-FINAL = ("lv-el", "he-hy")
+SEED = {"dev": 630, "lv-el": 631, "he-ko": 632}
+FINAL = ("lv-el", "he-ko")
 BOOKS = dict(zip(FINAL, context_data.BOOKS.values(), strict=True))
 CASES = (*context_data.CASES, "rotate", "block", "disorder")
 METHODS = ("v62", "restricted", "v63", "guarded")
 EDITIONS = {
     "lv-el": [("LvGluck8", "b781bdfbb7e3d205af4e16b7afee5d287100845c4d13a823c57b455fbb7fe03b"),
               ("GreVamvas", "2f72c1e19619237b972d97429b3af91dbdf5b0a8b5187afdf0cec2eb521a9063")],
-    "he-hy": [("HebModern", "26e9d2fec738239d7beac5ad68c941e592c166f44b5b439e3edef6064948ece8"),
-              ("ArmEastern", "f65e78513497320d33a762a54e0a274dc0690f3126b691ede898743cd7fd0a17")],
+    "he-ko": [("HebModern", "26e9d2fec738239d7beac5ad68c941e592c166f44b5b439e3edef6064948ece8"),
+              ("KorRV", "ffdafc000a0555f87c889c03638b631ff27d033fe9aed0ef89b38d04b576c4bf")],
 }
 BASE = tuple(range(6))
 MOVES = {BASE[:a]+BASE[b:c]+BASE[a:b]+BASE[c:]: (12+a, c-a, b-a) for a, b, c in combinations(range(7), 3)}

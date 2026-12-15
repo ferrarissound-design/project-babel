@@ -72,6 +72,8 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=
             train.extend([[a[n], b[n]] for n in range(1, 13) if n in a and n in b])
         elif all(n in a and n in b for n in range(1, 19)):
             pairs.append([[side[n] for n in range(1, 19)] for side in (a, b)])
+    if not pairs:
+        raise ValueError("no common chapters with text in all 18 verses")
     rng = random.Random(seeds[phase])
     events = []
     for i, (x, y) in enumerate(pairs):

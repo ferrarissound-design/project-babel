@@ -52,7 +52,7 @@ def prepare(phase):
     prepare_study(phase, CACHE, SEED, EDITIONS, BOOKS)
 
 
-def prepare_study(phase, cache, seeds, sources, groups, cases=CASES):
+def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=None):
     dev = phase == "dev"
     if dev:
         meta = json.loads((RESULTS / "latin-meta.json").read_text())
@@ -72,6 +72,8 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES):
             train.extend([[a[n], b[n]] for n in range(1, 13) if n in a and n in b])
         elif all(n in a and n in b for n in range(1, 19)):
             pairs.append([[side[n] for n in range(1, 19)] for side in (a, b)])
+    if not pairs:
+        raise ValueError("no common chapters with text in all 18 verses")
     rng = random.Random(seeds[phase])
     events = []
     for i, (x, y) in enumerate(pairs):
@@ -92,6 +94,10 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES):
                 rng.shuffle(first)
                 rng.shuffle(last)
                 target = first + last
+            elif case != "clean":
+                if extra_case is None:
+                    raise ValueError("unknown condition")
+                target, pos = extra_case(case, y, rng)
             events.append(([x, target], [case, pos, near]))
     rng.shuffle(events)
     public, key = zip(*events, strict=True)

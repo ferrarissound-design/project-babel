@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v6.3　隣接交換と複数行の移動を区別する
+
+`--context-pairs` と `--block-moves` で後続6行の720通りの並びを比較する。最終557章で区間移動の始点・長さ・移動量まで407件が一致した。全体を2行ずらした対照を隣接交換と誤認したのは31件から5件に減った。未加工の誤検出は3件から5件に増えた。
+
+[結果と再現手順](docs/BLOCKS_V63.md) · [事前登録と追加登録](docs/V63_PROTOCOL.md) · [実際の加工と診断](docs/chain.html#blocks)
+
 ### v6.2　未加工と判定した行の交換を再検査する
 
 `--context-pairs` に `--recover-swaps` を加えると、v6.1 の検査に続いて後続6行を総当たりで照合する。最終556章で交換位置の正解は463件から495件に増え、回答率は93.17%を維持した。無作為化での交換誤検出は13件から14件に増えた。

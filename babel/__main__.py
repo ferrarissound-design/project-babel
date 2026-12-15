@@ -38,6 +38,7 @@ def main(argv=None):
     lengths_cmd.add_argument("--ignore-order", action="store_true", help="--context-pairs で語順制約を外す")
     lengths_cmd.add_argument("--review-swaps", action="store_true", help="--context-pairs で交換の反証と周囲の対応を検査")
     lengths_cmd.add_argument("--recover-swaps", action="store_true", help="--review-swaps を含め、未加工判定でも交換の見落としを検査")
+    lengths_cmd.add_argument("--block-moves", action="store_true", help="--recover-swaps を含め、区間移動と複雑な乱れを検査")
     lengths_cmd.add_argument("--prior-links", help="--withdraw または --line-audit の初回対応 JSON")
     lengths_cmd.add_argument("--out", required=True)
     align_cmd = sub.add_parser("realign", help="共通の記号列から写しと原資料の対応候補を検査")
@@ -202,6 +203,8 @@ def main(argv=None):
             if a.cmd == "cross-language":
                 if (a.context_pairs or a.local_context) and not a.line_audit:
                     ap.error("文脈の指定には --line-audit が必要です")
+                if a.block_moves and not a.context_pairs:
+                    ap.error("--block-moves には --context-pairs が必要です")
                 if a.recover_swaps and not a.context_pairs:
                     ap.error("--recover-swaps には --context-pairs が必要です")
                 if a.review_swaps and not a.context_pairs:
@@ -235,7 +238,7 @@ def main(argv=None):
                         if not isinstance(data, dict) or "parallel" not in data:
                             ap.error("parallel に対応行の配列が必要です")
                         res = context_audit(initial, followup, prior, data["parallel"], ordered=not a.ignore_order,
-                                            review_swaps=a.review_swaps, recover_swaps=a.recover_swaps)
+                                            review_swaps=a.review_swaps, recover_swaps=a.recover_swaps, block_moves=a.block_moves)
                     elif a.line_audit:
                         res = audit(initial, followup, prior)
                     else:

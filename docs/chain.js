@@ -7,6 +7,15 @@ function add(parent,tag,text,cls) {
   parent.append(el);
   return el;
 }
+function placementLine(box,label,values,expected,cls=""){
+  add(box,"div",label,"muted");
+  const grid=add(box,"div",null,"blockOrder "+cls);
+  values.forEach((v,i)=>{
+    const style=v===null?"blank":!expected?"":v===expected[i]?"good":"bad";
+    const cell=add(grid,"span",v===null?"–":cls?v.toFixed(3):v+1,style);
+    if(expected)cell.title=v===null?"保留":v===expected[i]?"正解":"誤答";
+  });
+}
 const states={verified:"検証済み",tentative:"暫定採用",withdrawn:"撤回",held:"保留",untested:"未検証"};
 const reasons={no_alignment:"文書対応を裏づける証拠が不足",chance:"資料群内の偶然の共起を排除できず",separated:"競合候補との差と支持数が基準を満たした",
   replicated:"別の文書で再現",limited:"支持は限定的",contradiction:"既知の分類・数量と矛盾",counterevidence:"反例のみ",

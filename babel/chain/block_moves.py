@@ -4,7 +4,7 @@ from functools import lru_cache
 from itertools import permutations
 from math import log
 
-from .context_audit import usable_rows
+from .context_audit import lexical_margin, usable_rows
 from .cross_language import line_length
 from .damage import average
 
@@ -84,11 +84,7 @@ def _inspect(left, right, model, old):
     if not set(tail).issubset(usable):
         return None, None
     first = [i for i in usable if i < 12]
-    margin = None
-    if len(first) >= 6:
-        direct = average([word(i, i) for i in first])
-        shifted = average([word(i, first[(j+k) % len(first)]) for j, i in enumerate(first) for k in (-1, 1)])
-        margin = round(direct - shifted, 6)
+    margin = lexical_margin(first, word)
     x, y = [list(map(line_length, rows)) for rows in (left, right)]
     offset = average([log(x[i]/y[i]) for i in range(12)])
     errors = [[abs(log(x[j]/y[i]) - offset) for j in tail] for i in tail]

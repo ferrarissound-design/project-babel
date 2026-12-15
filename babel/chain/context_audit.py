@@ -162,12 +162,16 @@ def contrast(usable, score, position):
     delta = None
     if a in usable and b in usable:
         delta = round(score(a, b) + score(b, a) - score(a, a) - score(b, b), 6)
+    return {"lexical_delta": delta, "surrounding_rows": len(other), "surrounding_margin": lexical_margin(other, score)}
+
+
+def lexical_margin(other, score):
     margin = None
     if len(other) >= 6:
         direct = average([score(i, i) for i in other])
         shifted = average([score(i, other[(j+k) % len(other)]) for j, i in enumerate(other) for k in (-1, 1)])
         margin = round(direct - shifted, 6)
-    return {"lexical_delta": delta, "surrounding_rows": len(other), "surrounding_margin": margin}
+    return margin
 
 
 def reconsider(decision, evidence, *, check_local=True, check_surroundings=True):
@@ -211,9 +215,13 @@ def recovered_pair(left, right, model, *, ordered=True):
 
 
 def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swaps=False, recover_swaps=False,
-                  block_moves=False, restore_order=False):
+                  block_moves=False, restore_order=False, confirm_pairs=None):
     state = audit(initial, extra, matches)
     model = learn(parallel)
+    if confirm_pairs is not None:
+        from .confirmation import confirm, separate
+        secondary = learn(separate(parallel, confirm_pairs))
+        restore_order = True
     if restore_order:
         from .restoration import refine
         block_moves = True
@@ -232,12 +240,18 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
             decision = judge(docs[0][a], docs[1][b], model, ordered=ordered)
             if block_moves:
                 decision, scores = inspect_order(docs[0][a], docs[1][b], model, decision)
-                if restore_order:
+                # Reopening undetected cases failed the preregistered safety checks.
+                if confirm_pairs is not None and decision["kind"] == "disorder":
+                    decision = confirm(docs[0][a], docs[1][b], model, secondary, decision, scores)
+                elif restore_order:
                     decision = refine(decision, scores)
             state["diagnostics"][i] = {"left": a, "right": b, **decision}
     version = "6.3" if block_moves else "6.2" if recover_swaps else "6.1" if review_swaps else "6.0"
     if restore_order:
         version = "6.4"
         state["restore_order"] = True
+    if confirm_pairs is not None:
+        version = "6.5"
+        state.update(confirmation_scope="existing", second_lines=len(secondary[1][0]), second_associations=len(secondary[0]))
     state.update(version=version, ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))
     return state

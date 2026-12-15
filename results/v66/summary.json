@@ -1,0 +1,141 @@
+{
+  "checks": {
+    "clean": true,
+    "comparison": true,
+    "coverage": true,
+    "directions": true,
+    "disorder": true,
+    "loss": true,
+    "precision": true,
+    "random": true,
+    "saved": true,
+    "swap": true,
+    "wrong": true
+  },
+  "controls": {
+    "both": {
+      "answered": 2,
+      "cancelled": 0,
+      "correct": 0,
+      "exact": 0,
+      "held": 1748,
+      "lost": 0,
+      "moves": 692,
+      "n": 1750,
+      "near": 0,
+      "original_correct": 655,
+      "saved": 0,
+      "wrong": 2
+    },
+    "moves": {
+      "answered": 0,
+      "cancelled": 0,
+      "correct": 0,
+      "exact": 0,
+      "held": 1750,
+      "lost": 0,
+      "moves": 692,
+      "n": 1750,
+      "near": 0,
+      "original_correct": 655,
+      "saved": 0,
+      "wrong": 0
+    },
+    "primary": {
+      "answered": 3,
+      "cancelled": 0,
+      "correct": 0,
+      "exact": 0,
+      "held": 1747,
+      "lost": 0,
+      "moves": 692,
+      "n": 1750,
+      "near": 0,
+      "original_correct": 655,
+      "saved": 0,
+      "wrong": 3
+    },
+    "v65": {
+      "answered": 0,
+      "cancelled": 0,
+      "correct": 0,
+      "exact": 0,
+      "held": 1750,
+      "lost": 0,
+      "moves": 692,
+      "n": 1750,
+      "near": 0,
+      "original_correct": 655,
+      "saved": 0,
+      "wrong": 0
+    }
+  },
+  "passed": true,
+  "restricted": {
+    "checks": {
+      "both_pairs": true,
+      "controls": true,
+      "errors": true,
+      "saved": true
+    },
+    "passed": true
+  },
+  "shifts": {
+    "both": {
+      "answered": 596,
+      "cancelled": 26,
+      "correct": 594,
+      "exact": 207,
+      "held": 104,
+      "lost": 0,
+      "moves": 28,
+      "n": 700,
+      "near": 476,
+      "original_correct": 0,
+      "saved": 26,
+      "wrong": 2
+    },
+    "moves": {
+      "answered": 26,
+      "cancelled": 26,
+      "correct": 26,
+      "exact": 9,
+      "held": 674,
+      "lost": 0,
+      "moves": 28,
+      "n": 700,
+      "near": 20,
+      "original_correct": 0,
+      "saved": 26,
+      "wrong": 0
+    },
+    "primary": {
+      "answered": 628,
+      "cancelled": 26,
+      "correct": 625,
+      "exact": 216,
+      "held": 72,
+      "lost": 0,
+      "moves": 28,
+      "n": 700,
+      "near": 499,
+      "original_correct": 0,
+      "saved": 26,
+      "wrong": 3
+    },
+    "v65": {
+      "answered": 0,
+      "cancelled": 0,
+      "correct": 0,
+      "exact": 0,
+      "held": 700,
+      "lost": 0,
+      "moves": 28,
+      "n": 700,
+      "near": 0,
+      "original_correct": 0,
+      "saved": 0,
+      "wrong": 0
+    }
+  }
+}

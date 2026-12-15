@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#boundary">行の区切り ↓</a>
 <a href="#confirm">別資料で再検証 ↓</a>
 <a href="#restore">行順の復元 ↓</a>
 <a href="#blocks">複数行の移動 ↓</a>
@@ -69,6 +70,25 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="boundary">
+<p class="eyebrow">v6.6　 /　 行の区切り</p>
+<h2>行を入れ替えるべきか、区切りがずれたのか</h2>
+<p>隣り合う2行の語順を保ったまま、区切りだけを動かします。資料Aで6行の全720通りの並べ替えよりも強い根拠が見つかったら、別の資料Bでも同じ区切りを検証します。</p>
+<div class="note" id="boundarySummary"></div>
+<div class="tools">
+<label>資料<select id="boundaryPhase"><option value="pl-de">最終 · ポーランド語 / ドイツ語</option><option value="es-sv">最終 · スペイン語 / スウェーデン語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+</div>
+<div id="boundaryReport" aria-live="polite"></div>
+<div class="card">
+<div class="tools">
+<label>結果<select id="boundaryFilter"></select></label>
+<label>試験例<select id="boundaryPair"></select></label>
+</div>
+<div id="boundaryTrace" aria-live="polite"></div>
+</div>
+<p class="muted">同じ章を2方向に加工しています。対照は資料Aが区切りを提案した例だけを表示します。切れ目の候補は自動適用しません。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/BOUNDARY_V66.md">失敗例と判定基準を読む →</a>
+</section>
 <section id="confirm">
 <p class="eyebrow">v6.5　 /　 別資料で再検証</p>
 <h2>保留した行はどこに戻せるか</h2>
@@ -357,4 +377,5 @@
 <script src="blocks.js"></script>
 <script src="restore.js"></script>
 <script src="confirm.js"></script>
+<script src="boundary.js"></script>
 </html>

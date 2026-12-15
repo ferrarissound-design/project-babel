@@ -219,7 +219,11 @@ def recovered_pair(left, right, model, *, ordered=True):
 
 
 def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swaps=False, recover_swaps=False,
-                  block_moves=False, restore_order=False, confirm_pairs=None):
+                  block_moves=False, restore_order=False, confirm_pairs=None, check_boundaries=None):
+    if check_boundaries is not None:
+        if confirm_pairs is None or check_boundaries not in ("all", "moves"):
+            raise ValueError("boundary checks require a second source and scope all or moves")
+        from .boundary import apply_boundary, inspect_boundary
     state = audit(initial, extra, matches)
     model = learn(parallel)
     if confirm_pairs is not None:
@@ -244,11 +248,15 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
             decision = judge(docs[0][a], docs[1][b], model, ordered=ordered)
             if block_moves:
                 decision, scores = inspect_order(docs[0][a], docs[1][b], model, decision)
+                base = decision
                 # Reopening undetected cases failed the preregistered safety checks.
                 if confirm_pairs is not None and decision["kind"] == "disorder":
                     decision = confirm(docs[0][a], docs[1][b], model, secondary, decision, scores)
                 elif restore_order:
                     decision = refine(decision, scores)
+                if check_boundaries == "all" or (check_boundaries == "moves" and base["kind"] in ("swap", "block", "disorder")):
+                    check = inspect_boundary(docs[0][a], docs[1][b], model, secondary, base, scores)
+                    decision = apply_boundary(decision, check)
             state["diagnostics"][i] = {"left": a, "right": b, **decision}
     version = "6.3" if block_moves else "6.2" if recover_swaps else "6.1" if review_swaps else "6.0"
     if restore_order:
@@ -257,5 +265,8 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
     if confirm_pairs is not None:
         version = "6.5"
         state.update(confirmation_scope="existing", second_lines=len(secondary[1][0]), second_associations=len(secondary[0]))
+    if check_boundaries is not None:
+        version = "6.6"
+        state["boundary_scope"] = check_boundaries
     state.update(version=version, ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))
     return state

@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#blocks">複数行の移動 ↓</a>
 <a href="#recovery">交換の見落とし ↓</a>
 <a href="#conflict">交換の再検査 ↓</a>
 <a href="#context">文脈と行順 ↓</a>
@@ -66,6 +67,24 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="blocks">
+<p class="eyebrow">v6.3　 /　 複数行の移動</p>
+<h2>ずれたのは隣の2行か、もっと広い範囲か</h2>
+<p>後続6行の並びを720通り比較します。1回の区間移動で説明できない場合は「複雑な乱れ」として、復元順の提案を控えます。</p>
+<div class="note" id="blockSummary"></div>
+<div class="tools">
+<label>資料<select id="blockPhase"><option value="lv-el">最終 · ラトビア語 / ギリシャ語</option><option value="he-ko">最終 · ヘブライ語 / 韓国語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+<label>条件<select id="blockCase"><option value="block">区間移動 · 3〜6行</option><option value="rotate">6行全体を左に2行移動</option><option value="disorder">複雑な乱れ</option><option value="swap">隣接交換</option><option value="clean">未加工</option><option value="wrong">別章</option><option value="random">行順を無作為化</option></select></label>
+</div>
+<div id="blockReport" aria-live="polite"></div>
+<div id="blockPanel" class="card" hidden>
+<h3>実際の加工と診断を比べる</h3>
+<label>試験例<select id="blockPair"></select></label>
+<div id="blockTrace" aria-live="polite"></div>
+</div>
+<p class="muted">区間移動・全体移動・複雑な乱れは全例、その他は方式間で判定が異なる例を掲載。区間移動は始点・長さ・移動量のすべてが一致した場合に正解とします。複雑な乱れは分類のみを採点します。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/BLOCKS_V63.md">検査条件と誤診の記録を読む →</a>
+</section>
 <section id="recovery">
 <p class="eyebrow">v6.2　 /　 隣接交換の見落とし</p>
 <h2>「未加工」の判定を見直すと、何が見つかるか</h2>
@@ -293,4 +312,5 @@
 <script src="context.js"></script>
 <script src="conflict.js"></script>
 <script src="recovery.js"></script>
+<script src="blocks.js"></script>
 </html>

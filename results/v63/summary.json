@@ -1,0 +1,30 @@
+{
+  "guarded": {
+    "checks": {
+      "block": true,
+      "both": true,
+      "clean": true,
+      "random": true,
+      "retained": true,
+      "rotate": true,
+      "rotate_swaps": true,
+      "specificity": true,
+      "wrong": true
+    },
+    "passed": true
+  },
+  "v63": {
+    "checks": {
+      "block": true,
+      "both": true,
+      "clean": true,
+      "random": false,
+      "retained": true,
+      "rotate": true,
+      "rotate_swaps": true,
+      "specificity": true,
+      "wrong": true
+    },
+    "passed": false
+  }
+}

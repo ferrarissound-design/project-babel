@@ -81,3 +81,11 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 .shortChart>div:first-child i{background:var(--ink)}
 .shortChart>div:nth-child(3) i{background:var(--ok)}
 @media(max-width:440px){.shortChart{gap:5px;font-size:12px}.shortLine{gap:3px}}
+
+#withdrawPanel label{max-width:340px}
+#withdrawal select{min-width:0;width:100%}
+.withdrawRows{margin:18px 0 6px;max-width:650px;font-variant-numeric:tabular-nums}
+.withdrawLine{display:grid;grid-template-columns:3em minmax(0,1fr) 3.2em 2em;align-items:center;gap:6px;margin:4px 0;font-size:14px}
+.withdrawTrack{position:relative;background:var(--bar);height:12px;border-radius:3px}
+.withdrawTrack i{display:block;height:100%;border-radius:3px;background:var(--accent)}
+.withdrawTrack b{position:absolute;top:-3px;height:18px;width:2px;background:var(--ink)}

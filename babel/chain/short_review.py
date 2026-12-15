@@ -82,6 +82,11 @@ class ShortReview:
         self.prefix = compare(self.left, right)
 
     def run(self, extra, matches, *, repeats=True):
+        state, _, _ = self.analyze(extra, matches, repeats=repeats)
+        return state
+
+    def analyze(self, extra, matches, *, repeats=True):
+        """Return the decision and underlying observations for optional audits."""
         left, right, prior = validate_prior(self.initial, matches)
         tails = [continuations(old, new) for old, new in zip(self.initial, extra, strict=True)]
         winners = search(self.prefix, tails, repeats)
@@ -104,7 +109,7 @@ class ShortReview:
                 else:
                     row["decision"] = "blocked"
         rows = apply_changes(prior, history, weak, winners, ready)
-        return result("5.7", left, right, rows, ready)
+        return result("5.7", left, right, rows, ready), tails, len(winners)
 
 
 def short_review(initial, extra, matches):

@@ -18,38 +18,42 @@ EDITIONS = {
 }
 
 
-def cli(action):
+def cli(action, phases=SEED):
     parser = argparse.ArgumentParser()
-    parser.add_argument("phase", choices=SEED)
+    parser.add_argument("phase", choices=phases)
     action(parser.parse_args().phase)
 
 
 def prepare(phase):
+    prepare_blocks(phase, CACHE, SEED, EDITIONS, BOOKS)
+
+
+def prepare_blocks(phase, cache, seeds, editions, books):
     if phase == "dev":
         meta = json.loads((RESULTS / "latin-meta.json").read_text())
         sides = [repeat_data.collect(meta[k], meta["books"], phase) for k in ("english", "latin")]
     elif phase == "ja-es":
         sides = [repeat_data.collect(info, repeat_data.BOOKS, "final") for info in repeat_data.EDITIONS]
     else:
-        sides = [repeat_data.collect({"url": cross_data.PIN + name + ".json", "sha256": sha}, BOOKS[phase], "final")
-                 for name, sha in EDITIONS[phase]]
-    recheck_data.split(sides, SEED[phase], CACHE / phase, minimum=12, stop=18)
+        sides = [repeat_data.collect({"url": cross_data.PIN + name + ".json", "sha256": sha}, books[phase], "final")
+                 for name, sha in editions[phase]]
+    recheck_data.split(sides, seeds[phase], cache / phase, minimum=12, stop=18)
 
 
 def load(phase):
     return recheck_data.load(phase, CACHE)
 
 
-def save(phase, name, value):
+def save(phase, name, value, output=OUTPUT):
     # Use the v5.6 overwrite guard for each held-out language pair.
     stage = "dev" if phase == "dev" else "final"
-    cross_data.save(stage, name, value, output=OUTPUT / phase)
+    cross_data.save(stage, name, value, output=output / phase)
     print(digest(value))
 
 
-def read(phase, name):
+def read(phase, name, output=OUTPUT):
     stage = "dev" if phase == "dev" else "final"
-    return json.loads((OUTPUT / phase / f"{stage}-{name}.json").read_text())
+    return json.loads((output / phase / f"{stage}-{name}.json").read_text())
 
 
 if __name__ == "__main__":

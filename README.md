@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v5.8　代わりの相手がなくても誤対応を保留に戻す
+
+`cross-language --withdraw` は v5.7 の再検査後、後続行に複数の反証が残る組を撤回する。相手を除いた人工試験で誤答84件中30件を撤回し、正解397件を維持。新しい部分対応試験で残った自然誤答1件は撤回できなかった。既定の動作は変えず、選択式で提供する。
+
+[結果と再現手順](docs/WITHDRAWAL_V58.md) · [事前登録](docs/V58_PROTOCOL.md) · [撤回と保持の根拠](docs/chain.html#withdrawal)
+
 ### v5.7　短い続きで文書の取り違えを見直す
 
 `cross-language --short-recheck` は、初回12行と後続最大6行で採用済みの対応を再検査する。最終2群716章で自然誤答1件を訂正し、正解は541件から542件、保留は174件。似た文書を交換した別試験では誤答81件中48件を訂正した。自然例は1件に限られるため、任意の研究用機能として提供する。

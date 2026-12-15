@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "absent": true,
+    "controls": true,
+    "safety": true
+  },
+  "errors": 84,
+  "natural_observed": false,
+  "passed": true,
+  "retracted": 30
+}

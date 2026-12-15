@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v6.0　文脈を使って行の交換位置を診断する
+
+`cross-language --line-audit` に `--local-context` で文書内の反復、または `--context-pairs` で別資料の行対も加える。最終373章で交換位置の正解は v5.9 の171件から319件に増えた。語順なしでは321件。行順を無作為化した対照の誤検出が6件から12件に増えたため、追加診断は任意。文書対応や辞書は変更しない。
+
+[結果と再現手順](docs/CONTEXT_V60.md) · [事前登録](docs/V60_PROTOCOL.md) · [判定を変えた根拠](docs/chain.html#context)
+
 ### v5.9　行の破損を診断する
 
 `cross-language --line-audit` で、右側の1行欠損・分割・結合・隣接交換の候補を調べる。元の文書対応は変更しない。最終の加工488件で種類と位置が一致したのは302件、誤答45件、保留141件。交換の誤答は44件あった。

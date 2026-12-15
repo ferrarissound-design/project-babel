@@ -102,7 +102,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 @media(max-width:660px){.damageCards{grid-template-columns:1fr;gap:0}}
 @media(max-width:420px){.damageRow{font-size:12px;gap:2px;padding:3px}.damageSides{gap:6px}}
 
-#blocks select,#recovery select,#conflict select,#context select{min-width:0;width:100%}
+#restore select,#blocks select,#recovery select,#conflict select,#context select{min-width:0;width:100%}
 #blockPanel label,#recoveryPanel label,#conflictPanel label,#contextPanel label{max-width:340px}
 .contextCards,.contextChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .contextCards .card{margin:0}
@@ -115,7 +115,7 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 .contextLine span:last-child{text-align:right}
 @media(max-width:660px){.contextCards{grid-template-columns:1fr}.contextChoices>div{padding:6px;font-size:14px}}
 
-#blocks label,#recovery label{min-width:0;max-width:100%}
+#restore label,#blocks label,#recovery label{min-width:0;max-width:100%}
 .recoveryMatrix{max-width:440px;table-layout:fixed;border-collapse:separate;border-spacing:2px;font-variant-numeric:tabular-nums}
 .recoveryMatrix td,.recoveryMatrix th{padding:5px 0;text-align:center;border:0;border-radius:4px}
 .recoveryMatrix .candidate{box-shadow:inset 0 0 0 2px var(--accent);font-weight:700}
@@ -125,3 +125,10 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 .blockOrder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;max-width:480px;margin:6px 0 12px}
 .blockOrder span{text-align:center;font-variant-numeric:tabular-nums;border:1px solid var(--line);background:var(--bg);border-radius:5px;padding:5px 0}
 .blockOrder .moved{border:2px solid var(--accent);color:var(--accent);font-weight:700;padding:4px 0}
+
+#restoreReport{margin-bottom:14px}
+#restoreTrace .blockOrder span.good{color:var(--ok);border-color:var(--ok);font-weight:bold}
+#restoreTrace .blockOrder span.bad{color:var(--bad);border-color:var(--bad);font-weight:bold}
+#restoreTrace .blockOrder span.blank{border:1px dashed var(--hold);color:var(--muted)}
+#restoreTrace .gaps span{font-size:12px;padding:4px 0}
+@media(max-width:400px){#restoreTrace .gaps span{font-size:10px}}

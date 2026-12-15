@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#restore">行順の復元 ↓</a>
 <a href="#blocks">複数行の移動 ↓</a>
 <a href="#recovery">交換の見落とし ↓</a>
 <a href="#conflict">交換の再検査 ↓</a>
@@ -67,6 +68,26 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="restore">
+<p class="eyebrow">v6.4　 /　 行順の復元</p>
+<h2>どの行を元の位置に戻せるか</h2>
+<p>複雑に並べ替えた6行について、各行の位置を別の候補に変えたときの得点差を調べます。差が小さい行は空欄とし、6行すべてに根拠がある場合だけ読む順番を示します。</p>
+<div class="note" id="restoreSummary"></div>
+<div class="tools">
+<label>資料<select id="restorePhase"><option value="sr-tpi">最終 · セルビア語 / トクピシン語</option><option value="nn-eo">最終 · ノルウェー語 / エスペラント</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+<label>検査<select id="restoreMode"><option value="order">複雑な乱れの復元</option><option value="edges">移動区間の両端</option></select></label>
+</div>
+<div id="restoreReport" aria-live="polite"></div>
+<div id="restorePanel" class="card">
+<div class="tools">
+<label>結果<select id="restoreFilter"></select></label>
+<label>試験例<select id="restorePair"></select></label>
+</div>
+<div id="restoreTrace" aria-live="polite"></div>
+</div>
+<p class="muted">全体の分母には旧版で乱れを見抜けなかった章も含めています。正解の行番号は、全予測を保存した後に照合しました。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/RESTORE_V64.md">復元の条件と限界を読む →</a>
+</section>
 <section id="blocks">
 <p class="eyebrow">v6.3　 /　 複数行の移動</p>
 <h2>ずれたのは隣の2行か、もっと広い範囲か</h2>
@@ -313,4 +334,5 @@
 <script src="conflict.js"></script>
 <script src="recovery.js"></script>
 <script src="blocks.js"></script>
+<script src="restore.js"></script>
 </html>

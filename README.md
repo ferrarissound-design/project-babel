@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v6.4　複雑に乱れた6行の順番を復元する
+
+`--context-pairs` と `--restore-order` で、確かな位置だけを出し、6行とも対応が得られた場合に読む順序を提示する。最終538章で完全一致443件、誤った完全回答1件、部分回答50件、無回答44件。区間の両端の検査は正解を8件失ったため採用しなかった。
+
+[結果と再現手順](docs/RESTORE_V64.md) · [事前登録](docs/V64_PROTOCOL.md) · [行ごとの得点差と保留](docs/chain.html#restore)
+
 ### v6.3　隣接交換と複数行の移動を区別する
 
 `--context-pairs` と `--block-moves` で後続6行の720通りの並びを比較する。最終557章で区間移動の始点・長さ・移動量まで407件が一致した。全体を2行ずらした対照を隣接交換と誤認したのは31件から5件に減った。未加工の誤検出は3件から5件に増えた。

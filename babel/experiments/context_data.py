@@ -52,7 +52,7 @@ def prepare(phase):
     prepare_study(phase, CACHE, SEED, EDITIONS, BOOKS)
 
 
-def prepare_study(phase, cache, seeds, sources, groups, cases=CASES):
+def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=None):
     dev = phase == "dev"
     if dev:
         meta = json.loads((RESULTS / "latin-meta.json").read_text())
@@ -92,6 +92,10 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES):
                 rng.shuffle(first)
                 rng.shuffle(last)
                 target = first + last
+            elif case != "clean":
+                if extra_case is None:
+                    raise ValueError("unknown condition")
+                target, pos = extra_case(case, y, rng)
             events.append(([x, target], [case, pos, near]))
     rng.shuffle(events)
     public, key = zip(*events, strict=True)

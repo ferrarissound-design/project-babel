@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "both": true,
+    "controls": true,
+    "errors": true,
+    "increase": true,
+    "mismatch": true,
+    "near": true
+  },
+  "order_gain": -2,
+  "passed": true
+}

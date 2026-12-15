@@ -101,3 +101,16 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 .damageColumn:last-child i{background:var(--accent)}
 @media(max-width:660px){.damageCards{grid-template-columns:1fr;gap:0}}
 @media(max-width:420px){.damageRow{font-size:12px;gap:2px;padding:3px}.damageSides{gap:6px}}
+
+#context select{min-width:0;width:100%}
+#contextPanel label{max-width:340px}
+.contextCards,.contextChoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.contextCards .card{margin:0}
+.contextChoices>div{padding:10px;background:var(--bg);border-radius:8px}
+.contextChart{max-width:640px;margin:16px 0;font-variant-numeric:tabular-nums}
+.contextLine{display:grid;grid-template-columns:3.5em minmax(0,1fr) 4.5em;gap:8px;align-items:center;font-size:14px}
+.contextLine>div{position:relative;background:var(--bar);height:12px}
+.contextLine>div::before{content:"";position:absolute;left:50%;height:18px;top:-3px;border-left:1px solid var(--ink)}
+.contextLine i{position:absolute;height:100%}
+.contextLine span:last-child{text-align:right}
+@media(max-width:660px){.contextCards{grid-template-columns:1fr}.contextChoices>div{padding:6px;font-size:14px}}

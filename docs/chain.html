@@ -2,12 +2,12 @@
 <html lang="ja">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>仮説の連鎖 | PROJECT BABEL v5</title>
+<title>仮説の連鎖 | PROJECT BABEL v5・v6</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="chain.css">
 <header>
 <a href="index.html">← 研究ダッシュボード</a>
-<p class="eyebrow">PROJECT BABEL　 /　 RESEARCH　05</p>
+<p class="eyebrow">PROJECT BABEL　 /　 RESEARCH　06</p>
 <h1>仮説の連鎖をたどる</h1>
 <p>出現した文書、反例、推論のつながりから採否を確認できます。「検証済み」は内部基準を通った仮説です。語義の正しさを保証しません。</p>
 <div class="tools">
@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#context">文脈と行順 ↓</a>
 <a href="#damage">行の破損と取り違え ↓</a>
 <a href="#withdrawal">代替候補なしの撤回 ↓</a>
 <a href="#short">短い続きで再検査 ↓</a>
@@ -63,6 +64,25 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="context">
+<p class="eyebrow">v6.0　 /　 反復・文脈・語順</p>
+<h2>長さが似ている2行の順序を見分けられるか</h2>
+<p>先頭12行に現れた語形の反復と、別の書で学んだ語形の対応を使い、後続6行の交換位置を調べました。元の文章や辞書は書き換えません。</p>
+<div class="note" id="contextSummary"></div>
+<div class="tools">
+<label>資料<select id="contextPhase"><option value="cs-tl">最終 · チェコ語 / タガログ語</option><option value="da-et">最終 · デンマーク語 / エストニア語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+<label>条件<select id="contextCase"><option value="near">交換 · 長さが近い行</option><option value="swap">交換 · 全例</option><option value="clean">未加工</option><option value="wrong">別章との取り違え</option><option value="random">右の行順を無作為化</option></select></label>
+</div>
+<div id="contextReport" aria-live="polite"></div>
+<div class="card" id="contextPanel" hidden>
+<h3>判定を変えた根拠と見落とし</h3>
+<label>試験例<select id="contextPair"></select></label>
+<div id="contextTrace" aria-live="polite"></div>
+<p class="muted">交換は全例、その他は全特徴で交換と判定した例と旧版から判定が変わった例を表示。正解は予測の保存後に照合しました。</p>
+</div>
+<p class="muted">「長さが近い」は交換前の右2行の短い方が長い方の80%以上。交換位置まで一致した場合を正解とし、適中率は回答中の正解の割合、回答率は全例中の回答の割合です。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/CONTEXT_V60.md">判定規則と実験の限界を読む →</a>
+</section>
 <section id="damage">
 <p class="eyebrow">v5.9　 /　 行の破損と文書の取り違え</p>
 <h2>ずれているのは、行か文書か</h2>
@@ -232,4 +252,5 @@
 <script src="short-review.js"></script>
 <script src="withdrawal.js"></script>
 <script src="damage.js"></script>
+<script src="context.js"></script>
 </html>

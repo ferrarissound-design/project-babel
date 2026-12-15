@@ -32,6 +32,10 @@ def main(argv=None):
                         help="短い続きで再検査し、代替先がなくても強い反証があれば保留に戻す")
     checks.add_argument("--line-audit", nargs=2, metavar=("LEFT", "RIGHT"),
                         help="採用した組の後続行の欠損・分割・結合・交換を診断。対応は変更しない")
+    context = lengths_cmd.add_mutually_exclusive_group()
+    context.add_argument("--context-pairs", help="--line-audit で参照する別資料の対応行 JSON")
+    context.add_argument("--local-context", action="store_true", help="--line-audit で文書内の反復だけを追加")
+    lengths_cmd.add_argument("--ignore-order", action="store_true", help="--context-pairs で語順制約を外す")
     lengths_cmd.add_argument("--prior-links", help="--withdraw または --line-audit の初回対応 JSON")
     lengths_cmd.add_argument("--out", required=True)
     align_cmd = sub.add_parser("realign", help="共通の記号列から写しと原資料の対応候補を検査")
@@ -194,6 +198,10 @@ def main(argv=None):
             return json.loads(Path(path).read_text(encoding="utf-8"))
         try:
             if a.cmd == "cross-language":
+                if (a.context_pairs or a.local_context) and not a.line_audit:
+                    ap.error("文脈の指定には --line-audit が必要です")
+                if a.ignore_order and not a.context_pairs:
+                    ap.error("--ignore-order は --context-pairs と組み合わせてください")
                 if a.prior_links and not (a.withdraw or a.line_audit):
                     ap.error("--prior-links は --withdraw または --line-audit と組み合わせてください")
                 extra = a.recheck or a.short_recheck or a.withdraw or a.line_audit
@@ -214,11 +222,18 @@ def main(argv=None):
                         prior = retrieve(*initial)["matches"]
                     else:
                         prior = extend(*initial)["matches"]
-                    if a.line_audit:
-                        method = audit
+                    followup = tuple(load(p) for p in extra)
+                    if a.context_pairs or a.local_context:
+                        from babel.chain.context_audit import context_audit
+                        data = load(a.context_pairs) if a.context_pairs else {"parallel": []}
+                        if not isinstance(data, dict) or "parallel" not in data:
+                            ap.error("parallel に対応行の配列が必要です")
+                        res = context_audit(initial, followup, prior, data["parallel"], ordered=not a.ignore_order)
+                    elif a.line_audit:
+                        res = audit(initial, followup, prior)
                     else:
                         method = withdraw if a.withdraw else short_review if a.short_recheck else review
-                    res = method(initial, tuple(load(p) for p in extra), prior)
+                        res = method(initial, followup, prior)
                 else:
                     match = extend if a.recurrence else retrieve
                     res = match(load(a.source), load(a.copy))

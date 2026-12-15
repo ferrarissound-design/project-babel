@@ -1,0 +1,151 @@
+"""Rerank adjacent line swaps with observed within-language recurrences and aligned reference lines."""
+import re
+from collections import Counter
+from math import log, sqrt
+from unicodedata import normalize
+
+from babel.decipher.align import NULL, ibm1
+from babel.robust.rowsim import lcs_score
+
+from .cross_language import line_length
+from .damage import audit, average, diagnose, held
+from .recheck import lines
+from .recurrence import similarity, unit
+
+
+def features(line):
+    # Prefixes are surface cues, never merged entries in the dictionary.
+    return tuple(w[:5] for w in re.findall(r"[^\W\d_]+", normalize("NFC", line).casefold()))
+
+
+def references(rows):
+    """Retain only observed, non-duplicate line pairs. Ignore multiply copied lines."""
+    if not isinstance(rows, list):
+        raise ValueError("parallel must be a list of string pairs")
+    pairs = set()
+    for pair in rows:
+        if not isinstance(pair, list) or len(pair) != 2 or not all(isinstance(v, str) for v in pair):
+            raise ValueError("expected two strings per parallel line")
+        x, y = map(features, pair)
+        if x and y:
+            pairs.add((x, y))
+    left = Counter(x for x, _ in pairs)
+    right = Counter(y for _, y in pairs)
+    return [(x, y) for x, y in sorted(pairs) if left[x] == right[y] == 1]
+
+
+def learn(rows):
+    """Symmetric IBM model 1 associations from a separate parallel sample only."""
+    pairs = references(rows)
+    seen = ({x for x, _ in pairs}, {y for _, y in pairs})
+    counts = [Counter(w for pair in pairs for w in set(pair[i])) for i in range(2)]
+    filtered = []
+    for x, y in pairs:
+        a, b = [sorted({w for w in seq if 3 <= freq[w] <= .35 * len(pairs)})
+                for seq, freq in zip((x, y), counts, strict=True)]
+        if a and b:
+            filtered.append((a, b))
+    support = Counter((a, b) for xs, ys in filtered for a in xs for b in ys)
+    fwd = ibm1(filtered, lambda a, b: a == NULL or support[a, b] >= 3, n_iter=5)
+    rev = ibm1([(b, a) for a, b in filtered], lambda b, a: b == NULL or support[a, b] >= 3, n_iter=5)
+    weights = {}
+    for (a, b), n in support.items():
+        if n >= 3:
+            strength = sqrt(fwd[a].get(b, 0.) * rev[b].get(a, 0.))
+            if strength >= .06:
+                weights[a, b] = strength
+    return weights, seen
+
+
+def recurrence(rows):
+    """Represent each later line by the earlier lines in which its forms recur."""
+    counts = Counter(w for seq in rows[:12] for w in set(seq))
+    vectors = []
+    for seq in rows[12:]:
+        values = [sum(log(12 / counts[w]) for w in sorted(set(seq).intersection(old))) for old in rows[:12]]
+        vectors.append(unit(values))
+    return vectors
+
+
+def lexical(x, y, weights, ordered):
+    def weight(a, b):
+        return weights.get((a, b), 0.)
+    if ordered:
+        return lcs_score(x, y, weight)
+    # Greedy one-to-one pairing with no positional constraint.
+    edges = sorted(((weight(a, b), a, b) for a in set(x) for b in set(y) if (a, b) in weights), reverse=True)
+    left, right = Counter(x), Counter(y)
+    score = 0.
+    for w, a, b in edges:
+        n = min(left[a], right[b])
+        score += w*n
+        left[a] -= n
+        right[b] -= n
+    return score
+
+
+def reference_decision(left, right):
+    # Same textual replay check as v5.9 for a single input pair.
+    for side in (left, right):
+        seq = lines({"sentences": side})
+        if set(seq[:12]).intersection(seq[12:]):
+            return held("missing_or_reused")
+    return diagnose(*[list(map(line_length, seq)) for seq in (left, right)])
+
+
+def inspect_pair(left, right, model, *, ordered=True, local=False):
+    lengths = [list(map(line_length, seq)) for seq in (left, right)]
+    old = reference_decision(left, right)
+    if (len(left) != 18 or len(right) != 18 or old["kind"] in ("wrong", "swap")
+            or old.get("prefix_error", 1.) > .26):
+        return old
+    weights, seen = model
+    x, y = [list(map(features, seq)) for seq in (left, right)]
+    rx, ry = recurrence(x), recurrence(y)
+    offset = average([log(a/b) for a, b in zip(lengths[0][:12], lengths[1][:12], strict=True)])
+
+    def compare(i, j):
+        a, b = x[12+i], y[12+j]
+        length = abs(log(lengths[0][12+i]/lengths[1][12+j]) - offset)
+        repeat = similarity(rx[i], ry[j])
+        word = 0.
+        if not local and a not in seen[0] and b not in seen[1]:
+            word = lexical(a, b, weights, ordered) / sqrt(max(1, len(a)*len(b)))
+        return length, repeat, word
+
+    straight = [compare(i, i) for i in range(6)]
+    options = []
+    for i in range(5):
+        cross = [compare(i, i+1), compare(i+1, i)]
+        before = straight[i:i+2]
+        length, repeat, word = [sum(r[j] for r in cross) - sum(r[j] for r in before) for j in range(3)]
+        gain = -length + .24 * repeat + 3 * word
+        error = average([r[0] for r in straight[:i] + cross + straight[i+2:]])
+        options.append((gain, i, error, -length, repeat, word))
+    options.sort(reverse=True)
+    gain, i, error, length, repeat, word = options[0]
+    margin = gain - options[1][0]
+    details = {"position": 12+i, "gain": round(gain, 6), "margin": round(margin, 6),
+               "length_gain": round(length, 6), "repeat_gain": round(repeat, 6),
+               "lexical_gain": round(word, 6), "error": round(error, 6)}
+    if (gain >= .30 and margin >= .12 and error <= .22 and (word >= .04 or repeat >= .75)):
+        return {"kind": "swap", "position": 12+i, "reason": "context_swap", "context": details, "previous": old}
+    return {**old, "context": details}
+
+
+def context_audit(initial, extra, matches, parallel, *, ordered=True):
+    state = audit(initial, extra, matches)
+    model = learn(parallel)
+    docs = []
+    for old, new in zip(initial, extra, strict=True):
+        if any("sentences" not in d for side in (old, new) for d in side["documents"]):
+            raise ValueError("context audit requires string sentences")
+        parts = [{d["id"]: [s for s in d["sentences"] if line_length(s)] for d in side["documents"]} for side in (old, new)]
+        docs.append({k: rows + parts[1].get(k, []) for k, rows in parts[0].items()})
+    for i, row in enumerate(state["diagnostics"]):
+        if row["reason"] != "missing_or_reused":
+            a, b = row["left"], row["right"]
+            decision = inspect_pair(docs[0][a], docs[1][b], model, ordered=ordered)
+            state["diagnostics"][i] = {"left": a, "right": b, **decision}
+    state.update(version="6.0", ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))
+    return state

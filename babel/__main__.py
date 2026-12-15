@@ -22,6 +22,7 @@ def main(argv=None):
     lengths_cmd = sub.add_parser("cross-language", help="行ごとの長さから、文字を共有しない言語間の文書を照合")
     lengths_cmd.add_argument("source")
     lengths_cmd.add_argument("copy")
+    lengths_cmd.add_argument("--recurrence", action="store_true", help="8〜14行の未対応文書で資料内の文字列反復を追加照合")
     lengths_cmd.add_argument("--out", required=True)
     align_cmd = sub.add_parser("realign", help="共通の記号列から写しと原資料の対応候補を検査")
     align_cmd.add_argument("source")
@@ -173,6 +174,7 @@ def main(argv=None):
         from babel.chain import run
         from babel.chain.cross_language import retrieve
         from babel.chain.realign import realign
+        from babel.chain.recurrence import extend
         out = Path(a.out)
         def load(path):
             if path is None:
@@ -182,7 +184,8 @@ def main(argv=None):
             return json.loads(Path(path).read_text(encoding="utf-8"))
         try:
             if a.cmd == "cross-language":
-                res = retrieve(load(a.source), load(a.copy))
+                match = extend if a.recurrence else retrieve
+                res = match(load(a.source), load(a.copy))
             elif a.cmd == "realign":
                 res = realign(load(a.source), load(a.copy))
             else:

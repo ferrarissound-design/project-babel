@@ -1,0 +1,21 @@
+{
+  "documents": [
+    {
+      "id": "left",
+      "sentences": [
+        "aaaaaaaaaa",
+        "bbbbbbbbbbb",
+        "cccccccccccc",
+        "dddddddddd",
+        "eeeeeeeeeee",
+        "ffffffffffff",
+        "aaaaaaaaaa",
+        "bbbbbbbbbbb",
+        "cccccccccccc",
+        "dddddddddd",
+        "eeeeeeeeeee",
+        "ffffffffffff"
+      ]
+    }
+  ]
+}

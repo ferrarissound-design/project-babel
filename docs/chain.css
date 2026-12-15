@@ -27,8 +27,8 @@ label{display:grid;gap:4px;font-size:14px}
 .flow{padding:16px 0;justify-content:center;background:var(--bg);border-radius:10px;flex-direction:column}
 .flow button{overflow-wrap:anywhere}
 .flow b{max-width:95%;background:var(--accent);color:var(--bg);padding:8px 14px;border-radius:8px}
-#cross,#realign,#witness,#contrast,#bench{border-top:2px solid var(--line);padding:28px 0 60px;margin-top:30px}
-#crossReport,#alignReport,#copyReport,#contrastResults,#comparison{margin-top:18px}
+#repeat,#cross,#realign,#witness,#contrast,#bench{border-top:2px solid var(--line);padding:28px 0 60px;margin-top:30px}
+#repeatReport,#crossReport,#alignReport,#copyReport,#contrastResults,#comparison{margin-top:18px}
 .bar{display:flex;height:13px;overflow:hidden;border-radius:5px;background:var(--bar);margin:6px 0}
 .bar i:first-child{background:var(--ok)}
 .bar i:last-child{background:var(--bad)}
@@ -51,3 +51,12 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 #profilePanel .second{color:var(--accent);font-weight:700}
 #profilePanel button:focus-visible{outline:2px solid var(--accent)}
 #crossReport .card p{margin:.5em 0}
+
+#repeatPair{width:100%;min-width:0}
+#repeatPanel label{max-width:360px}
+.repeats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.repeatMap{display:grid;gap:2px;align-items:center;text-align:center;font-size:12px}
+.repeatMap span{min-width:0}
+.repeatMap .tile{aspect-ratio:1;border-radius:2px}
+.repeatMap .hot{outline:2px solid var(--ink);outline-offset:-2px}
+@media(max-width:620px){.repeats{grid-template-columns:minmax(0,1fr)}}

@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#repeat">短文の反復位置 ↓</a>
 <a href="#cross">異言語の照合 ↓</a>
 <a href="#realign">行ずれの復元 ↓</a>
 <a href="#witness">別版との一致率 ↓</a>
@@ -58,6 +59,24 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="repeat">
+<p class="eyebrow">v5.5　 /　 短い文書の照合</p>
+<h2>別々の言語で、同じ位置に繰り返しがあるか</h2>
+<p>文書内で同じ文字列が現れる行の組を探し、二つの言語でその分布を比べます。v5.4 が採用した対応は保持し、保留同士の文書にだけ追加の照合を行います。</p>
+<div class="tools">
+<label>資料<select id="repeatPhase"><option value="final">最終 · 日本語 / スペイン語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+<label>条件<select id="repeatCase"><option value="extract">先頭12行</option><option value="partial">相手のない断片を含む</option><option value="natural">8〜14行の章全文</option><option value="shuffle1">行順を崩す · 1</option><option value="shuffle2">行順を崩す · 2</option><option value="shuffle3">行順を崩す · 3</option></select></label>
+</div>
+<div id="repeatReport" aria-live="polite"></div>
+<div class="card" id="repeatPanel" hidden>
+<h3>追加した対応の根拠</h3>
+<label>候補を切り替える<select id="repeatPair"></select></label>
+<div id="repeatPlot" aria-live="polite"></div>
+<p class="muted">縦と横は行番号です。濃いマスほど、その文書の平均より強い反復を示します。枠は両言語で反復が目立つ行の組です。追加分の誤採用と、正解の先頭4件までを表示します。</p>
+</div>
+<p class="muted">同じ章から作った断片と全文は一部重なるため、別々に表示しています。この試験は文書の対応を測ります。語義の正しさは判定しません。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/RECURRENCE_V55.md">照合の規則と残った誤りを読む →</a>
+</section>
 <section id="cross">
 <p class="eyebrow">v5.4　 /　 異言語の文書照合</p>
 <h2>行の長さだけで同じ章を見つけられるか</h2>
@@ -132,4 +151,5 @@
 </main>
 <script src="chain.js"></script>
 <script src="cross-language.js"></script>
+<script src="recurrence.js"></script>
 </html>

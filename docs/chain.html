@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#short">短い続きで再検査 ↓</a>
 <a href="#recheck">採用後の再検査 ↓</a>
 <a href="#repeat">短文の反復位置 ↓</a>
 <a href="#cross">異言語の照合 ↓</a>
@@ -60,6 +61,24 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="short">
+<p class="eyebrow">v5.7　 /　 短い続きで再検査</p>
+<h2>あと数行で、取り違えに気づけるか</h2>
+<p>先頭12行で組を作り、続く最大6行で見直します。新しい相手の採用には後続4行以上の一致と、元の組を疑う根拠の両方が必要です。</p>
+<div id="shortSummary" class="note"></div>
+<div class="tools">
+<label>資料<select id="shortPhase"><option value="fi-zh">最終 · フィンランド語 / 中国語</option><option value="fr-hu">最終 · フランス語 / ハンガリー語</option><option value="ja-es">参考 · 日本語 / スペイン語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+<label>条件<select id="shortCase"><option value="natural">自然に起きた誤対応</option><option value="stress">似た文書同士を交換</option><option value="shuffle1">行順を崩す · 1</option><option value="shuffle2">行順を崩す · 2</option><option value="shuffle3">行順を崩す · 3</option><option value="missing">資料なし</option><option value="replay">先頭6行を再提示</option></select></label>
+</div>
+<div id="shortReport" aria-live="polite"></div>
+<div class="card" id="shortPanel" hidden>
+<h3>初回の誤答と変更履歴</h3>
+<label>対象の組<select id="shortPair"></select></label>
+<div id="shortEvidence" aria-live="polite"></div>
+</div>
+<p class="muted">適中率は回答中の正解の割合、再現率は対象の全章に対する正解の割合です。参考の日西2件は過去の試験で判明した誤りで、最終成績から除いています。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/SHORT_REVIEW_V57.md">再検査の条件と限界を読む →</a>
+</section>
 <section id="recheck">
 <p class="eyebrow">v5.6　 /　 採用後の再検査</p>
 <h2>後の12行で、最初の対応を訂正できるか</h2>
@@ -171,4 +190,5 @@
 <script src="cross-language.js"></script>
 <script src="recurrence.js"></script>
 <script src="recheck.js"></script>
+<script src="short-review.js"></script>
 </html>

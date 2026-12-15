@@ -22,9 +22,12 @@ def prepare(phase):
     meta = json.loads((RESULTS / "latin-meta.json").read_text())
     editions, books = (EDITIONS, BOOKS) if phase == "final" else ([meta["english"], meta["latin"]], meta["books"])
     sides = [repeat_data.collect(info, books, phase) for info in editions]
-    keys = sorted(k for k in sides[0].keys() & sides[1].keys() if all(len(s[k]) >= 24 for s in sides))
-    rng = random.Random(SEED[phase])
-    folder = CACHE / phase
+    split(sides, SEED[phase], CACHE / phase, minimum=24, stop=24)
+
+
+def split(sides, seed, folder, *, minimum, stop):
+    keys = sorted(k for k in sides[0].keys() & sides[1].keys() if all(len(s[k]) >= minimum for s in sides))
+    rng = random.Random(seed)
     folder.mkdir(exist_ok=True, parents=True)
     ids, inputs = [], {}
     for i, side in enumerate(sides):
@@ -33,7 +36,7 @@ def prepare(phase):
         mapping = {k: f"{'LR'[i]}{pos:04}" for pos, k in enumerate(order)}
         ids.append(mapping)
         for start, group in [(0, "first"), (12, "next")]:
-            docs = [{"id": label, "sentences": side[k][start:start+12]} for k, label in mapping.items()]
+            docs = [{"id": label, "sentences": side[k][start:min(start+12, stop)]} for k, label in mapping.items()]
             name = group + "-" + "LR"[i]
             inputs[name] = {"documents": docs}
             (folder / f"{name}.json").write_text(json.dumps(inputs[name], ensure_ascii=False))
@@ -41,8 +44,8 @@ def prepare(phase):
     (folder / "key.json").write_text(json.dumps({"input": digest(inputs), "gold": gold}))
 
 
-def load(phase):
-    return {name: json.loads((CACHE / phase / f"{name}.json").read_text())
+def load(phase, cache=CACHE):
+    return {name: json.loads((cache / phase / f"{name}.json").read_text())
             for name in ("first-L", "first-R", "next-L", "next-R")}
 
 

@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v5.7　短い続きで文書の取り違えを見直す
+
+`cross-language --short-recheck` は、初回12行と後続最大6行で採用済みの対応を再検査する。最終2群716章で自然誤答1件を訂正し、正解は541件から542件、保留は174件。似た文書を交換した別試験では誤答81件中48件を訂正した。自然例は1件に限られるため、任意の研究用機能として提供する。
+
+[実験と再現手順](docs/SHORT_REVIEW_V57.md) · [事前登録](docs/V57_PROTOCOL.md) · [行の長さと訂正の根拠](docs/chain.html#short)
+
 ### v5.6　採用済みの文書対応を後続行で再検査
 
 `cross-language --recheck` で初回の対応を見直し、変更や撤回を記録する。独露363章の初回採用274組に自然誤答がなく、訂正力の判定は保留。人工的に交換した41組では27組を訂正、6組を保留に戻し、誤答8組が残った。実験機能で、既定の照合は変更しない。

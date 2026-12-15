@@ -5,7 +5,7 @@ from babel.experiments.chain_data import digest
 from babel.experiments.context_data import CACHE, CASES, FINAL, METHODS, cli, load, read, save
 
 
-def assess(events, method):
+def assess(events, method, baseline="v59"):
     counts = dict.fromkeys(("n", "correct", "wrong", "held", "new_correct", "lost", "local", "mismatch"), 0)
     for gold, rows in events:
         label = rows[method][0]
@@ -14,7 +14,7 @@ def assess(events, method):
         counts["local"] += label == "swap"
         counts["mismatch"] += label == "wrong"
         if gold[0] != "random":
-            prior = rows["v59"][:2] == gold[:2]
+            prior = rows[baseline][:2] == gold[:2]
             hit = rows[method][:2] == gold[:2]
             counts["correct"] += hit
             counts["wrong"] += not hit and label != "held"
@@ -26,18 +26,23 @@ def assess(events, method):
 def score(phase):
     locked = read(phase, "predictions")
     key = json.loads((CACHE / phase / "key.json").read_text())
-    if key["input"] != locked["input"] or key["input"] != digest(load(phase)):
+    report = compare(phase, locked, key, load(phase), METHODS)
+    save(phase, "report", report)
+
+
+def compare(phase, locked, key, inputs, methods):
+    if key["input"] != locked["input"] or key["input"] != digest(inputs):
         raise ValueError("input mismatch")
     gold = key["gold"]
-    if any(len(locked[m]) != len(gold) for m in METHODS):
+    if any(len(locked[m]) != len(gold) for m in methods):
         raise ValueError("incomplete predictions")
     report = {"key": digest(key), "predictions": digest(locked)}
     for case in (*CASES, "near"):
-        events = [(g, {m: locked[m][i] for m in METHODS}) for i, g in enumerate(gold)
+        events = [(g, {m: locked[m][i] for m in methods}) for i, g in enumerate(gold)
                   if (g[2] if case == "near" else g[0] == case)]
-        row = report[case] = {m: assess(events, m) for m in METHODS}
-        print(phase, case, len(events), [(row[m]["correct"], row[m]["wrong"], row[m]["local"]) for m in METHODS])
-    save(phase, "report", report)
+        row = report[case] = {m: assess(events, m, methods[0]) for m in methods}
+        print(phase, case, len(events), [(row[m]["correct"], row[m]["wrong"], row[m]["local"]) for m in methods])
+    return report
 
 
 def verdict(reports):

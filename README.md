@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v6.1　交換の反証を調べて保留に戻す
+
+`--context-pairs` に `--review-swaps` を加えると、交換候補の2行と周囲の行を分けて再検査する。新しい2言語対551章で交換位置の正解320件を維持し、行順を無作為化した対照の交換誤検出は13件から4件に減った。交換の回答率は77.3%から76.8%になった。
+
+[結果と再現手順](docs/CONFLICT_V61.md) · [事前登録](docs/V61_PROTOCOL.md) · [反証と判断履歴](docs/chain.html#conflict)
+
 ### v6.0　文脈を使って行の交換位置を診断する
 
 `cross-language --line-audit` に `--local-context` で文書内の反復、または `--context-pairs` で別資料の行対も加える。最終373章で交換位置の正解は v5.9 の171件から319件に増えた。語順なしでは321件。行順を無作為化した対照の誤検出が6件から12件に増えたため、追加診断は任意。文書対応や辞書は変更しない。

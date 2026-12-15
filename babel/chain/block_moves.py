@@ -33,10 +33,16 @@ def families():
     return {k: tuple(v) for k, v in groups.items()}
 
 
+def order_scores(words, errors):
+    return [[w - .10*e for w, e in zip(a, b, strict=True)] for a, b in zip(words, errors, strict=True)]
+
+
 def rank_orders(words, errors):
     """Rows are observed right positions. Columns are original left positions."""
-    scores = [[w - .10*e for w, e in zip(a, b, strict=True)] for a, b in zip(words, errors, strict=True)]
+    return _rank(words, errors, order_scores(words, errors))
 
+
+def _rank(words, errors, scores):
     def score(entry):
         return sum(scores[i][j] for i, j in enumerate(entry[0]))
 
@@ -61,12 +67,22 @@ def rank_orders(words, errors):
 
 
 def evidence(left, right, model, old):
+    return _inspect(left, right, model, old)[0]
+
+
+def inspect_order(left, right, model, old):
+    """Return the v6.3 decision and the very same 6-by-6 scores used to make it."""
+    trace, scores = _inspect(left, right, model, old)
+    return guarded(left, right, model, old, decide(old, trace)), scores
+
+
+def _inspect(left, right, model, old):
     if len(left) != 18 or len(right) != 18 or old["kind"] == "wrong" or old["reason"] == "missing_or_reused":
-        return None
+        return None, None
     usable, word = usable_rows(left, right, model)
     tail = range(12, 18)
     if not set(tail).issubset(usable):
-        return None
+        return None, None
     first = [i for i in usable if i < 12]
     margin = None
     if len(first) >= 6:
@@ -77,7 +93,8 @@ def evidence(left, right, model, old):
     offset = average([log(x[i]/y[i]) for i in range(12)])
     errors = [[abs(log(x[j]/y[i]) - offset) for j in tail] for i in tail]
     words = [[word(j, i) for j in tail] for i in tail]
-    return {**rank_orders(words, errors), "prefix_rows": len(first), "prefix_margin": margin}
+    scores = order_scores(words, errors)
+    return {**_rank(words, errors, scores), "prefix_rows": len(first), "prefix_margin": margin}, scores
 
 
 def decide(old, trace, *, unrestricted=True):

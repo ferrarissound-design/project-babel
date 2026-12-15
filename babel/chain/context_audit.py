@@ -210,11 +210,15 @@ def recovered_pair(left, right, model, *, ordered=True):
     return decision
 
 
-def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swaps=False, recover_swaps=False, block_moves=False):
+def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swaps=False, recover_swaps=False,
+                  block_moves=False, restore_order=False, check_edges=False):
     state = audit(initial, extra, matches)
     model = learn(parallel)
+    if restore_order or check_edges:
+        from .restoration import refine
+        block_moves = True
     if block_moves:
-        from .block_moves import decide, evidence, guarded
+        from .block_moves import inspect_order
     judge = recovered_pair if recover_swaps or block_moves else reviewed_pair if review_swaps else inspect_pair
     docs = []
     for old, new in zip(initial, extra, strict=True):
@@ -227,9 +231,13 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
             a, b = row["left"], row["right"]
             decision = judge(docs[0][a], docs[1][b], model, ordered=ordered)
             if block_moves:
-                primary = decide(decision, evidence(docs[0][a], docs[1][b], model, decision))
-                decision = guarded(docs[0][a], docs[1][b], model, decision, primary)
+                decision, scores = inspect_order(docs[0][a], docs[1][b], model, decision)
+                if restore_order or check_edges:
+                    decision = refine(decision, scores, restore=restore_order, check_edges=check_edges)
             state["diagnostics"][i] = {"left": a, "right": b, **decision}
     version = "6.3" if block_moves else "6.2" if recover_swaps else "6.1" if review_swaps else "6.0"
+    if restore_order or check_edges:
+        version = "6.4"
+        state.update(restore_order=restore_order, check_edges=check_edges)
     state.update(version=version, ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))
     return state

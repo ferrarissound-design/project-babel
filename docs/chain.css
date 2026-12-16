@@ -133,10 +133,10 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 :is(#restoreTrace,#confirmTrace) .gaps span{font-size:12px;padding:4px 0}
 @media(max-width:400px){:is(#restoreTrace,#confirmTrace) .gaps span{font-size:10px}}
 
-:is(#boundaryReport,#cutReport) .contextCards{margin-top:12px}
-:is(#boundaryTrace,#cutTrace) .cutBar{height:14px;display:flex;gap:3px;max-width:540px;margin:5px 0 12px}
-:is(#boundaryTrace,#cutTrace) .cutBar span{background:var(--accent);border-radius:3px 0 0 3px}
-:is(#boundaryTrace,#cutTrace) .cutBar span+span{background:var(--muted);border-radius:0 3px 3px 0}
-:is(#boundaryTrace,#cutTrace) .cutBar.expected span:first-child{background:var(--ok)}
-:is(#boundaryTrace,#cutTrace) .cutBar.miss span:first-child{background:var(--bad)}
-:is(#boundary,#cut) label{min-width:0;max-width:100%}:is(#boundary,#cut) select{min-width:0;width:100%}
+:is(#boundaryReport,#cutReport,#lexicalReport) .contextCards{margin-top:12px}
+:is(#boundaryTrace,#cutTrace,#lexicalTrace) .cutBar{height:14px;display:flex;gap:3px;max-width:540px;margin:5px 0 12px}
+:is(#boundaryTrace,#cutTrace,#lexicalTrace) .cutBar span{background:var(--accent);border-radius:3px 0 0 3px}
+:is(#boundaryTrace,#cutTrace,#lexicalTrace) .cutBar span+span{background:var(--muted);border-radius:0 3px 3px 0}
+:is(#boundaryTrace,#cutTrace,#lexicalTrace) .cutBar.expected span:first-child{background:var(--ok)}
+:is(#boundaryTrace,#cutTrace,#lexicalTrace) .cutBar.miss span:first-child{background:var(--bad)}
+:is(#boundary,#cut,#lexical) label{min-width:0;max-width:100%}:is(#boundary,#cut,#lexical) select{min-width:0;width:100%}

@@ -12,7 +12,11 @@ from babel.experiments.cut_score import METHODS, evaluate, offset, verdict
 def audit(phase):
     locked, report, inputs = read(phase, "predictions"), read(phase, "report"), load(phase)
     key = json.loads((CACHE / phase / "key.json").read_text())
-    if evaluate(locked, key, inputs) != report:
+    return build_study(locked, key, inputs, report, METHODS)
+
+
+def build_study(locked, key, inputs, report, methods):
+    if evaluate(locked, key, inputs, methods=methods) != report:
         raise ValueError("release mismatch")
     examples = []
     for i, ((case, pos, _), row) in enumerate(zip(key["gold"], locked["rows"], strict=True)):
@@ -22,7 +26,7 @@ def audit(phase):
                 "counts": [len(forms(line)) for line in inputs["pairs"][i][1][12:]]}
         if "cuts" in row:
             item["position"] = row["check"]["position"]
-            item["cuts"] = {m: offset(row, m) for m in METHODS}
+            item["cuts"] = {m: offset(row, m) for m in methods}
             item["veto"] = {m: r["candidate"] for m, r in row["cuts"].items() if r["cut"] != r["candidate"]}
         examples.append(item)
     return {"metrics": report, "examples": examples, "lines": locked["lines"]}

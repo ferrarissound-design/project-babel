@@ -51,7 +51,7 @@ def scales(left, right, i):
     return prefix, (prefix+local)/2
 
 
-def refine_cuts(left, right, primary, secondary, check, *, style, modes=MODES):
+def refine_cuts(left, right, primary, secondary, check, *, style, modes=MODES, lexical_models=None):
     if not check or not check["supported"]:
         return {}
     i, old = check["position"], check["cut"]
@@ -78,9 +78,19 @@ def refine_cuts(left, right, primary, secondary, check, *, style, modes=MODES):
         choices.append((item, margin, bonus, delta))
     reviews = {}
     for mode in modes:
+        adjustments = {}
+        if lexical_models and mode in lexical_models:
+            from .lexical_cut import adjustment
+            for candidate, *_ in choices:
+                k = candidate["cut"]
+                adjustments[k] = adjustment(lexical_models[mode], y, k, mode)
+
         def rank(entry):
             item, _, bonus, delta = entry
-            value = item["gain"] + (bonus if mode != "local" else 0.) + (delta if mode != "style" else 0.)
+            if adjustments:
+                value = item["gain"] + adjustments[item["cut"]][0]
+            else:
+                value = item["gain"] + (bonus if mode != "local" else 0.) + (delta if mode != "style" else 0.)
             return round(value, 6), item["cut"] == old, -item["cut"]
 
         item, margin, bonus, delta = max(choices, key=rank)
@@ -89,6 +99,10 @@ def refine_cuts(left, right, primary, secondary, check, *, style, modes=MODES):
         reviews[mode] = {"candidate": k, "cut": k if support >= .005 else old, "second_gain": support,
                          "style_bonus": round(bonus, 6), "local_delta": round(delta, 6), "order_margin": margin,
                          "lexical_gain": item["lexical_gain"], "length_gain": item["length_gain"], "gain": item["gain"]}
+        if adjustments:
+            review = reviews[mode]
+            del review["style_bonus"], review["local_delta"]
+            review.update(evidence=adjustments[k][1], prior_evidence=adjustments[old][1])
     return reviews
 
 

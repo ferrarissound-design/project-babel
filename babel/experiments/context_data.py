@@ -53,7 +53,7 @@ def prepare(phase):
 
 
 def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=None, second_books=(),
-                  eligible=None):
+                  eligible=None, normalize_line=None):
     dev = phase == "dev"
     if dev:
         meta = json.loads((RESULTS / "latin-meta.json").read_text())
@@ -66,6 +66,13 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=
     if len(set(books)) != len(books):
         raise ValueError("overlapping books")
     left, right = [collect(e, books, dev) for e in editions]
+    if normalize_line:
+        for side in (left, right):
+            for chapter in side.values():
+                for n, line in chapter.items():
+                    chapter[n] = normalize_line(line)
+                    if not chapter[n]:
+                        raise ValueError("empty normalized line")
     keys = sorted(left.keys() & right.keys(), key=lambda k: (books.index(k[0]), k[1]))
     train, secondary, pairs = [], [], []
     for key in keys:

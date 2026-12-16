@@ -37,7 +37,7 @@ def metrics(events, mode):
     return stats
 
 
-def evaluate(locked, key, inputs):
+def evaluate(locked, key, inputs, *, methods=METHODS):
     if locked["input"] != key["input"] or digest(inputs) != key["input"]:
         raise ValueError("input mismatch")
     if len(locked["rows"]) != len(inputs["pairs"]):
@@ -48,30 +48,36 @@ def evaluate(locked, key, inputs):
         rows = [e for e in events if e[0] == c]
         if not rows or len(rows)*len(CASES) != len(events):
             raise ValueError("incomplete condition")
-        report[c] = {mode: metrics(rows, mode) for mode in METHODS}
+        report[c] = {mode: metrics(rows, mode) for mode in methods}
     return report
 
 
 def verdict(reports):
-    def totals(mode, phases=FINAL):
-        return {k: sum(reports[p][case][mode][k] for p in phases for case in SHIFTS)
-                for k in reports[FINAL[0]][SHIFTS[0]][mode]}
+    return compare(reports, FINAL, METHODS, MODES, "v66")
 
-    summary = {mode: totals(mode) for mode in METHODS}
-    old = summary["v66"]
+
+def compare(reports, final, methods, modes, baseline, *, control=None):
+    def totals(mode, phases=final):
+        return {k: sum(reports[p][case][mode][k] for p in phases for case in SHIFTS)
+                for k in reports[final[0]][SHIFTS[0]][mode]}
+
+    summary = {mode: totals(mode) for mode in methods}
+    old = summary[baseline]
     tests = {}
-    for mode in MODES:
+    for mode in modes:
         new = summary[mode]
         tests[mode] = {
             "three_points": 100*(new["exact"]-old["exact"]) >= 3*old["n"] > 0,
-            "both_pairs": all(totals(mode, [p])["exact"] > totals("v66", [p])["exact"] for p in FINAL),
+            "both_pairs": all(totals(mode, [p])["exact"] > totals(baseline, [p])["exact"] for p in final),
             "near": new["near"] >= old["near"],
-            "fixed": all(reports[p][c][mode][k] == reports[p][c]["v66"][k]
-                         for p in FINAL for c in SHIFTS for k in ("answered", "correct")),
-            "controls": all(reports[p][c][mode]["answered"] == reports[p][c]["v66"]["answered"]
-                            for p in FINAL for c in CONTROLS),
+            "fixed": all(reports[p][c][mode][k] == reports[p][c][baseline][k]
+                         for p in final for c in SHIFTS for k in ("answered", "correct")),
+            "controls": all(reports[p][c][mode]["answered"] == reports[p][c][baseline]["answered"]
+                            for p in final for c in CONTROLS),
         }
-    passed = [mode for mode in MODES if all(tests[mode].values())]
+        if control:
+            tests[mode]["shuffled"] = new["exact"] > summary[control]["exact"]
+    passed = [mode for mode in modes if all(tests[mode].values())]
     return {"totals": summary, "tests": tests, "selected": max(passed, key=lambda m: summary[m]["exact"], default=None)}
 
 

@@ -22,16 +22,9 @@
     function pair(i,answer,gold){
       const a=e.counts[i-12], b=e.counts[i-11];
       add(box,"strong","右側の "+(i+1)+"・"+(i+2)+" 行目");
-      function bar(label,n,style){
-        add(box,"div",label+"　"+n+" ＋ "+(a+b-n)+" 語形");
-        const el=add(box,"div",null,"cutBar "+style);
-        el.setAttribute("aria-hidden","true");
-        add(el,"span").style.flex=n;
-        add(el,"span").style.flex=a+b-n;
-      }
-      bar("観測",a,"");
-      if(answer)bar(c.supported?"推定":"Aの候補（保留）",c.cut,c.supported&&gold!==c.cut?"miss":"");
-      if(gold!=null)bar("正解",gold,"expected");
+      cutBar(box,a+b,"観測",a,"");
+      if(answer)cutBar(box,a+b,c.supported?"推定":"Aの候補（保留）",c.cut,c.supported&&gold!==c.cut?"miss":"");
+      if(gold!=null)cutBar(box,a+b,"正解",gold,"expected");
     }
     if(c)pair(c.position,true,e.gold?.[0]===c.position?e.gold[1]:null);
     if(e.gold&&e.gold[0]!==c?.position)pair(e.gold[0],false,e.gold[1]);

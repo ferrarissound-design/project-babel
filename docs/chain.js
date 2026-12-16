@@ -7,6 +7,13 @@ function add(parent,tag,text,cls) {
   parent.append(el);
   return el;
 }
+function cutBar(box,total,label,n,style){
+  add(box,"div",label+"　"+n+" ＋ "+(total-n)+" 語形");
+  const el=add(box,"div",null,"cutBar "+style);
+  el.setAttribute("aria-hidden","true");
+  add(el,"span").style.flex=n;
+  add(el,"span").style.flex=total-n;
+}
 function placementLine(box,label,values,expected,cls=""){
   add(box,"div",label,"muted");
   const grid=add(box,"div",null,"blockOrder "+cls);

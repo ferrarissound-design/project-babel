@@ -43,6 +43,7 @@ def main(argv=None):
     lengths_cmd.add_argument("--confirm-pairs", help="--restore-order を含め、別資料の対応行 JSON で検出済みの乱れだけ再検査（実験）")
     lengths_cmd.add_argument("--check-boundaries", choices=("all", "moves"),
                              help="--confirm-pairs と併用し、行の区切りを全候補または行移動案だけで検証")
+    lengths_cmd.add_argument("--refine-cuts", action="store_true", help="--check-boundaries の切れ目を資料Aの表記から再推定")
     lengths_cmd.add_argument("--prior-links", help="--withdraw または --line-audit の初回対応 JSON")
     lengths_cmd.add_argument("--out", required=True)
     align_cmd = sub.add_parser("realign", help="共通の記号列から写しと原資料の対応候補を検査")
@@ -207,6 +208,8 @@ def main(argv=None):
             if a.cmd == "cross-language":
                 if (a.context_pairs or a.local_context) and not a.line_audit:
                     ap.error("文脈の指定には --line-audit が必要です")
+                if a.refine_cuts and not a.check_boundaries:
+                    ap.error("--refine-cuts には --check-boundaries が必要です")
                 if a.check_boundaries and not a.confirm_pairs:
                     ap.error("--check-boundaries には --confirm-pairs が必要です")
                 if a.confirm_pairs and not a.context_pairs:
@@ -255,7 +258,7 @@ def main(argv=None):
                         res = context_audit(initial, followup, prior, data["parallel"], ordered=not a.ignore_order,
                                             review_swaps=a.review_swaps, recover_swaps=a.recover_swaps, block_moves=a.block_moves,
                                             restore_order=a.restore_order, confirm_pairs=second["parallel"] if a.confirm_pairs else None,
-                                            check_boundaries=a.check_boundaries)
+                                            check_boundaries=a.check_boundaries, refine_cuts=a.refine_cuts)
                     elif a.line_audit:
                         res = audit(initial, followup, prior)
                     else:

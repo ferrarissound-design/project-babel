@@ -219,13 +219,19 @@ def recovered_pair(left, right, model, *, ordered=True):
 
 
 def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swaps=False, recover_swaps=False,
-                  block_moves=False, restore_order=False, confirm_pairs=None, check_boundaries=None):
+                  block_moves=False, restore_order=False, confirm_pairs=None, check_boundaries=None,
+                  refine_cuts=False):
+    if refine_cuts and not check_boundaries:
+        raise ValueError("cut refinement requires boundary checks")
     if check_boundaries is not None:
         if confirm_pairs is None or check_boundaries not in ("all", "moves"):
             raise ValueError("boundary checks require a second source and scope all or moves")
         from .boundary import apply_boundary, inspect_boundary
     state = audit(initial, extra, matches)
     model = learn(parallel)
+    if refine_cuts:
+        from .cut import apply_style, learn_cues
+        style = learn_cues(parallel)
     if confirm_pairs is not None:
         from .confirmation import confirm, separate
         secondary = learn(separate(parallel, confirm_pairs))
@@ -257,6 +263,8 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
                 if check_boundaries == "all" or (check_boundaries == "moves" and base["kind"] in ("swap", "block", "disorder")):
                     check = inspect_boundary(docs[0][a], docs[1][b], model, secondary, base, scores)
                     decision = apply_boundary(decision, check)
+                    if refine_cuts:
+                        decision = apply_style(docs[0][a], docs[1][b], model, secondary, decision, style)
             state["diagnostics"][i] = {"left": a, "right": b, **decision}
     version = "6.3" if block_moves else "6.2" if recover_swaps else "6.1" if review_swaps else "6.0"
     if restore_order:
@@ -268,5 +276,8 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
     if check_boundaries is not None:
         version = "6.6"
         state["boundary_scope"] = check_boundaries
+    if refine_cuts:
+        version = "6.7"
+        state["refine_cuts"] = "style"
     state.update(version=version, ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))
     return state

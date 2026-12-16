@@ -27,13 +27,16 @@ def eligible(rows):
     return [i for i in range(12, 17) if min(sizes[i:i+2]) >= 5]
 
 
-def change(case, y, rng):
+def change(case, y, rng, *, fractions=None):
     if case not in SHIFTS:
         return restore_data.change(case, y, rng)
     i = rng.choice(eligible(y))
     a, b = (normalize("NFC", v) for v in y[i:i+2])
     original = len(forms(a))
-    cut = original - (3*original)//5 if case == "early" else original + (3*len(forms(b)))//5
+    fraction = rng.choice(fractions) if fractions else 6
+    donor = original if case == "early" else len(forms(b))
+    count = max(3, fraction*donor//10)
+    cut = original - count if case == "early" else original + count
     joined = a + " " + b
     start = list(re.finditer(r"[^\W\d_]+", joined))[cut].start()
     pair = [joined[:start].rstrip(), joined[start:]]

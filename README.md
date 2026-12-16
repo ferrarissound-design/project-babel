@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v6.7　行の切れ目を再推定する
+
+参照資料で学んだ表記を使い、切れ目の完全一致が同じ696例で186件から469件に増えた。記号と数字を除き小文字に統一すると186件に戻る。表記が残る資料で `--check-boundaries all --refine-cuts` を指定すると、以前の候補と変更理由を確認できる。
+
+[結果と使い方](docs/CUT_V67.md) · [事前登録](docs/V67_PROTOCOL.md) · [切れ目の比較](docs/chain.html#cut)
+
 ### v6.6　行の区切りと並べ替えを比較する
 
 境界をずらした700例で、不要な行移動の提案28件中26件を取り消した。対象の行と修正方向は594例で正解し、切れ目まで一致したのは207例。`--check-boundaries all` または `moves` で候補と以前の診断を確認できる。本文は自動修正しない。

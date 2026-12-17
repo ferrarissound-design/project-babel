@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v6.8　句読点のない資料で行の切れ目を再推定する
+
+語間の空白だけを残した696例で、行内の隣接語を使うと完全一致が202件から230件に増えた。行頭・行末の頻度も併用すると334件に増えたが、±2語形以内が減ったため採用を見送った。任意指定の `--check-boundaries all --pair-cuts` で新旧の候補と出現回数を確認できる。
+
+[結果と使い方](docs/LEXICAL_V68.md) · [事前登録](docs/V68_PROTOCOL.md) · [語の反復と改行](docs/chain.html#lexical)
+
 ### v6.7　行の切れ目を再推定する
 
 参照資料で学んだ表記を使い、切れ目の完全一致が同じ696例で186件から469件に増えた。記号と数字を除き小文字に統一すると186件に戻る。表記が残る資料で `--check-boundaries all --refine-cuts` を指定すると、以前の候補と変更理由を確認できる。

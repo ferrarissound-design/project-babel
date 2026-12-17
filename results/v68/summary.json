@@ -1,0 +1,97 @@
+{
+  "selected": "pair",
+  "tests": {
+    "edge": {
+      "both_pairs": true,
+      "controls": true,
+      "fixed": true,
+      "near": false,
+      "shuffled": true,
+      "three_points": true
+    },
+    "joint": {
+      "both_pairs": true,
+      "controls": true,
+      "fixed": true,
+      "near": false,
+      "shuffled": true,
+      "three_points": true
+    },
+    "pair": {
+      "both_pairs": true,
+      "controls": true,
+      "fixed": true,
+      "near": true,
+      "shuffled": true,
+      "three_points": true
+    }
+  },
+  "totals": {
+    "edge": {
+      "answered": 541,
+      "changed": 345,
+      "correct": 535,
+      "exact": 329,
+      "lost": 51,
+      "n": 696,
+      "near": 417,
+      "veto": 5,
+      "won": 178
+    },
+    "joint": {
+      "answered": 541,
+      "changed": 348,
+      "correct": 535,
+      "exact": 334,
+      "lost": 49,
+      "n": 696,
+      "near": 418,
+      "veto": 5,
+      "won": 181
+    },
+    "pair": {
+      "answered": 541,
+      "changed": 119,
+      "correct": 535,
+      "exact": 230,
+      "lost": 9,
+      "n": 696,
+      "near": 431,
+      "veto": 2,
+      "won": 37
+    },
+    "shuffled": {
+      "answered": 541,
+      "changed": 346,
+      "correct": 535,
+      "exact": 153,
+      "lost": 111,
+      "n": 696,
+      "near": 418,
+      "veto": 3,
+      "won": 62
+    },
+    "style": {
+      "answered": 541,
+      "changed": 0,
+      "correct": 535,
+      "exact": 202,
+      "lost": 0,
+      "n": 696,
+      "near": 425,
+      "veto": 0,
+      "won": 0
+    },
+    "v66": {
+      "answered": 541,
+      "changed": 0,
+      "correct": 535,
+      "exact": 202,
+      "lost": 0,
+      "n": 696,
+      "near": 425,
+      "veto": 0,
+      "won": 0
+    }
+  }
+}

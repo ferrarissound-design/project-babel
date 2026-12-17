@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#lexical">語の反復と改行 ↓</a>
 <a href="#cut">切れ目の比較 ↓</a>
 <a href="#boundary">行の区切り ↓</a>
 <a href="#confirm">別資料で再検証 ↓</a>
@@ -71,6 +72,26 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="lexical">
+<p class="eyebrow">v6.8　 /　 語の反復と改行</p>
+<h2>句読点がなくても行の切れ目は分かるか</h2>
+<p>すべての行から記号と数字を除き、小文字に統一しました。語の間の空白は残しています。行頭や行末によく出る語と、行内で隣り合いやすい語の組から、切れ目を再検討します。</p>
+<div class="note" id="lexicalSummary"></div>
+<div class="tools">
+<label>資料<select id="lexicalPhase"><option value="sl-de">最終 · スロベニア語 / ドイツ語</option><option value="ceb-fr">最終 · セブアノ語 / フランス語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+</div>
+<div id="lexicalReport" aria-live="polite"></div>
+<div class="card">
+<div class="tools">
+<label>比較対象<select id="lexicalMode"><option value="joint">行頭・行末と隣接語</option><option value="edge">行頭・行末のみ</option><option value="pair">隣接語のみ</option><option value="shuffled">参照語順を無作為化</option></select></label>
+<label>結果<select id="lexicalFilter"></select></label>
+<label>試験例<select id="lexicalPair"></select></label>
+</div>
+<div id="lexicalTrace" aria-live="polite"></div>
+</div>
+<p class="muted">同一の章を2方向に加工しています。無作為化では、参照行の中で語を並べ替えて頻度を数え直しました。別資料Bが新しい切れ目を支持しない場合は旧候補を維持します。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/LEXICAL_V68.md">評価結果と限界を読む →</a>
+</section>
 <section id="cut">
 <p class="eyebrow">v6.7　 /　 切れ目の比較</p>
 <h2>何語目の後で行を区切るか</h2>

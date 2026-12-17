@@ -1,0 +1,2351 @@
+{
+  "name": "seed-0",
+  "revision": "7eced3cd60976d1d555a41b4d866afd30e9785ef",
+  "python": "3.13.18",
+  "start_unix": 1797496193.0093343,
+  "elapsed_s": 23.089772486999976,
+  "cpu_s": 23.068578943000002,
+  "cpu_pct": 99.90821241737264,
+  "peak_rss_mib": 35.703125,
+  "results": [
+    {
+      "experiment": "E1_main",
+      "label": "levelA",
+      "level": "A",
+      "config": "engine",
+      "family": "KES",
+      "seed": 0,
+      "ok": true,
+      "metrics": {
+        "seg_f1": 0.8766,
+        "seg_precision": 0.9879,
+        "seg_recall": 0.7879,
+        "affix_f1": 0.7714,
+        "pos_accuracy": 0.8665,
+        "variant_f1": 1.0,
+        "verb_position_correct": 1.0,
+        "affix_position_correct": 1.0,
+        "numeral_base_correct": 1.0,
+        "num_noun_correct": 1.0,
+        "so_order_accuracy_when_answered": 1.0,
+        "so_order_answered": 1.0,
+        "adj_noun_accuracy_when_answered": null,
+        "adj_noun_answered": 0.0,
+        "structure_wrong": 0.0,
+        "numeral_accuracy": 0.95,
+        "numeral_wrong_rate": 0.0,
+        "lexicon_precision": 0.8125,
+        "lexicon_claimed": 32.0,
+        "lexicon_correct": 26.0,
+        "lexicon_wrong": 6.0,
+        "lexicon_coverage": 0.1988,
+        "abstain_without_evidence": 0.9759,
+        "gloss_correct": 0.3137,
+        "gloss_wrong": 0.0154,
+        "gloss_abstain": 0.6709,
+        "gloss_numeral_correct": 0.9853,
+        "feature_jaccard": 0.3598,
+        "gloss_train_correct": 0.371,
+        "gloss_train_wrong": 0.02,
+        "relatedness_p1": 0.5957,
+        "relatedness_chance": 0.069,
+        "overclaims": 0.0,
+        "oov_claimed": 0.0
+      },
+      "calibration": [
+        [
+          0.963,
+          1,
+          "structure"
+        ],
+        [
+          0.5,
+          1,
+          "structure"
+        ],
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.98,
+          1,
+          "structure"
+        ],
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.691,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.557,
+          0,
+          "lexicon"
+        ],
+        [
+          0.851,
+          1,
+          "lexicon"
+        ],
+        [
+          0.525,
+          1,
+          "lexicon"
+        ],
+        [
+          0.532,
+          1,
+          "lexicon"
+        ],
+        [
+          0.817,
+          1,
+          "lexicon"
+        ],
+        [
+          0.613,
+          1,
+          "lexicon"
+        ],
+        [
+          0.821,
+          1,
+          "lexicon"
+        ],
+        [
+          0.65,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.586,
+          1,
+          "lexicon"
+        ],
+        [
+          0.615,
+          1,
+          "lexicon"
+        ],
+        [
+          0.618,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          0,
+          "lexicon"
+        ],
+        [
+          0.582,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.587,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.507,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.693,
+          1,
+          "lexicon"
+        ],
+        [
+          0.642,
+          1,
+          "lexicon"
+        ],
+        [
+          0.544,
+          0,
+          "lexicon"
+        ],
+        [
+          0.588,
+          0,
+          "lexicon"
+        ],
+        [
+          0.588,
+          0,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.5,
+          0,
+          "lexicon"
+        ],
+        [
+          0.713,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ]
+      ],
+      "errors": [
+        {
+          "stem": "riloh",
+          "predicted": "hear",
+          "gold": "carry",
+          "confidence": 0.588,
+          "cause": "証拠が1例のみ"
+        },
+        {
+          "stem": "yefe",
+          "predicted": "carry",
+          "gold": "hear",
+          "confidence": 0.588,
+          "cause": "証拠が1例のみ"
+        },
+        {
+          "stem": "yenodif",
+          "predicted": "rule",
+          "gold": "P19",
+          "confidence": 0.588,
+          "cause": "証拠が1例のみ"
+        },
+        {
+          "stem": "dihunimi",
+          "predicted": "conquer",
+          "gold": "sea",
+          "confidence": 0.557,
+          "cause": "証拠が1例のみ"
+        }
+      ],
+      "digest": "1b4c52447212c413",
+      "seconds": 2.492,
+      "sentences": 1051
+    },
+    {
+      "experiment": "E1_main",
+      "label": "levelA",
+      "level": "A",
+      "config": "engine",
+      "family": "UMB",
+      "seed": 0,
+      "ok": true,
+      "metrics": {
+        "seg_f1": 0.8541,
+        "seg_precision": 0.8897,
+        "seg_recall": 0.8212,
+        "affix_f1": 0.5854,
+        "pos_accuracy": 0.9483,
+        "variant_f1": 0.9031,
+        "verb_position_correct": 1.0,
+        "affix_position_correct": 1.0,
+        "numeral_base_correct": 1.0,
+        "num_noun_correct": 1.0,
+        "so_order_accuracy_when_answered": 1.0,
+        "so_order_answered": 1.0,
+        "adj_noun_accuracy_when_answered": null,
+        "adj_noun_answered": 0.0,
+        "structure_wrong": 0.0,
+        "numeral_accuracy": 1.0,
+        "numeral_wrong_rate": 0.0,
+        "lexicon_precision": 0.9143,
+        "lexicon_claimed": 35.0,
+        "lexicon_correct": 32.0,
+        "lexicon_wrong": 3.0,
+        "lexicon_coverage": 0.2121,
+        "abstain_without_evidence": 1.0,
+        "gloss_correct": 0.4278,
+        "gloss_wrong": 0.0221,
+        "gloss_abstain": 0.5501,
+        "gloss_numeral_correct": 0.9933,
+        "feature_jaccard": 0.5284,
+        "gloss_train_correct": 0.4292,
+        "gloss_train_wrong": 0.0254,
+        "relatedness_p1": 0.5385,
+        "relatedness_chance": 0.0726,
+        "overclaims": 0.0,
+        "oov_claimed": 0.0
+      },
+      "calibration": [
+        [
+          0.889,
+          1,
+          "structure"
+        ],
+        [
+          0.333,
+          1,
+          "structure"
+        ],
+        [
+          0.963,
+          1,
+          "structure"
+        ],
+        [
+          0.98,
+          1,
+          "structure"
+        ],
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.811,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.655,
+          1,
+          "lexicon"
+        ],
+        [
+          0.554,
+          1,
+          "lexicon"
+        ],
+        [
+          0.741,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          0,
+          "lexicon"
+        ],
+        [
+          0.789,
+          1,
+          "lexicon"
+        ],
+        [
+          0.562,
+          1,
+          "lexicon"
+        ],
+        [
+          0.584,
+          0,
+          "lexicon"
+        ],
+        [
+          0.587,
+          1,
+          "lexicon"
+        ],
+        [
+          0.753,
+          1,
+          "lexicon"
+        ],
+        [
+          0.576,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.504,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.609,
+          1,
+          "lexicon"
+        ],
+        [
+          0.618,
+          1,
+          "lexicon"
+        ],
+        [
+          0.58,
+          1,
+          "lexicon"
+        ],
+        [
+          0.571,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.68,
+          1,
+          "lexicon"
+        ],
+        [
+          0.582,
+          1,
+          "lexicon"
+        ],
+        [
+          0.713,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.567,
+          1,
+          "lexicon"
+        ],
+        [
+          0.713,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.545,
+          0,
+          "lexicon"
+        ],
+        [
+          0.61,
+          1,
+          "lexicon"
+        ],
+        [
+          0.734,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.811,
+          1,
+          "lexicon"
+        ],
+        [
+          0.793,
+          1,
+          "lexicon"
+        ]
+      ],
+      "errors": [
+        {
+          "stem": "ituu",
+          "predicted": "steal",
+          "gold": "ox",
+          "confidence": 0.588,
+          "cause": "同音異義語・多義語"
+        },
+        {
+          "stem": "kiwikafaaliimi",
+          "predicted": "P05",
+          "gold": "war+ship",
+          "confidence": 0.584,
+          "cause": "証拠が1例のみ"
+        },
+        {
+          "stem": "tuwa",
+          "predicted": "place@S4",
+          "gold": "P11",
+          "confidence": 0.545,
+          "cause": "地名と地元人名の混同（出土地の偏り）"
+        }
+      ],
+      "digest": "e91cec0a4d627a30",
+      "seconds": 4.709,
+      "sentences": 1011
+    },
+    {
+      "experiment": "E1_main",
+      "label": "levelA",
+      "level": "A",
+      "config": "engine",
+      "family": "SOT",
+      "seed": 0,
+      "ok": true,
+      "metrics": {
+        "seg_f1": 0.9634,
+        "seg_precision": 1.0,
+        "seg_recall": 0.9294,
+        "affix_f1": 0.8929,
+        "pos_accuracy": 0.9367,
+        "variant_f1": 0.9602,
+        "verb_position_correct": 1.0,
+        "affix_position_correct": 1.0,
+        "numeral_base_correct": 1.0,
+        "num_noun_correct": 1.0,
+        "so_order_accuracy_when_answered": null,
+        "so_order_answered": 0.0,
+        "adj_noun_accuracy_when_answered": null,
+        "adj_noun_answered": 0.0,
+        "structure_wrong": 0.0,
+        "numeral_accuracy": 0.9583,
+        "numeral_wrong_rate": 0.0,
+        "lexicon_precision": 0.7742,
+        "lexicon_claimed": 31.0,
+        "lexicon_correct": 24.0,
+        "lexicon_wrong": 7.0,
+        "lexicon_coverage": 0.2153,
+        "abstain_without_evidence": 0.9714,
+        "gloss_correct": 0.3082,
+        "gloss_wrong": 0.0444,
+        "gloss_abstain": 0.6474,
+        "gloss_numeral_correct": 1.0,
+        "feature_jaccard": 0.0725,
+        "gloss_train_correct": 0.3698,
+        "gloss_train_wrong": 0.042,
+        "relatedness_p1": 0.6127,
+        "relatedness_chance": 0.0661,
+        "overclaims": 0.0,
+        "oov_claimed": 0.0
+      },
+      "calibration": [
+        [
+          0.814,
+          1,
+          "structure"
+        ],
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.98,
+          1,
+          "structure"
+        ],
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.61,
+          1,
+          "lexicon"
+        ],
+        [
+          0.614,
+          1,
+          "lexicon"
+        ],
+        [
+          0.704,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          0,
+          "lexicon"
+        ],
+        [
+          0.687,
+          1,
+          "lexicon"
+        ],
+        [
+          0.584,
+          1,
+          "lexicon"
+        ],
+        [
+          0.741,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.772,
+          1,
+          "lexicon"
+        ],
+        [
+          0.509,
+          1,
+          "lexicon"
+        ],
+        [
+          0.552,
+          0,
+          "lexicon"
+        ],
+        [
+          0.587,
+          1,
+          "lexicon"
+        ],
+        [
+          0.634,
+          1,
+          "lexicon"
+        ],
+        [
+          0.553,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.559,
+          1,
+          "lexicon"
+        ],
+        [
+          0.569,
+          0,
+          "lexicon"
+        ],
+        [
+          0.719,
+          1,
+          "lexicon"
+        ],
+        [
+          0.588,
+          1,
+          "lexicon"
+        ],
+        [
+          0.741,
+          1,
+          "lexicon"
+        ],
+        [
+          0.741,
+          1,
+          "lexicon"
+        ],
+        [
+          0.702,
+          1,
+          "lexicon"
+        ],
+        [
+          0.524,
+          0,
+          "lexicon"
+        ],
+        [
+          0.71,
+          1,
+          "lexicon"
+        ],
+        [
+          0.531,
+          0,
+          "lexicon"
+        ],
+        [
+          0.6,
+          0,
+          "lexicon"
+        ],
+        [
+          0.571,
+          0,
+          "lexicon"
+        ],
+        [
+          0.548,
+          1,
+          "lexicon"
+        ],
+        [
+          0.877,
+          1,
+          "lexicon"
+        ],
+        [
+          0.576,
+          1,
+          "lexicon"
+        ]
+      ],
+      "errors": [
+        {
+          "stem": "thuruvothac",
+          "predicted": "place@S2",
+          "gold": "water+road",
+          "confidence": 0.6,
+          "cause": "地名と地元人名の混同（出土地の偏り）"
+        },
+        {
+          "stem": "gel",
+          "predicted": "harvest",
+          "gold": "if",
+          "confidence": 0.588,
+          "cause": "証拠が1例のみ"
+        },
+        {
+          "stem": "thuvaec",
+          "predicted": "place@S3",
+          "gold": "P09",
+          "confidence": 0.571,
+          "cause": "地名と地元人名の混同（出土地の偏り）"
+        },
+        {
+          "stem": "phaem",
+          "predicted": "if",
+          "gold": "wood",
+          "confidence": 0.569,
+          "cause": "証拠が1例のみ"
+        }
+      ],
+      "digest": "2b80f9991fa081e2",
+      "seconds": 2.203,
+      "sentences": 982
+    },
+    {
+      "experiment": "E1_main",
+      "label": "levelB",
+      "level": "B",
+      "config": "engine",
+      "family": "KES",
+      "seed": 0,
+      "ok": true,
+      "metrics": {
+        "seg_f1": 0.8766,
+        "seg_precision": 0.9879,
+        "seg_recall": 0.7879,
+        "affix_f1": 0.7714,
+        "pos_accuracy": 0.8619,
+        "variant_f1": 1.0,
+        "verb_position_correct": 0.0,
+        "affix_position_correct": 1.0,
+        "numeral_base_correct": 1.0,
+        "num_noun_correct": 1.0,
+        "so_order_accuracy_when_answered": null,
+        "so_order_answered": 0.0,
+        "adj_noun_accuracy_when_answered": null,
+        "adj_noun_answered": 0.0,
+        "structure_wrong": 0.0,
+        "numeral_accuracy": 1.0,
+        "numeral_wrong_rate": 0.0,
+        "lexicon_precision": 1.0,
+        "lexicon_claimed": 1.0,
+        "lexicon_correct": 1.0,
+        "lexicon_wrong": 0.0,
+        "lexicon_coverage": 0.0062,
+        "abstain_without_evidence": 0.9938,
+        "gloss_correct": 0.1176,
+        "gloss_wrong": 0.0,
+        "gloss_abstain": 0.8824,
+        "gloss_numeral_correct": 1.0,
+        "feature_jaccard": 0.0,
+        "gloss_train_correct": 0.1206,
+        "gloss_train_wrong": 0.0,
+        "relatedness_p1": 0.5957,
+        "relatedness_chance": 0.069,
+        "overclaims": 0.0,
+        "oov_claimed": 0.0
+      },
+      "calibration": [
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.98,
+          1,
+          "structure"
+        ],
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.514,
+          1,
+          "lexicon"
+        ]
+      ],
+      "errors": [],
+      "digest": "069dcfb4fc9bbab9",
+      "seconds": 1.601,
+      "sentences": 1051
+    },
+    {
+      "experiment": "E1_main",
+      "label": "levelB",
+      "level": "B",
+      "config": "engine",
+      "family": "UMB",
+      "seed": 0,
+      "ok": true,
+      "metrics": {
+        "seg_f1": 0.8541,
+        "seg_precision": 0.8897,
+        "seg_recall": 0.8212,
+        "affix_f1": 0.5854,
+        "pos_accuracy": 0.9466,
+        "variant_f1": 0.9031,
+        "verb_position_correct": 0.0,
+        "affix_position_correct": 1.0,
+        "numeral_base_correct": 1.0,
+        "num_noun_correct": 1.0,
+        "so_order_accuracy_when_answered": null,
+        "so_order_answered": 0.0,
+        "adj_noun_accuracy_when_answered": null,
+        "adj_noun_answered": 0.0,
+        "structure_wrong": 0.0,
+        "numeral_accuracy": 1.0,
+        "numeral_wrong_rate": 0.0,
+        "lexicon_precision": 1.0,
+        "lexicon_claimed": 1.0,
+        "lexicon_correct": 1.0,
+        "lexicon_wrong": 0.0,
+        "lexicon_coverage": 0.0061,
+        "abstain_without_evidence": 0.9939,
+        "gloss_correct": 0.1352,
+        "gloss_wrong": 0.0,
+        "gloss_abstain": 0.8648,
+        "gloss_numeral_correct": 0.9933,
+        "feature_jaccard": 0.0,
+        "gloss_train_correct": 0.1433,
+        "gloss_train_wrong": 0.0075,
+        "relatedness_p1": 0.5385,
+        "relatedness_chance": 0.0726,
+        "overclaims": 0.0,
+        "oov_claimed": 0.0
+      },
+      "calibration": [
+        [
+          0.963,
+          1,
+          "structure"
+        ],
+        [
+          0.98,
+          1,
+          "structure"
+        ],
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.527,
+          1,
+          "lexicon"
+        ]
+      ],
+      "errors": [],
+      "digest": "641ff988961fbeff",
+      "seconds": 3.741,
+      "sentences": 1011
+    },
+    {
+      "experiment": "E1_main",
+      "label": "levelB",
+      "level": "B",
+      "config": "engine",
+      "family": "SOT",
+      "seed": 0,
+      "ok": true,
+      "metrics": {
+        "seg_f1": 0.9634,
+        "seg_precision": 1.0,
+        "seg_recall": 0.9294,
+        "affix_f1": 0.8929,
+        "pos_accuracy": 0.9609,
+        "variant_f1": 0.9602,
+        "verb_position_correct": 0.0,
+        "affix_position_correct": 1.0,
+        "numeral_base_correct": 1.0,
+        "num_noun_correct": 1.0,
+        "so_order_accuracy_when_answered": null,
+        "so_order_answered": 0.0,
+        "adj_noun_accuracy_when_answered": null,
+        "adj_noun_answered": 0.0,
+        "structure_wrong": 0.0,
+        "numeral_accuracy": 0.9583,
+        "numeral_wrong_rate": 0.0,
+        "lexicon_precision": 1.0,
+        "lexicon_claimed": 4.0,
+        "lexicon_correct": 4.0,
+        "lexicon_wrong": 0.0,
+        "lexicon_coverage": 0.028,
+        "abstain_without_evidence": 0.972,
+        "gloss_correct": 0.1507,
+        "gloss_wrong": 0.0,
+        "gloss_abstain": 0.8493,
+        "gloss_numeral_correct": 1.0,
+        "feature_jaccard": 0.0,
+        "gloss_train_correct": 0.1547,
+        "gloss_train_wrong": 0.0,
+        "relatedness_p1": 0.6127,
+        "relatedness_chance": 0.0661,
+        "overclaims": 0.0,
+        "oov_claimed": 0.0
+      },
+      "calibration": [
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.98,
+          1,
+          "structure"
+        ],
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.98,
+          1,
+          "numeral"
+        ],
+        [
+          0.614,
+          1,
+          "lexicon"
+        ],
+        [
+          0.695,
+          1,
+          "lexicon"
+        ],
+        [
+          0.58,
+          1,
+          "lexicon"
+        ],
+        [
+          0.538,
+          1,
+          "lexicon"
+        ]
+      ],
+      "errors": [],
+      "digest": "d045e84cf0e2a99c",
+      "seconds": 1.428,
+      "sentences": 982
+    },
+    {
+      "experiment": "E1_main",
+      "label": "levelC",
+      "level": "C",
+      "config": "engine",
+      "family": "KES",
+      "seed": 0,
+      "ok": true,
+      "metrics": {
+        "seg_f1": 0.8766,
+        "seg_precision": 0.9879,
+        "seg_recall": 0.7879,
+        "affix_f1": 0.7714,
+        "pos_accuracy": 0.8619,
+        "variant_f1": 1.0,
+        "verb_position_correct": 0.0,
+        "affix_position_correct": 1.0,
+        "numeral_base_correct": 1.0,
+        "num_noun_correct": 1.0,
+        "so_order_accuracy_when_answered": null,
+        "so_order_answered": 0.0,
+        "adj_noun_accuracy_when_answered": null,
+        "adj_noun_answered": 0.0,
+        "structure_wrong": 0.0,
+        "numeral_accuracy": 1.0,
+        "numeral_wrong_rate": 0.0,
+        "lexicon_precision": null,
+        "lexicon_claimed": 0.0,
+        "lexicon_correct": 0.0,
+        "lexicon_wrong": 0.0,
+        "lexicon_coverage": 0.0,
+        "abstain_without_evidence": 1.0,
+        "gloss_correct": 0.0,
+        "gloss_wrong": 0.0,
+        "gloss_abstain": 1.0,
+        "gloss_numeral_correct": 1.0,
+        "feature_jaccard": 0.0,
+        "gloss_train_correct": 0.0,
+        "gloss_train_wrong": 0.0,
+        "relatedness_p1": 0.5957,
+        "relatedness_chance": 0.069,
+        "overclaims": 0.0,
+        "oov_claimed": 0.0
+      },
+      "calibration": [
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.843,
+          1,
+          "structure"
+        ],
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ],
+        [
+          0.843,
+          1,
+          "numeral"
+        ]
+      ],
+      "errors": [],
+      "digest": "f569ff892be7c9ed",
+      "seconds": 1.611,
+      "sentences": 1051
+    },
+    {
+      "experiment": "E1_main",
+      "label": "levelC",
+      "level": "C",
+      "config": "engine",
+      "family": "UMB",
+      "seed": 0,
+      "ok": true,
+      "metrics": {
+        "seg_f1": 0.8541,
+        "seg_precision": 0.8897,
+        "seg_recall": 0.8212,
+        "affix_f1": 0.5854,
+        "pos_accuracy": 0.9466,
+        "variant_f1": 0.9031,
+        "verb_position_correct": 0.0,
+        "affix_position_correct": 1.0,
+        "numeral_base_correct": 1.0,
+        "num_noun_correct": 1.0,
+        "so_order_accuracy_when_answered": null,
+        "so_order_answered": 0.0,
+        "adj_noun_accuracy_when_answered": null,
+        "adj_noun_answered": 0.0,
+        "structure_wrong": 0.0,
+        "numeral_accuracy": 1.0,
+        "numeral_wrong_rate": 0.0,
+        "lexicon_precision": null,
+        "lexicon_claimed": 0.0,
+        "lexicon_correct": 0.0,
+        "lexicon_wrong": 0.0,
+        "lexicon_coverage": 0.0,
+        "abstain_without_evidence": 1.0,
+        "gloss_correct": 0.0,
+        "gloss_wrong": 0.0,
+        "gloss_abstain": 1.0,
+        "gloss_numeral_correct": 0.9933,
+        "feature_jaccard": 0.0,
+        "gloss_train_correct": 0.0,
+        "gloss_train_wrong": 0.0,
+        "relatedness_p1": 0.5385,
+        "relatedness_chance": 0.0726,
+        "overclaims": 0.0,
+        "oov_claimed": 0.0
+      },
+      "calibration": [
+        [
+          0.963,
+          1,
+          "structure"
+        ],
+        [
+          0.848,
+          1,
+          "structure"
+        ],
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ],
+        [
+          0.848,
+          1,
+          "numeral"
+        ]
+      ],
+      "errors": [],
+      "digest": "e13c051e8b994f53",
+      "seconds": 3.867,
+      "sentences": 1011
+    },
+    {
+      "experiment": "E1_main",
+      "label": "levelC",
+      "level": "C",
+      "config": "engine",
+      "family": "SOT",
+      "seed": 0,
+      "ok": true,
+      "metrics": {
+        "seg_f1": 0.9634,
+        "seg_precision": 1.0,
+        "seg_recall": 0.9294,
+        "affix_f1": 0.8929,
+        "pos_accuracy": 0.9609,
+        "variant_f1": 0.9602,
+        "verb_position_correct": 0.0,
+        "affix_position_correct": 1.0,
+        "numeral_base_correct": 1.0,
+        "num_noun_correct": 1.0,
+        "so_order_accuracy_when_answered": null,
+        "so_order_answered": 0.0,
+        "adj_noun_accuracy_when_answered": null,
+        "adj_noun_answered": 0.0,
+        "structure_wrong": 0.0,
+        "numeral_accuracy": 0.9583,
+        "numeral_wrong_rate": 0.0,
+        "lexicon_precision": null,
+        "lexicon_claimed": 0.0,
+        "lexicon_correct": 0.0,
+        "lexicon_wrong": 0.0,
+        "lexicon_coverage": 0.0,
+        "abstain_without_evidence": 1.0,
+        "gloss_correct": 0.0,
+        "gloss_wrong": 0.0,
+        "gloss_abstain": 1.0,
+        "gloss_numeral_correct": 1.0,
+        "feature_jaccard": 0.0,
+        "gloss_train_correct": 0.0,
+        "gloss_train_wrong": 0.0,
+        "relatedness_p1": 0.6127,
+        "relatedness_chance": 0.0661,
+        "overclaims": 0.0,
+        "oov_claimed": 0.0
+      },
+      "calibration": [
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.847,
+          1,
+          "structure"
+        ],
+        [
+          1.0,
+          1,
+          "structure"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ],
+        [
+          0.847,
+          1,
+          "numeral"
+        ]
+      ],
+      "errors": [],
+      "digest": "b28877071c865e7e",
+      "seconds": 1.414,
+      "sentences": 982
+    }
+  ]
+}

@@ -42,11 +42,11 @@ def prepare(phase):
     prepare_unmarked(phase, CACHE, SEED, EDITIONS, BOOKS)
 
 
-def prepare_unmarked(phase, cache, seed, editions, groups):
+def prepare_unmarked(phase, cache, seed, editions, groups, *, third_books=()):
     books = confirm_data.SECOND_DEV if phase == "dev" else confirm_data.SECOND
     change = partial(boundary_data.change, fractions=(4, 5, 6, 7))
     context_data.prepare_study(phase, cache, seed, editions, groups, boundary_data.CASES,
-                               change, books, boundary_data.eligible, normalize_line=plain)
+                               change, books, boundary_data.eligible, normalize_line=plain, third_books=third_books)
 
 
 if __name__ == "__main__":

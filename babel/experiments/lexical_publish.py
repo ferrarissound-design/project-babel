@@ -7,14 +7,18 @@ from babel.experiments.lexical_data import CACHE, OUTPUT, SEED, load, plain, rea
 from babel.experiments.lexical_score import METHODS, verdict
 
 
-def audit(phase):
-    locked, inputs, report = read(phase, "predictions"), load(phase), read(phase, "report")
+def verify_plain(inputs):
     for group in ("parallel", "secondary", "pairs"):
         for pair in inputs[group]:
             for side in pair:
                 for line in side if group == "pairs" else [side]:
                     if plain(line) != line:
                         raise ValueError("unexpected typography")
+
+
+def audit(phase):
+    locked, inputs, report = read(phase, "predictions"), load(phase), read(phase, "report")
+    verify_plain(inputs)
     key = json.loads((CACHE / phase / "key.json").read_text())
     study = build_study(locked, key, inputs, report, METHODS)
     for e in study["examples"]:

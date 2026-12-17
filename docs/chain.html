@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#replica">切れ目の再検証 ↓</a>
 <a href="#lexical">語の反復と改行 ↓</a>
 <a href="#cut">切れ目の比較 ↓</a>
 <a href="#boundary">行の区切り ↓</a>
@@ -72,6 +73,27 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="replica">
+<p class="eyebrow">v6.9　 /　 切れ目の再検証</p>
+<h2>別の資料でも同じ位置で改行するか</h2>
+<p>よく隣り合う語の組から選んだ位置と、行頭・行末の頻度も加えて選んだ位置を比べます。資料Bの傾向が新案を支持するか、変更幅を制限すると大きなずれを防げるかを調べました。</p>
+<div class="note" id="replicaSummary"></div>
+<p>主比較では、正解から2語形以内に収まる例が399件から390件に減りました。結果の「±2語形から外れた例」で、どの変更が原因だったかを確認できます。利用者向けの判定はv6.8のままです。</p>
+<div class="tools">
+<label>資料<select id="replicaPhase"><option value="sr-de">最終 · セルビア語 / ドイツ語</option><option value="nl-es">最終 · オランダ語 / スペイン語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+</div>
+<div id="replicaReport" aria-live="polite"></div>
+<div class="card">
+<div class="tools">
+<label>比較対象<select id="replicaMode"><option value="two">再検証 · 2語形以内</option><option value="one">再検証 · 1語形以内</option><option value="open">再検証 · 上限なし</option><option value="joint">行頭・行末を追加</option><option value="limited">2語形の制限だけ</option><option value="shuffled">資料Bの語順を無作為化</option></select></label>
+<label>結果<select id="replicaFilter"></select></label>
+<label>試験例<select id="replicaPair"></select></label>
+</div>
+<div id="replicaTrace" aria-live="polite"></div>
+</div>
+<p class="muted">変更幅は旧案からの距離です。採点では正解までの距離を測ります。2方向の試験は同じ章を使っています。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/REPLICA_V69.md">判定基準と結果を読む →</a>
+</section>
 <section id="lexical">
 <p class="eyebrow">v6.8　 /　 語の反復と改行</p>
 <h2>句読点がなくても行の切れ目は分かるか</h2>

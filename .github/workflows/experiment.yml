@@ -6,16 +6,17 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "quick（開発シード3個）/ full（評価シード20個）"
+        description: "quick（開発シード3個）/ full（評価シード20個）/ nexus（開発用4並列）"
         default: full
         type: choice
-        options: [quick, full]
+        options: [quick, full, nexus]
 permissions:
   contents: read
 env:
   PYTHONHASHSEED: "0"
 jobs:
   run:
+    if: github.event_name != 'workflow_dispatch' || inputs.mode != 'nexus'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     strategy:
@@ -51,3 +52,84 @@ jobs:
             results/
             data/*/public/
             experiment.log
+
+  serial:
+    name: serial
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'nexus' && !github.event.repository.private
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m nexus serial out/nexus
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexus-serial
+          path: out/nexus/serial.json
+          retention-days: 1
+          if-no-files-found: error
+
+  parallel:
+    name: seed-${{ matrix.seed }}
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'nexus' && !github.event.repository.private
+    needs: serial
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        seed: [0, 1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m nexus seed-${{ matrix.seed }} out/nexus
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexus-seed-${{ matrix.seed }}
+          path: out/nexus/seed-${{ matrix.seed }}.json
+          retention-days: 1
+          if-no-files-found: error
+
+  aggregate:
+    needs: parallel
+    permissions:
+      contents: read
+      actions: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: nexus-*
+          merge-multiple: true
+          path: out/nexus
+      - name: Compare predictions and measure queue times
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+            --jq '{jobs: [.jobs[] | {name, created_at, started_at, completed_at}]}' > out/nexus/jobs.json
+          python -m nexus summary out/nexus
+      - uses: actions/upload-artifact@v4
+        with:
+          name: comparison
+          path: out/nexus/*.json
+          retention-days: 1
+          if-no-files-found: error

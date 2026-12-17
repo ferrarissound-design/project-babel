@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#alternative">第2候補の検証 ↓</a>
 <a href="#replica">切れ目の再検証 ↓</a>
 <a href="#lexical">語の反復と改行 ↓</a>
 <a href="#cut">切れ目の比較 ↓</a>
@@ -73,6 +74,26 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="alternative">
+<p class="eyebrow">v7.0　 /　 切れ目の第2候補</p>
+<h2>別案を残すと、どの正解を拾えるか</h2>
+<p>第1候補はv6.8のままです。別の書を集めた資料Cで、行頭・行末と隣接語の傾向が別案を支持するか調べます。候補内一致は、提示した位置のどれかが正解だった件数です。</p>
+<div class="note" id="alternativeSummary"></div>
+<div class="tools">
+<label>資料<select id="alternativePhase"><option value="cu-de">最終 · 教会スラヴ語 / ドイツ語</option><option value="sv-en">最終 · スウェーデン語 / 英語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+<label>第2候補の条件<select id="alternativeMode"><option value="main">資料Cで検証</option><option value="strict">資料Cで厳しく検証</option><option value="all">すべての別案を提示</option><option value="shuffle_main">Cの語順を無作為化</option><option value="shuffle_strict">Cを無作為化 · 厳格</option></select></label>
+</div>
+<div id="alternativeReport" aria-live="polite"></div>
+<div class="card">
+<div class="tools">
+<label>結果<select id="alternativeFilter"></select></label>
+<label>試験例<select id="alternativePair"></select></label>
+</div>
+<div id="alternativeTrace" aria-live="polite"></div>
+</div>
+<p class="muted">同じ章で前後2方向を試験。追加した誤候補には、第1候補が正しかった場合も含めます。対照は切れ目をずらしていないため、修正を提案した例だけを別に示します。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/ALTERNATIVE_V70.md">採用条件と失敗分析を読む →</a>
+</section>
 <section id="replica">
 <p class="eyebrow">v6.9　 /　 切れ目の再検証</p>
 <h2>別の資料でも同じ位置で改行するか</h2>
@@ -443,4 +464,5 @@
 <script src="confirm.js"></script>
 <script src="boundary.js"></script>
 <script src="cut.js"></script>
+<script src="alternative.js"></script>
 </html>

@@ -16,15 +16,17 @@ def offset(row, mode):
     return row["check"]["cut"] if mode == "v66" else row["cuts"][mode]["cut"]
 
 
-def metrics(events, mode):
+def metrics(events, mode, *, baseline="v66", track_far=False):
     stats = dict.fromkeys(("n", "answered", "correct", "exact", "near", "won", "lost", "veto", "changed"), 0)
+    if track_far:
+        stats["far"] = 0
     for case, gold, row in events:
         stats["n"] += 1
         cut = offset(row, mode)
         if cut is None:
             continue
         stats["answered"] += 1
-        old = row["check"]["cut"]
+        old = offset(row, baseline)
         stats["changed"] += cut != old
         if mode != "v66":
             stats["veto"] += row["cuts"][mode]["candidate"] != cut
@@ -32,12 +34,14 @@ def metrics(events, mode):
             stats["correct"] += 1
             stats["exact"] += cut == gold[1]
             stats["near"] += abs(cut-gold[1]) <= 2
+            if track_far:
+                stats["far"] += abs(cut-gold[1]) >= 5
             stats["won"] += old != gold[1] and cut == gold[1]
             stats["lost"] += old == gold[1] and cut != gold[1]
     return stats
 
 
-def evaluate(locked, key, inputs, *, methods=METHODS):
+def evaluate(locked, key, inputs, *, methods=METHODS, baseline="v66", track_far=False):
     if locked["input"] != key["input"] or digest(inputs) != key["input"]:
         raise ValueError("input mismatch")
     if len(locked["rows"]) != len(inputs["pairs"]):
@@ -48,7 +52,7 @@ def evaluate(locked, key, inputs, *, methods=METHODS):
         rows = [e for e in events if e[0] == c]
         if not rows or len(rows)*len(CASES) != len(events):
             raise ValueError("incomplete condition")
-        report[c] = {mode: metrics(rows, mode) for mode in methods}
+        report[c] = {mode: metrics(rows, mode, baseline=baseline, track_far=track_far) for mode in methods}
     return report
 
 
@@ -75,6 +79,8 @@ def compare(reports, final, methods, modes, baseline, *, control=None):
             "controls": all(reports[p][c][mode]["answered"] == reports[p][c][baseline]["answered"]
                             for p in final for c in CONTROLS),
         }
+        if "far" in old:
+            tests[mode]["far"] = new["far"] <= old["far"]
         if control:
             tests[mode]["shuffled"] = new["exact"] > summary[control]["exact"]
     passed = [mode for mode in modes if all(tests[mode].values())]

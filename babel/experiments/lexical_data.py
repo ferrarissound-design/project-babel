@@ -39,9 +39,13 @@ def save(phase, name, data):
 
 
 def prepare(phase):
+    prepare_unmarked(phase, CACHE, SEED, EDITIONS, BOOKS)
+
+
+def prepare_unmarked(phase, cache, seed, editions, groups):
     books = confirm_data.SECOND_DEV if phase == "dev" else confirm_data.SECOND
     change = partial(boundary_data.change, fractions=(4, 5, 6, 7))
-    context_data.prepare_study(phase, CACHE, SEED, EDITIONS, BOOKS, boundary_data.CASES,
+    context_data.prepare_study(phase, cache, seed, editions, groups, boundary_data.CASES,
                                change, books, boundary_data.eligible, normalize_line=plain)
 
 

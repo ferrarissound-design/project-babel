@@ -1,0 +1,118 @@
+{
+  "selected": null,
+  "tests": {
+    "one": {
+      "both_pairs": true,
+      "controls": true,
+      "far": true,
+      "fixed": true,
+      "near": false,
+      "shuffled": true,
+      "three_points": true
+    },
+    "open": {
+      "both_pairs": true,
+      "controls": true,
+      "far": false,
+      "fixed": true,
+      "near": false,
+      "shuffled": true,
+      "three_points": true
+    },
+    "two": {
+      "both_pairs": true,
+      "controls": true,
+      "far": true,
+      "fixed": true,
+      "near": false,
+      "shuffled": true,
+      "three_points": true
+    }
+  },
+  "totals": {
+    "joint": {
+      "answered": 494,
+      "changed": 283,
+      "correct": 492,
+      "exact": 284,
+      "far": 41,
+      "lost": 50,
+      "n": 694,
+      "near": 373,
+      "veto": 8,
+      "won": 127
+    },
+    "limited": {
+      "answered": 494,
+      "changed": 197,
+      "correct": 492,
+      "exact": 279,
+      "far": 21,
+      "lost": 30,
+      "n": 694,
+      "near": 383,
+      "veto": 86,
+      "won": 102
+    },
+    "one": {
+      "answered": 494,
+      "changed": 102,
+      "correct": 492,
+      "exact": 267,
+      "far": 16,
+      "lost": 5,
+      "n": 694,
+      "near": 397,
+      "veto": 181,
+      "won": 65
+    },
+    "open": {
+      "answered": 494,
+      "changed": 207,
+      "correct": 492,
+      "exact": 297,
+      "far": 19,
+      "lost": 23,
+      "n": 694,
+      "near": 396,
+      "veto": 76,
+      "won": 113
+    },
+    "pair": {
+      "answered": 494,
+      "changed": 0,
+      "correct": 492,
+      "exact": 207,
+      "far": 17,
+      "lost": 0,
+      "n": 694,
+      "near": 399,
+      "veto": 1,
+      "won": 0
+    },
+    "shuffled": {
+      "answered": 494,
+      "changed": 76,
+      "correct": 492,
+      "exact": 244,
+      "far": 17,
+      "lost": 10,
+      "n": 694,
+      "near": 391,
+      "veto": 207,
+      "won": 47
+    },
+    "two": {
+      "answered": 494,
+      "changed": 154,
+      "correct": 492,
+      "exact": 287,
+      "far": 17,
+      "lost": 14,
+      "n": 694,
+      "near": 390,
+      "veto": 129,
+      "won": 94
+    }
+  }
+}

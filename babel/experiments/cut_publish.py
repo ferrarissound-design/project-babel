@@ -15,8 +15,8 @@ def audit(phase):
     return build_study(locked, key, inputs, report, METHODS)
 
 
-def build_study(locked, key, inputs, report, methods):
-    if evaluate(locked, key, inputs, methods=methods) != report:
+def build_study(locked, key, inputs, report, methods, *, baseline="v66", track_far=False):
+    if evaluate(locked, key, inputs, methods=methods, baseline=baseline, track_far=track_far) != report:
         raise ValueError("release mismatch")
     examples = []
     for i, ((case, pos, _), row) in enumerate(zip(key["gold"], locked["rows"], strict=True)):

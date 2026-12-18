@@ -12,8 +12,12 @@ from babel.experiments.lexical_publish import verify_plain
 
 def audit(phase):
     inputs, locked, report = load(phase), read(phase, "predictions"), read(phase, "report")
-    verify_plain({**inputs, "secondary": inputs["secondary"] + inputs["third"]})
     key = json.loads((CACHE / phase / "key.json").read_text())
+    return build_study(inputs, locked, key, report, evaluate, totals, "choices")
+
+
+def build_study(inputs, locked, key, report, evaluate, totals, field):
+    verify_plain({**inputs, "secondary": inputs["secondary"] + inputs["third"]})
     if evaluate(locked, key, inputs) != report:
         raise ValueError("release mismatch")
     examples = []
@@ -24,10 +28,11 @@ def audit(phase):
              "counts": [len(forms(s)) for s in inputs["pairs"][i][1][12:]]}
         if "cuts" in row:
             cuts = row["cuts"]
-            e.update(position=row["check"]["position"], choices=row["choices"],
+            e[field] = row[field]
+            e.update(position=row["check"]["position"],
                      witness=cuts["witness"], shuffled=cuts["shuffled"])
         examples.append(e)
-    return {"lines": locked["lines"], "examples": examples, "totals": totals({phase: report}),
+    return {"lines": locked["lines"], "examples": examples, "totals": totals({"study": report}),
             "controls": {case: report[case] for case in CONTROLS}}
 
 

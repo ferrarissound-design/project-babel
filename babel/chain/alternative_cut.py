@@ -48,11 +48,17 @@ def shortlist(old, new, trace, threshold):
     return [old]
 
 
-def alternatives(left, right, primary, secondary, check, *, positions, source, control=None):
+def proposals(left, right, primary, secondary, check, positions):
     if not check or not check["supported"]:
         return {}
     models = dict.fromkeys(("pair", "joint"), positions)
-    reviews = refine_cuts(left, right, primary, secondary, check, style={}, modes=tuple(models), lexical_models=models)
+    return refine_cuts(left, right, primary, secondary, check, style={}, modes=tuple(models), lexical_models=models)
+
+
+def alternatives(left, right, primary, secondary, check, *, positions, source, control=None):
+    reviews = proposals(left, right, primary, secondary, check, positions)
+    if not reviews:
+        return {}
     old, new = reviews["pair"]["cut"], reviews["joint"]["cut"]
     reviews["witness"] = assess(left, right, check, old, new, source)
     if control is not None:

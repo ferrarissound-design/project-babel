@@ -16,14 +16,18 @@ def choices(cuts):
     return result
 
 
-def predict(phase):
-    inputs = load(phase)
+def infer_with_witnesses(inputs, seed, review):
     rows = inputs["parallel"], inputs["secondary"], inputs["third"]
     source = witness(*rows)
-    control = witness(*rows, shuffle_seed=SEED[phase]+1000)
-    refine = partial(alternatives, positions=learn_positions(rows[0]), source=source, control=control)
+    control = witness(*rows, shuffle_seed=seed+1000)
+    refine = partial(review, positions=learn_positions(rows[0]), source=source, control=control)
     result = infer(inputs, refine=refine)
     result["lines"].append(source.positions.lines)
+    return result
+
+
+def predict(phase):
+    result = infer_with_witnesses(load(phase), SEED[phase], alternatives)
     for row in result["rows"]:
         if "cuts" in row:
             row["choices"] = choices(row["cuts"])

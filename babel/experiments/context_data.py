@@ -53,7 +53,7 @@ def prepare(phase):
 
 
 def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=None, second_books=(),
-                  eligible=None, normalize_line=None):
+                  eligible=None, normalize_line=None, third_books=()):
     dev = phase == "dev"
     if dev:
         meta = json.loads((RESULTS / "latin-meta.json").read_text())
@@ -62,7 +62,7 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=
     else:
         editions = [{"url": cross_data.PIN + name + ".json", "sha256": sha} for name, sha in sources[phase]]
         fit, test = [NAMES[k] for k in FIT], groups[phase]
-    books = fit + list(second_books) + test
+    books = fit + list(second_books) + list(third_books) + test
     if len(set(books)) != len(books):
         raise ValueError("overlapping books")
     left, right = [collect(e, books, dev) for e in editions]
@@ -74,11 +74,11 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=
                     if not chapter[n]:
                         raise ValueError("empty normalized line")
     keys = sorted(left.keys() & right.keys(), key=lambda k: (books.index(k[0]), k[1]))
-    train, secondary, pairs = [], [], []
+    train, secondary, third, pairs = [], [], [], []
     for key in keys:
         a, b = left[key], right[key]
-        if key[0] in fit or key[0] in second_books:
-            rows = train if key[0] in fit else secondary
+        if key[0] not in test:
+            rows = train if key[0] in fit else secondary if key[0] in second_books else third
             rows.extend([[a[n], b[n]] for n in range(1, 13) if n in a and n in b])
         elif all(n in a and n in b for n in range(1, 19)):
             pairs.append([[side[n] for n in range(1, 19)] for side in (a, b)])
@@ -116,6 +116,8 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=
     inputs = {"parallel": train, "pairs": public}
     if second_books:
         inputs["secondary"] = secondary
+    if third_books:
+        inputs["third"] = third
     folder = cache / phase
     folder.mkdir(exist_ok=True, parents=True)
     (folder / "inputs.json").write_text(json.dumps(inputs, ensure_ascii=False))

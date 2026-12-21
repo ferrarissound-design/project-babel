@@ -40,8 +40,8 @@ def evaluate(locked, key, inputs):
     return report
 
 
-def verdict(reports):
-    final = {p: reports[p] for p in FINAL}
+def verdict(reports, phases=FINAL):
+    final = {p: reports[p] for p in phases}
     stats = totals(final)
     groups = [totals({p: r}) for p, r in final.items()]
     controls = {c: totals(final, [c]) for c in CONTROLS}
@@ -58,10 +58,14 @@ def verdict(reports):
             "answers": all(100*g[m]["answered"] >= 90*g["pair"]["answered"] > 0 for g in groups),
             "near": all(100*g[m]["near"] >= 90*g["pair"]["near"] > 0 for g in groups),
         }
-    passed = [m for m, gates in tests.items() if all(gates.values())]
-    selected = max(passed, key=lambda m: (-clean[m]["answered"], stats[m]["exact"],
-                                         stats[m]["answered"], m == "first"), default=None)
+    selected = select(tests, stats, clean)
     return {"totals": stats, "controls": controls, "tests": tests, "selected": selected}
+
+
+def select(tests, stats, clean):
+    passed = [m for m, gates in tests.items() if all(gates.values())]
+    return max(passed, key=lambda m: (-clean[m]["answered"], stats[m]["exact"],
+                                         stats[m]["answered"], m == "first"), default=None)
 
 
 def score(phase):

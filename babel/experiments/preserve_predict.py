@@ -13,12 +13,16 @@ def decisions(cuts):
     return result
 
 
-def predict(phase):
-    result = infer_with_witnesses(load(phase), SEED[phase], review_observed)
+def infer(inputs, seed):
+    result = infer_with_witnesses(inputs, seed, review_observed)
     for row in result["rows"]:
         if "cuts" in row:
             row["decisions"] = decisions(row["cuts"])
-    save(phase, "predictions", result)
+    return result
+
+
+def predict(phase):
+    save(phase, "predictions", infer(load(phase), SEED[phase]))
 
 
 if __name__ == "__main__":

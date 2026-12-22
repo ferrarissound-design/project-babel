@@ -25,7 +25,8 @@ def associations(existing, fourth, *, control_seed=None):
     return real, learn(rotated)
 
 
-def movement(left, right, position, cut, model, *, baseline=None):
+def movement(left, right, position, cut, model, *, baseline=None, window=None):
+    """Compare the changed span or the extended row’s last/first window words."""
     weights, (seen_left, seen_right) = model
     a, b = map(features, left[position:position+2])
     x, y = map(features, right[position:position+2])
@@ -40,6 +41,13 @@ def movement(left, right, position, cut, model, *, baseline=None):
     else:
         origin, destination = set(a), set(b)
     start, end = sorted((observed, cut))
+    if window is not None:
+        if window < 1:
+            raise ValueError("expected a positive window")
+        if cut > observed:
+            start = max(0, cut-window)
+        else:
+            end = min(len(joined), cut+window)
     moved = sorted(set(joined[start:end]))
     before = lexical(sorted(origin-destination), moved, weights, False)
     after = lexical(sorted(destination-origin), moved, weights, False)

@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#guard">移しすぎの検証 ↓</a>
 <a href="#local">切れ目の位置 ↓</a>
 <a href="#moved">移動する語の検証 ↓</a>
 <a href="#books">文学30作品の検証 ↓</a>
@@ -78,6 +79,30 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="guard">
+<p class="eyebrow">v7.5　 /　 伸ばした行の検証</p>
+<h2>切れ目を動かしすぎていないか</h2>
+<p>v7.4が位置を変更したとき、伸びる側の行で切れ目に接する最大5語形を調べます。別の記事群（資料E）の対訳が変更を支持するかを確かめ、根拠が足りなければv6.8の位置に戻します。</p>
+<label>比較する方式<select id="guardMode">
+<option value="window">Eで最大5語形を確認</option>
+<option value="fallback">Eで不明なときはDも参照</option>
+<option value="span">Eで移す語だけを確認</option>
+<option value="rotate_window">対照 · Eの対応をずらす</option>
+<option value="rotate_fallback">対照 · EをずらしてDも参照</option>
+</select></label>
+<div id="guardSummary" aria-live="polite"></div>
+<div class="card">
+<label>記事の対訳<select id="guardPhase"><option value="en-ru">最終 · 英語 → ロシア語</option><option value="en-fr">最終 · 英語 → フランス語</option><option value="en-es">最終 · 英語 → スペイン語</option><option value="en-it">開発 · 英語 → イタリア語</option></select></label>
+<div id="guardReport" aria-live="polite"></div>
+<div class="tools">
+<label>位置の再評価<select id="guardFilter"></select></label>
+<label>試験例<select id="guardPair"></select></label>
+</div>
+<div id="guardTrace" aria-live="polite"></div>
+</div>
+<p class="muted">OPUS GlobalVoices 2018Q4の別記事で検証。1記事に前後2方向のずらしを加えました。位置のずれは行対と方向が合った例で数えています。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/GUARD_V75.md">実験結果と限界を読む →</a>
+</section>
 <section id="local">
 <p class="eyebrow">v7.4　 /　 切れ目の位置</p>
 <h2>あと何語、隣の行へ移すか</h2>
@@ -553,6 +578,7 @@
 <script src="alternative.js"></script>
 <script src="preserve.js"></script>
 <script src="books.js"></script>
+<script src="guard.js"></script>
 <script src="local.js"></script>
 <script src="moved.js"></script>
 </html>

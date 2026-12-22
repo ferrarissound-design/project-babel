@@ -220,10 +220,10 @@ def recovered_pair(left, right, model, *, ordered=True):
 
 def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swaps=False, recover_swaps=False,
                   block_moves=False, restore_order=False, confirm_pairs=None, check_boundaries=None,
-                  refine_cuts=False, pair_cuts=False):
-    if refine_cuts and pair_cuts:
+                  refine_cuts=False, pair_cuts=False, guard_pairs=None):
+    if sum((refine_cuts, pair_cuts, guard_pairs is not None)) > 1:
         raise ValueError("select only one cut refinement")
-    if (refine_cuts or pair_cuts) and not check_boundaries:
+    if (refine_cuts or pair_cuts or guard_pairs is not None) and not check_boundaries:
         raise ValueError("cut refinement requires boundary checks")
     if check_boundaries is not None:
         if confirm_pairs is None or check_boundaries not in ("all", "moves"):
@@ -242,6 +242,10 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
         from .confirmation import confirm, separate
         secondary = learn(separate(parallel, confirm_pairs))
         restore_order = True
+    if guard_pairs is not None:
+        from .guard_cut import apply_guard, prepare_guard
+        guard, counts = prepare_guard(parallel, confirm_pairs, guard_pairs, model, secondary)
+        state["guard_lines"] = counts
     if restore_order:
         from .restoration import refine
         block_moves = True
@@ -273,6 +277,8 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
                         decision = apply_style(docs[0][a], docs[1][b], model, secondary, decision, style)
                     if pair_cuts:
                         decision = apply_pair(docs[0][a], docs[1][b], model, secondary, decision, positions)
+                    if guard_pairs is not None:
+                        decision = apply_guard(docs[0][a], docs[1][b], model, secondary, decision, guard)
             state["diagnostics"][i] = {"left": a, "right": b, **decision}
     version = "6.3" if block_moves else "6.2" if recover_swaps else "6.1" if review_swaps else "6.0"
     if restore_order:
@@ -290,5 +296,8 @@ def context_audit(initial, extra, matches, parallel, *, ordered=True, review_swa
     if pair_cuts:
         version = "6.8"
         state["refine_cuts"] = "pair"
+    if guard_pairs is not None:
+        version = "7.5"
+        state["refine_cuts"] = "guard"
     state.update(version=version, ordered=ordered, reference_lines=len(model[1][0]), associations=len(model[0]))
     return state

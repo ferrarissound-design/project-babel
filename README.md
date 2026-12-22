@@ -79,6 +79,12 @@ python -m babel chain examples/v5/target.json --reference examples/v5/source.jso
 
 [使い方と限界](docs/CROSS_V54.md) · [事前登録](docs/V54_PROTOCOL.md) · [誤対応の比較画面](docs/chain.html#cross)
 
+### v7.5　別記事の対訳で行の伸ばしすぎを検査する
+
+新しいニュース対訳1,200記事の加工2,400例で、提案1,775件を維持。v6.8と比べて完全一致が1,027件から1,240件に増え、5語形以上のずれは62件から58件に減った。同じ資料でv7.4と比べると、完全一致も大きなずれも減った。事前の条件を満たした方式を `cross-language` の任意指定 `--guard-cuts C.json D.json E.json` に追加。既定の動作と `--pair-cuts` は維持する。
+
+[使い方と結果](docs/GUARD_V75.md) · [事前登録](docs/V75_PROTOCOL.md) · [伸ばした行の検証](docs/chain.html#guard)
+
 ### v7.4　前後2語形で切れ目を選び直す
 
 新しいニュース対訳1,440記事の加工2,880例で、提案2,120件を維持し、切れ目の完全一致が1,133件から1,509件に増えた。5語形以上のずれも67件から69件に増えたため、事前の採用条件に従って研究画面に限定した。

@@ -1,0 +1,470 @@
+{
+  "controls": {
+    "clean": {
+      "combined": {
+        "answered": 29,
+        "changed": 7,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "edges": {
+        "answered": 29,
+        "changed": 8,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "pair": {
+        "answered": 29,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate": {
+        "answered": 29,
+        "changed": 8,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "shuffle": {
+        "answered": 29,
+        "changed": 7,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "words": {
+        "answered": 29,
+        "changed": 1,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      }
+    },
+    "disorder": {
+      "combined": {
+        "answered": 1,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "edges": {
+        "answered": 1,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "pair": {
+        "answered": 1,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate": {
+        "answered": 1,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "shuffle": {
+        "answered": 1,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "words": {
+        "answered": 1,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      }
+    },
+    "random": {
+      "combined": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "edges": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "pair": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "shuffle": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "words": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      }
+    },
+    "swap": {
+      "combined": {
+        "answered": 7,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "edges": {
+        "answered": 7,
+        "changed": 1,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "pair": {
+        "answered": 7,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate": {
+        "answered": 7,
+        "changed": 1,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "shuffle": {
+        "answered": 7,
+        "changed": 1,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "words": {
+        "answered": 7,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      }
+    },
+    "wrong": {
+      "combined": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "edges": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "pair": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "shuffle": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "words": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1440,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      }
+    }
+  },
+  "selected": null,
+  "tests": {
+    "combined": {
+      "both_pairs": true,
+      "controls": true,
+      "edges": true,
+      "far": false,
+      "fixed": true,
+      "near": true,
+      "rotate": true,
+      "three_points": true
+    },
+    "edges": {
+      "both_pairs": true,
+      "controls": true,
+      "far": false,
+      "fixed": true,
+      "near": false,
+      "shuffle": true,
+      "three_points": true
+    }
+  },
+  "totals": {
+    "combined": {
+      "answered": 2120,
+      "changed": 678,
+      "correct": 2097,
+      "exact": 1509,
+      "far": 69,
+      "lost": 56,
+      "n": 2880,
+      "near": 1888,
+      "veto": 0,
+      "won": 432
+    },
+    "edges": {
+      "answered": 2120,
+      "changed": 732,
+      "correct": 2097,
+      "exact": 1447,
+      "far": 72,
+      "lost": 98,
+      "n": 2880,
+      "near": 1874,
+      "veto": 0,
+      "won": 412
+    },
+    "pair": {
+      "answered": 2120,
+      "changed": 0,
+      "correct": 2097,
+      "exact": 1133,
+      "far": 67,
+      "lost": 0,
+      "n": 2880,
+      "near": 1875,
+      "veto": 1,
+      "won": 0
+    },
+    "rotate": {
+      "answered": 2120,
+      "changed": 729,
+      "correct": 2097,
+      "exact": 1447,
+      "far": 72,
+      "lost": 96,
+      "n": 2880,
+      "near": 1873,
+      "veto": 0,
+      "won": 410
+    },
+    "shuffle": {
+      "answered": 2120,
+      "changed": 515,
+      "correct": 2097,
+      "exact": 1034,
+      "far": 66,
+      "lost": 224,
+      "n": 2880,
+      "near": 1866,
+      "veto": 0,
+      "won": 125
+    },
+    "words": {
+      "answered": 2120,
+      "changed": 119,
+      "correct": 2097,
+      "exact": 1194,
+      "far": 66,
+      "lost": 9,
+      "n": 2880,
+      "near": 1883,
+      "veto": 0,
+      "won": 70
+    }
+  }
+}

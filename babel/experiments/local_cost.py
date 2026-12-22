@@ -12,8 +12,7 @@ from babel.experiments.boundary_predict import infer
 from babel.experiments.local_data import SEED, load, read
 
 
-def measure(phase, mode):
-    inputs = load(phase)
+def baseline(inputs, mode):
     a, b, c = inputs["parallel"], inputs["secondary"], inputs["third"]
     positions = learn_positions(a)
     if mode == "pair":
@@ -22,9 +21,15 @@ def measure(phase, mode):
         sources = {"edges": witness(a, b, c)}
         models = {"words": associations(a+b+c, inputs["fourth"])[0]} if mode == "combined" else {}
         refine = partial(review, positions=positions, sources=sources, models=models, modes=(mode,))
+    return refine
+
+
+def measure(phase, mode, *, load_inputs=load, read_result=read, factory=None):
+    inputs = load_inputs(phase)
+    refine = factory(inputs) if factory else baseline(inputs, mode)
     out = infer(inputs, refine=refine)
     cost = resource.getrusage(resource.RUSAGE_SELF)
-    for row, frozen in zip(out["rows"], read(phase, "predictions")["rows"], strict=True):
+    for row, frozen in zip(out["rows"], read_result(phase, "predictions")["rows"], strict=True):
         actual, expected = row.pop("cuts", {}), frozen.pop("cuts", {})
         if row != frozen or any(actual.get(m) != expected.get(m) for m in ("pair", mode)):
             raise ValueError("timed and locked runs disagree")

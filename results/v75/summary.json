@@ -1,0 +1,573 @@
+{
+  "controls": {
+    "clean": {
+      "combined": {
+        "answered": 22,
+        "changed": 5,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "fallback": {
+        "answered": 22,
+        "changed": 4,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "pair": {
+        "answered": 22,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate_fallback": {
+        "answered": 22,
+        "changed": 2,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate_window": {
+        "answered": 22,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "span": {
+        "answered": 22,
+        "changed": 2,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "window": {
+        "answered": 22,
+        "changed": 4,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      }
+    },
+    "disorder": {
+      "combined": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "fallback": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "pair": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate_fallback": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate_window": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "span": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "window": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      }
+    },
+    "random": {
+      "combined": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "fallback": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "pair": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate_fallback": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate_window": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "span": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "window": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      }
+    },
+    "swap": {
+      "combined": {
+        "answered": 6,
+        "changed": 2,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "fallback": {
+        "answered": 6,
+        "changed": 2,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "pair": {
+        "answered": 6,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate_fallback": {
+        "answered": 6,
+        "changed": 1,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate_window": {
+        "answered": 6,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "span": {
+        "answered": 6,
+        "changed": 1,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "window": {
+        "answered": 6,
+        "changed": 2,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      }
+    },
+    "wrong": {
+      "combined": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "fallback": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "pair": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate_fallback": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "rotate_window": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "span": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      },
+      "window": {
+        "answered": 0,
+        "changed": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "lost": 0,
+        "n": 1200,
+        "near": 0,
+        "veto": 0,
+        "won": 0
+      }
+    }
+  },
+  "large": {
+    "combined": {
+      "added": 7,
+      "prevented": 8
+    },
+    "fallback": {
+      "added": 2,
+      "prevented": 6
+    },
+    "pair": {
+      "added": 0,
+      "prevented": 0
+    },
+    "rotate_fallback": {
+      "added": 1,
+      "prevented": 2
+    },
+    "rotate_window": {
+      "added": 0,
+      "prevented": 0
+    },
+    "span": {
+      "added": 1,
+      "prevented": 1
+    },
+    "window": {
+      "added": 2,
+      "prevented": 6
+    }
+  },
+  "selected": "fallback",
+  "tests": {
+    "fallback": {
+      "both_pairs": true,
+      "controls": true,
+      "far": true,
+      "fixed": true,
+      "near": true,
+      "rotated": true,
+      "three_points": true,
+      "vs_local": true
+    },
+    "window": {
+      "both_pairs": true,
+      "controls": true,
+      "far": true,
+      "fixed": true,
+      "near": true,
+      "rotated": true,
+      "three_points": true,
+      "vs_local": true
+    }
+  },
+  "totals": {
+    "combined": {
+      "answered": 1775,
+      "changed": 476,
+      "correct": 1762,
+      "exact": 1274,
+      "far": 61,
+      "lost": 41,
+      "n": 2400,
+      "near": 1580,
+      "veto": 0,
+      "won": 288
+    },
+    "fallback": {
+      "answered": 1775,
+      "changed": 380,
+      "correct": 1762,
+      "exact": 1240,
+      "far": 58,
+      "lost": 33,
+      "n": 2400,
+      "near": 1584,
+      "veto": 0,
+      "won": 246
+    },
+    "pair": {
+      "answered": 1775,
+      "changed": 0,
+      "correct": 1762,
+      "exact": 1027,
+      "far": 62,
+      "lost": 0,
+      "n": 2400,
+      "near": 1553,
+      "veto": 0,
+      "won": 0
+    },
+    "rotate_fallback": {
+      "answered": 1775,
+      "changed": 107,
+      "correct": 1762,
+      "exact": 1098,
+      "far": 61,
+      "lost": 4,
+      "n": 2400,
+      "near": 1567,
+      "veto": 0,
+      "won": 75
+    },
+    "rotate_window": {
+      "answered": 1775,
+      "changed": 2,
+      "correct": 1762,
+      "exact": 1027,
+      "far": 62,
+      "lost": 1,
+      "n": 2400,
+      "near": 1553,
+      "veto": 0,
+      "won": 1
+    },
+    "span": {
+      "answered": 1775,
+      "changed": 98,
+      "correct": 1762,
+      "exact": 1096,
+      "far": 62,
+      "lost": 3,
+      "n": 2400,
+      "near": 1566,
+      "veto": 0,
+      "won": 72
+    },
+    "window": {
+      "answered": 1775,
+      "changed": 374,
+      "correct": 1762,
+      "exact": 1236,
+      "far": 58,
+      "lost": 33,
+      "n": 2400,
+      "near": 1584,
+      "veto": 0,
+      "won": 242
+    }
+  }
+}

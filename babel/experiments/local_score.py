@@ -10,7 +10,7 @@ from babel.experiments.local_data import CACHE, FINAL, cli, load, read, save
 METHODS = ("pair", *MODES, *CONTROLS)
 
 
-def verify(row):
+def verify(row, *, modes=METHODS[1:]):
     if not row.get("check", {}).get("supported"):
         if "cuts" in row:
             raise ValueError("unexpected answer")
@@ -24,7 +24,7 @@ def verify(row):
         if (not 1 <= abs(k-old) <= 2 or (k-observed)*(old-observed) <= 0 or
                 abs(k-observed) < 3 or option["order_margin"] < .025 or option["second_gain"] < .005):
             raise ValueError("ineligible offset")
-    for mode in METHODS[1:]:
+    for mode in modes:
         if cuts[mode]["cut"] != choose(old, cuts["options"], mode):
             raise ValueError("changed prediction")
 

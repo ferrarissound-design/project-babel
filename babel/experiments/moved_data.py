@@ -20,6 +20,7 @@ HASHES = {
     "en-es": "bfc160f021af8c667182cc7425ccabfab34b29943e4d02ebe21b6bf229f8d642",
 }
 ORDER = tuple(HASHES)
+HASHES["en-ru"] = "4bd4960fb71e63323ab80362de3c7079c8770785aa6b972deda268571ecc3565"
 
 
 def cli(action):
@@ -84,10 +85,10 @@ def identifier(name):
     return hashlib.sha256(name.encode()).hexdigest()
 
 
-def split(records, left, right, limit, *, sizes=(2400, 2400, 2400, 4800)):
+def split(records, left, right, limit, *, sizes=(2400, 2400, 2400, 4800), labels="ABCD"):
     panels, ids = [], {}
     names = iter(sorted(records, key=identifier))
-    for label, size in zip("ABCD", sizes, strict=True):
+    for label, size in zip(labels, sizes, strict=True):
         rows = []
         ids[label] = []
         for name in names:
@@ -120,19 +121,20 @@ def split(records, left, right, limit, *, sizes=(2400, 2400, 2400, 4800)):
     return panels, pairs, ids
 
 
-def prepare(phase, *, previous=(), cache=CACHE, seeds=SEED, limit=None):
+def prepare(phase, *, previous=(), cache=CACHE, seeds=SEED, limit=None, order=ORDER, fifth=False):
     excluded = set()
-    for other in ORDER[:ORDER.index(phase)]:
+    for other in order[:order.index(phase)]:
         excluded.update(articles(other, ids_only=True))
     records, left, right = articles(phase)
     available = {k: v for k, v in records.items() if k not in excluded and identifier(k) not in previous}
-    panels, pairs, ids = split(available, left, right, limit or (540 if phase in FINAL else 120))
+    config = dict(sizes=(2400, 2400, 2400, 4800, 4800), labels="ABCDE") if fifth else {}
+    panels, pairs, ids = split(available, left, right, limit or (540 if phase in FINAL else 120), **config)
     if limit and len(pairs) != limit:
         raise ValueError("insufficient new articles")
-    a, b, c, d = panels
+    a, b, c, d = panels[:4]
     change = partial(boundary_data.change, fractions=(4, 5, 6, 7))
     context_data.write_study(cache/phase, seeds[phase], a, pairs, boundary_data.CASES, change, b, c,
-                             fourth=d, articles=ids)
+                             fourth=d, fifth=panels[4] if fifth else None, articles=ids)
     print(phase, {k: len(v) for k, v in ids.items()})
 
 

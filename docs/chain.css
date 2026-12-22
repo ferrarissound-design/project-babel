@@ -134,15 +134,15 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 @media(max-width:400px){:is(#restoreTrace,#confirmTrace) .gaps span{font-size:10px}}
 
 :is(#boundaryReport,#cutReport,#lexicalReport,#replicaReport,#alternativeReport,#preserveReport) .contextCards{margin-top:12px}
-:is(#boundaryTrace,#cutTrace,#lexicalTrace,#replicaTrace,#alternativeTrace,#preserveTrace,#localTrace) .cutBar{height:14px;display:flex;gap:3px;max-width:540px;margin:5px 0 12px}
-:is(#boundaryTrace,#cutTrace,#lexicalTrace,#replicaTrace,#alternativeTrace,#preserveTrace,#localTrace) .cutBar span{background:var(--accent);border-radius:3px 0 0 3px}
-:is(#boundaryTrace,#cutTrace,#lexicalTrace,#replicaTrace,#alternativeTrace,#preserveTrace,#localTrace) .cutBar span+span{background:var(--muted);border-radius:0 3px 3px 0}
-:is(#boundaryTrace,#cutTrace,#lexicalTrace,#replicaTrace,#alternativeTrace,#preserveTrace,#localTrace) .cutBar.expected span:first-child{background:var(--ok)}
-:is(#boundaryTrace,#cutTrace,#lexicalTrace,#replicaTrace,#alternativeTrace,#preserveTrace,#localTrace) .cutBar.miss span:first-child{background:var(--bad)}
+:is(#boundaryTrace,#cutTrace,#lexicalTrace,#replicaTrace,#alternativeTrace,#preserveTrace,#localTrace,#guardTrace) .cutBar{height:14px;display:flex;gap:3px;max-width:540px;margin:5px 0 12px}
+:is(#boundaryTrace,#cutTrace,#lexicalTrace,#replicaTrace,#alternativeTrace,#preserveTrace,#localTrace,#guardTrace) .cutBar span{background:var(--accent);border-radius:3px 0 0 3px}
+:is(#boundaryTrace,#cutTrace,#lexicalTrace,#replicaTrace,#alternativeTrace,#preserveTrace,#localTrace,#guardTrace) .cutBar span+span{background:var(--muted);border-radius:0 3px 3px 0}
+:is(#boundaryTrace,#cutTrace,#lexicalTrace,#replicaTrace,#alternativeTrace,#preserveTrace,#localTrace,#guardTrace) .cutBar.expected span:first-child{background:var(--ok)}
+:is(#boundaryTrace,#cutTrace,#lexicalTrace,#replicaTrace,#alternativeTrace,#preserveTrace,#localTrace,#guardTrace) .cutBar.miss span:first-child{background:var(--bad)}
 :is(#boundary,#cut,#lexical,#replica,#alternative,#preserve) label{min-width:0;max-width:100%}:is(#boundary,#cut,#lexical,#replica,#alternative,#preserve) select{min-width:0;width:100%}
-#local,#moved,#books{border-top:2px solid var(--line);padding:28px 0;margin:30px 0}
-#local label,#local select,#moved label,#moved select,#books label,#books select{min-width:0;max-width:100%}
-#local .contextCards,#moved .contextCards,#books .contextCards{margin:14px 0}
+:is(#guard,#local,#moved,#books){border-top:2px solid var(--line);padding:28px 0;margin:30px 0}
+:is(#guard,#local,#moved,#books) :is(label,select){min-width:0;max-width:100%}
+:is(#guard,#local,#moved,#books) .contextCards{margin:14px 0}
 #books .bookRate{display:grid;gap:4px 16px;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 #books .bookRate .bar{grid-column:1/-1}
 #books .bookRate .bar i{background:var(--ok)}
@@ -150,4 +150,6 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 #books details{margin:12px 0}
 #books summary{cursor:pointer;color:var(--accent);font-weight:600}
 #booksTrace{margin-top:12px}
-@media(max-width:520px){#books .bookRate{grid-template-columns:1fr}#local label,#moved label,#books label{width:100%}}
+@media(max-width:520px){#books .bookRate{grid-template-columns:1fr}:is(#guard,#local,#moved,#books) label{width:100%}}
+@media(min-width:780px){#guard .contextCards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#guardTrace .note{margin:12px 0}

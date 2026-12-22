@@ -1,0 +1,683 @@
+{
+  "changes": {
+    "alone": {
+      "clean_added": 7,
+      "clean_removed": 1,
+      "held_exact": 12,
+      "held_wrong": 14,
+      "restored_exact": 5,
+      "restored_wrong": 148
+    },
+    "first": {
+      "clean_added": 0,
+      "clean_removed": 0,
+      "held_exact": 0,
+      "held_wrong": 0,
+      "restored_exact": 0,
+      "restored_wrong": 0
+    },
+    "joint": {
+      "clean_added": 4,
+      "clean_removed": 1,
+      "held_exact": 12,
+      "held_wrong": 14,
+      "restored_exact": 5,
+      "restored_wrong": 139
+    },
+    "pair": {
+      "clean_added": 8,
+      "clean_removed": 0,
+      "held_exact": 0,
+      "held_wrong": 0,
+      "restored_exact": 5,
+      "restored_wrong": 152
+    },
+    "rescue": {
+      "clean_added": 4,
+      "clean_removed": 0,
+      "held_exact": 0,
+      "held_wrong": 0,
+      "restored_exact": 5,
+      "restored_wrong": 139
+    },
+    "rotate_alone": {
+      "clean_added": 7,
+      "clean_removed": 0,
+      "held_exact": 12,
+      "held_wrong": 10,
+      "restored_exact": 5,
+      "restored_wrong": 150
+    },
+    "rotate_joint": {
+      "clean_added": 0,
+      "clean_removed": 0,
+      "held_exact": 12,
+      "held_wrong": 10,
+      "restored_exact": 0,
+      "restored_wrong": 2
+    },
+    "rotate_rescue": {
+      "clean_added": 0,
+      "clean_removed": 0,
+      "held_exact": 0,
+      "held_wrong": 0,
+      "restored_exact": 0,
+      "restored_wrong": 2
+    }
+  },
+  "controls": {
+    "clean": {
+      "alone": {
+        "answered": 25,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1595,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 2,
+        "suspended": 2
+      },
+      "first": {
+        "answered": 19,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1601,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 8,
+        "suspended": 8
+      },
+      "joint": {
+        "answered": 22,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1598,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 5,
+        "suspended": 5
+      },
+      "pair": {
+        "answered": 27,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1593,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rescue": {
+        "answered": 23,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1597,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 4,
+        "suspended": 4
+      },
+      "rotate_alone": {
+        "answered": 26,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1594,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 1,
+        "suspended": 1
+      },
+      "rotate_joint": {
+        "answered": 19,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1601,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 8,
+        "suspended": 8
+      },
+      "rotate_rescue": {
+        "answered": 19,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1601,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 8,
+        "suspended": 8
+      }
+    },
+    "disorder": {
+      "alone": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "first": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "joint": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "pair": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rescue": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rotate_alone": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rotate_joint": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rotate_rescue": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      }
+    },
+    "random": {
+      "alone": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "first": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "joint": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "pair": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rescue": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rotate_alone": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rotate_joint": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rotate_rescue": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      }
+    },
+    "swap": {
+      "alone": {
+        "answered": 10,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1610,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "first": {
+        "answered": 7,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1613,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 3,
+        "suspended": 3
+      },
+      "joint": {
+        "answered": 10,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1610,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "pair": {
+        "answered": 10,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1610,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rescue": {
+        "answered": 10,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1610,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rotate_alone": {
+        "answered": 10,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1610,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rotate_joint": {
+        "answered": 7,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1613,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 3,
+        "suspended": 3
+      },
+      "rotate_rescue": {
+        "answered": 7,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1613,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 3,
+        "suspended": 3
+      }
+    },
+    "wrong": {
+      "alone": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "first": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "joint": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "pair": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rescue": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rotate_alone": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rotate_joint": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "rotate_rescue": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1620,
+        "lost": 0,
+        "n": 1620,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      }
+    }
+  },
+  "selected": null,
+  "tests": {
+    "joint": {
+      "answers": true,
+      "balance": false,
+      "clean": false,
+      "clean_vs_first": false,
+      "controls": true,
+      "exact": true,
+      "exact_vs_first": false,
+      "near": true,
+      "rotated": true
+    },
+    "rescue": {
+      "answers": true,
+      "balance": true,
+      "clean": false,
+      "clean_vs_first": false,
+      "controls": true,
+      "exact": true,
+      "exact_vs_first": true,
+      "near": true,
+      "rotated": true
+    }
+  },
+  "totals": {
+    "alone": {
+      "answered": 2356,
+      "correct": 2341,
+      "exact": 1314,
+      "far": 66,
+      "held": 884,
+      "lost": 12,
+      "n": 3240,
+      "near": 2078,
+      "prevented": 18,
+      "suspended": 30
+    },
+    "first": {
+      "answered": 2229,
+      "correct": 2219,
+      "exact": 1321,
+      "far": 56,
+      "held": 1011,
+      "lost": 5,
+      "n": 3240,
+      "near": 1979,
+      "prevented": 152,
+      "suspended": 157
+    },
+    "joint": {
+      "answered": 2347,
+      "correct": 2334,
+      "exact": 1314,
+      "far": 65,
+      "held": 893,
+      "lost": 12,
+      "n": 3240,
+      "near": 2073,
+      "prevented": 27,
+      "suspended": 39
+    },
+    "pair": {
+      "answered": 2386,
+      "correct": 2370,
+      "exact": 1326,
+      "far": 66,
+      "held": 854,
+      "lost": 0,
+      "n": 3240,
+      "near": 2097,
+      "prevented": 0,
+      "suspended": 0
+    },
+    "rescue": {
+      "answered": 2373,
+      "correct": 2359,
+      "exact": 1326,
+      "far": 65,
+      "held": 867,
+      "lost": 0,
+      "n": 3240,
+      "near": 2089,
+      "prevented": 13,
+      "suspended": 13
+    },
+    "rotate_alone": {
+      "answered": 2362,
+      "correct": 2346,
+      "exact": 1314,
+      "far": 64,
+      "held": 878,
+      "lost": 12,
+      "n": 3240,
+      "near": 2075,
+      "prevented": 12,
+      "suspended": 24
+    },
+    "rotate_joint": {
+      "answered": 2209,
+      "correct": 2198,
+      "exact": 1309,
+      "far": 55,
+      "held": 1031,
+      "lost": 17,
+      "n": 3240,
+      "near": 1959,
+      "prevented": 160,
+      "suspended": 177
+    },
+    "rotate_rescue": {
+      "answered": 2231,
+      "correct": 2220,
+      "exact": 1321,
+      "far": 56,
+      "held": 1009,
+      "lost": 5,
+      "n": 3240,
+      "near": 1980,
+      "prevented": 150,
+      "suspended": 155
+    }
+  }
+}

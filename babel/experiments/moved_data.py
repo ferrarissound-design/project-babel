@@ -120,16 +120,18 @@ def split(records, left, right, limit, *, sizes=(2400, 2400, 2400, 4800)):
     return panels, pairs, ids
 
 
-def prepare(phase):
+def prepare(phase, *, previous=(), cache=CACHE, seeds=SEED, limit=None):
     excluded = set()
     for other in ORDER[:ORDER.index(phase)]:
         excluded.update(articles(other, ids_only=True))
     records, left, right = articles(phase)
-    available = {k: v for k, v in records.items() if k not in excluded}
-    panels, pairs, ids = split(available, left, right, 540 if phase in FINAL else 120)
+    available = {k: v for k, v in records.items() if k not in excluded and identifier(k) not in previous}
+    panels, pairs, ids = split(available, left, right, limit or (540 if phase in FINAL else 120))
+    if limit and len(pairs) != limit:
+        raise ValueError("insufficient new articles")
     a, b, c, d = panels
     change = partial(boundary_data.change, fractions=(4, 5, 6, 7))
-    context_data.write_study(CACHE/phase, SEED[phase], a, pairs, boundary_data.CASES, change, b, c,
+    context_data.write_study(cache/phase, seeds[phase], a, pairs, boundary_data.CASES, change, b, c,
                              fourth=d, articles=ids)
     print(phase, {k: len(v) for k, v in ids.items()})
 

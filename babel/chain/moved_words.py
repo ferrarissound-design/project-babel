@@ -25,14 +25,15 @@ def associations(existing, fourth, *, control_seed=None):
     return real, learn(rotated)
 
 
-def movement(left, right, position, cut, model):
+def movement(left, right, position, cut, model, *, baseline=None):
     weights, (seen_left, seen_right) = model
     a, b = map(features, left[position:position+2])
     x, y = map(features, right[position:position+2])
-    observed, joined = len(x), x+y
-    if not 0 < cut < len(joined) or cut == observed:
+    observed, joined = len(x) if baseline is None else baseline, x+y
+    if not 0 < cut < len(joined) or not 0 < observed < len(joined) or cut == observed:
         raise ValueError("expected a distinct internal cut")
-    if a in seen_left or b in seen_left or any(v in seen_right for v in (x, y, joined[:cut], joined[cut:])):
+    parts = (x, y, joined[:observed], joined[observed:], joined[:cut], joined[cut:])
+    if a in seen_left or b in seen_left or any(v in seen_right for v in parts):
         return {"status": "overlap"}
     if cut > observed:  # a longer first row takes words from the second row
         origin, destination = set(b), set(a)

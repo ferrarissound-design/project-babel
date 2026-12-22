@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#preserve">修正の必要性 ↓</a>
 <a href="#alternative">第2候補の検証 ↓</a>
 <a href="#replica">切れ目の再検証 ↓</a>
 <a href="#lexical">語の反復と改行 ↓</a>
@@ -74,6 +75,26 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="preserve">
+<p class="eyebrow">v7.1　 /　 修正の必要性</p>
+<h2>元の切れ目を残す根拠はあるか</h2>
+<p>資料Cで元の位置のほうが強く支持された場合に、修正を保留する実験です。保留しても、元の位置が正しいと確定したわけではありません。</p>
+<div class="note" id="preserveSummary"></div>
+<div class="tools">
+<label>資料<select id="preservePhase"><option value="ko-en">最終 · 韓国語 / 英語</option><option value="fr-de">最終 · フランス語 / ドイツ語</option><option value="dev">開発 · 英語 / ラテン語</option></select></label>
+<label>元の位置と比較する案<select id="preserveMode"><option value="first">第1案</option><option value="both">第1案と別案の両方</option><option value="shuffle_first">第1案 · Cの語順を無作為化</option><option value="shuffle_both">両案 · Cの語順を無作為化</option></select></label>
+</div>
+<div id="preserveReport" aria-live="polite"></div>
+<div class="card">
+<div class="tools">
+<label>結果<select id="preserveFilter"></select></label>
+<label>試験例<select id="preservePair"></select></label>
+</div>
+<div id="preserveTrace" aria-live="polite"></div>
+</div>
+<p class="muted">加工例は同じ章を前後2方向にずらしたものです。対照は元の方式が修正を提案した例を表示します。別案は検証用で、提示する修正は第1案だけです。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/PRESERVE_V71.md">採用条件と失敗分析を読む →</a>
+</section>
 <section id="alternative">
 <p class="eyebrow">v7.0　 /　 切れ目の第2候補</p>
 <h2>別案を残すと、どの正解を拾えるか</h2>
@@ -465,4 +486,5 @@
 <script src="boundary.js"></script>
 <script src="cut.js"></script>
 <script src="alternative.js"></script>
+<script src="preserve.js"></script>
 </html>

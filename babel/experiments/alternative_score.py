@@ -49,9 +49,9 @@ def evaluate(locked, key, inputs):
     return report
 
 
-def totals(reports, cases=SHIFTS):
+def totals(reports, cases=SHIFTS, *, methods=METHODS):
     result = {}
-    for method in METHODS:
+    for method in methods:
         stats = Counter()
         for report in reports.values():
             for case in cases:

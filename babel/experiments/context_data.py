@@ -84,9 +84,15 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=
             pairs.append([[side[n] for n in range(1, 19)] for side in (a, b)])
     if eligible is not None:
         pairs = [(x, y) for x, y in pairs if eligible(y)]
+    write_study(cache / phase, seeds[phase], train, pairs, cases, extra_case,
+                secondary if second_books else None, third if third_books else None)
+
+
+def write_study(folder, seed, train, pairs, cases, extra_case, secondary, third, *, works=None):
+    """Shuffle experiments together while keeping provenance and answers in the scoring key."""
     if not pairs:
         raise ValueError("no common chapters with text in all 18 verses")
-    rng = random.Random(seeds[phase])
+    rng = random.Random(seed)
     events = []
     for i, (x, y) in enumerate(pairs):
         for case in cases:
@@ -110,18 +116,22 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=
                 if extra_case is None:
                     raise ValueError("unknown condition")
                 target, pos = extra_case(case, y, rng)
-            events.append(([x, target], [case, pos, near]))
+            events.append(([x, target], [case, pos, near], i))
     rng.shuffle(events)
-    public, key = zip(*events, strict=True)
+    public, key, indices = zip(*events, strict=True)
     inputs = {"parallel": train, "pairs": public}
-    if second_books:
+    if secondary is not None:
         inputs["secondary"] = secondary
-    if third_books:
+    if third is not None:
         inputs["third"] = third
-    folder = cache / phase
     folder.mkdir(exist_ok=True, parents=True)
     (folder / "inputs.json").write_text(json.dumps(inputs, ensure_ascii=False))
-    (folder / "key.json").write_text(json.dumps({"input": digest(inputs), "gold": key}))
+    answer = {"input": digest(inputs), "gold": key}
+    if works is not None:
+        if len(works) != len(pairs):
+            raise ValueError("missing provenance")
+        answer.update(works=works, indices=indices)
+    (folder / "key.json").write_text(json.dumps(answer))
 
 
 def load(phase, cache=CACHE):

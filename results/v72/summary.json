@@ -1,0 +1,417 @@
+{
+  "controls": {
+    "clean": {
+      "both": {
+        "answered": 43,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1443,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 11,
+        "suspended": 11
+      },
+      "first": {
+        "answered": 40,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1446,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 14,
+        "suspended": 14
+      },
+      "pair": {
+        "answered": 54,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1432,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "shuffle_both": {
+        "answered": 54,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1432,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "shuffle_first": {
+        "answered": 54,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1432,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      }
+    },
+    "disorder": {
+      "both": {
+        "answered": 1,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1485,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "first": {
+        "answered": 1,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1485,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "pair": {
+        "answered": 1,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1485,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "shuffle_both": {
+        "answered": 1,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1485,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "shuffle_first": {
+        "answered": 1,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1485,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      }
+    },
+    "random": {
+      "both": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1486,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "first": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1486,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "pair": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1486,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "shuffle_both": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1486,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "shuffle_first": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1486,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      }
+    },
+    "swap": {
+      "both": {
+        "answered": 23,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1463,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 7,
+        "suspended": 7
+      },
+      "first": {
+        "answered": 22,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1464,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 8,
+        "suspended": 8
+      },
+      "pair": {
+        "answered": 30,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1456,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "shuffle_both": {
+        "answered": 28,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1458,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 2,
+        "suspended": 2
+      },
+      "shuffle_first": {
+        "answered": 30,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1456,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      }
+    },
+    "wrong": {
+      "both": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1486,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "first": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1486,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "pair": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1486,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "shuffle_both": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1486,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      },
+      "shuffle_first": {
+        "answered": 0,
+        "correct": 0,
+        "exact": 0,
+        "far": 0,
+        "held": 1486,
+        "lost": 0,
+        "n": 1486,
+        "near": 0,
+        "prevented": 0,
+        "suspended": 0
+      }
+    }
+  },
+  "selected": null,
+  "sign": {
+    "both": {
+      "improved_pairs": 3,
+      "losses": 0,
+      "p": 0.00390625,
+      "ties": 22,
+      "wins": 8
+    },
+    "first": {
+      "improved_pairs": 4,
+      "losses": 0,
+      "p": 0.0009765625,
+      "ties": 20,
+      "wins": 10
+    }
+  },
+  "tests": {
+    "both": {
+      "answers": true,
+      "balance": false,
+      "clean": false,
+      "controls": true,
+      "exact": false,
+      "languages": true,
+      "near": true,
+      "shuffled": true,
+      "works": true
+    },
+    "first": {
+      "answers": true,
+      "balance": true,
+      "clean": false,
+      "controls": true,
+      "exact": true,
+      "languages": true,
+      "near": true,
+      "shuffled": true,
+      "works": true
+    }
+  },
+  "totals": {
+    "both": {
+      "answered": 1570,
+      "correct": 1531,
+      "exact": 672,
+      "far": 104,
+      "held": 1402,
+      "lost": 14,
+      "n": 2972,
+      "near": 1247,
+      "prevented": 42,
+      "suspended": 56
+    },
+    "first": {
+      "answered": 1500,
+      "correct": 1464,
+      "exact": 679,
+      "far": 98,
+      "held": 1472,
+      "lost": 7,
+      "n": 2972,
+      "near": 1208,
+      "prevented": 119,
+      "suspended": 126
+    },
+    "pair": {
+      "answered": 1626,
+      "correct": 1580,
+      "exact": 686,
+      "far": 107,
+      "held": 1346,
+      "lost": 0,
+      "n": 2972,
+      "near": 1287,
+      "prevented": 0,
+      "suspended": 0
+    },
+    "shuffle_both": {
+      "answered": 1612,
+      "correct": 1566,
+      "exact": 674,
+      "far": 107,
+      "held": 1360,
+      "lost": 12,
+      "n": 2972,
+      "near": 1273,
+      "prevented": 2,
+      "suspended": 14
+    },
+    "shuffle_first": {
+      "answered": 1625,
+      "correct": 1579,
+      "exact": 686,
+      "far": 107,
+      "held": 1347,
+      "lost": 0,
+      "n": 2972,
+      "near": 1286,
+      "prevented": 1,
+      "suspended": 1
+    }
+  }
+}

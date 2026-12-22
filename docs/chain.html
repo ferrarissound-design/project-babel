@@ -26,6 +26,7 @@
 <option value="unspaced">独立人工言語 · 境界なし</option>
 </select></label>
 <label class="upload">端末の知識 JSON を開く<input id="file" type="file" accept=".json"></label>
+<a href="#local">切れ目の位置 ↓</a>
 <a href="#moved">移動する語の検証 ↓</a>
 <a href="#books">文学30作品の検証 ↓</a>
 <a href="#preserve">修正の必要性 ↓</a>
@@ -77,6 +78,30 @@
 </section>
 <section id="detail" class="card" aria-live="polite"></section>
 </div>
+<section id="local">
+<p class="eyebrow">v7.4　 /　 切れ目の位置</p>
+<h2>あと何語、隣の行へ移すか</h2>
+<p>修正する行と方向はそのままに、v6.8が提案した切れ目の前後2語形を調べます。資料Cで行頭・行末と隣接語の傾向を調べ、資料Dで候補間を移る語だけの対訳を比べます。</p>
+<label>位置を選ぶ根拠<select id="localMode">
+<option value="combined">資料CとDを併用</option>
+<option value="edges">資料Cのみ</option>
+<option value="words">資料Dのみ</option>
+<option value="shuffle">対照 · Cの語順を無作為化</option>
+<option value="rotate">対照 · 併用でDの対応をずらす</option>
+</select></label>
+<div id="localSummary" aria-live="polite"></div>
+<div class="card">
+<label>記事の対訳<select id="localPhase"><option value="en-de">最終 · 英語 → ドイツ語</option><option value="en-fr">最終 · 英語 → フランス語</option><option value="en-es">最終 · 英語 → スペイン語</option><option value="en-it">開発 · 英語 → イタリア語</option></select></label>
+<div id="localReport" aria-live="polite"></div>
+<div class="tools">
+<label>v6.8からの変化<select id="localFilter"></select></label>
+<label>試験例<select id="localPair"></select></label>
+</div>
+<div id="localTrace" aria-live="polite"></div>
+</div>
+<p class="muted">OPUS GlobalVoices 2018Q4のうち、v7.3で使っていない記事で検証しました。1記事に前後2方向のずらしを加えています。語義の正解率は測っていません。</p>
+<a href="https://github.com/ferrarissound-design/project-babel/blob/main/docs/LOCAL_V74.md">実験結果と採用条件を読む →</a>
+</section>
 <section id="moved">
 <p class="eyebrow">v7.3　 /　 移動する語の検証</p>
 <h2>この語はどちらの行に対応するか</h2>
@@ -528,5 +553,6 @@
 <script src="alternative.js"></script>
 <script src="preserve.js"></script>
 <script src="books.js"></script>
+<script src="local.js"></script>
 <script src="moved.js"></script>
 </html>

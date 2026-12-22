@@ -51,6 +51,16 @@ def scales(left, right, i):
     return prefix, (prefix+local)/2
 
 
+def eligible_cuts(left, right, primary, check):
+    for item in candidates(left, right, primary[0], position=check["position"]):
+        if direction(item) != direction(check):
+            continue
+        margin = round(check["order_margin"] + item["gain"] - check["gain"], 6)
+        if margin < .025:
+            continue
+        yield item, margin
+
+
 def refine_cuts(left, right, primary, secondary, check, *, style, modes=MODES, lexical_models=None):
     if not check or not check["supported"]:
         return {}
@@ -66,12 +76,7 @@ def refine_cuts(left, right, primary, secondary, check, *, style, modes=MODES, l
         return abs(log(a/sizes[k])-scale) + abs(log(b/(sizes[-1]-sizes[k]))-scale)
 
     choices = []
-    for item in candidates(left, right, primary[0], position=i):
-        if direction(item) != direction(check):
-            continue
-        margin = round(check["order_margin"] + item["gain"] - check["gain"], 6)
-        if margin < .025:
-            continue
+    for item, margin in eligible_cuts(left, right, primary, check):
         k = item["cut"]
         bonus = .035 * style.get(marks[3][k-1], 0.) if marks else 0.
         delta = .10 * (error(k, prefix)-error(k, local))

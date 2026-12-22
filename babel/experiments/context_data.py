@@ -88,7 +88,7 @@ def prepare_study(phase, cache, seeds, sources, groups, cases=CASES, extra_case=
                 secondary if second_books else None, third if third_books else None)
 
 
-def write_study(folder, seed, train, pairs, cases, extra_case, secondary, third, *, works=None):
+def write_study(folder, seed, train, pairs, cases, extra_case, secondary, third, *, works=None, fourth=None, articles=None):
     """Shuffle experiments together while keeping provenance and answers in the scoring key."""
     if not pairs:
         raise ValueError("no common chapters with text in all 18 verses")
@@ -124,6 +124,8 @@ def write_study(folder, seed, train, pairs, cases, extra_case, secondary, third,
         inputs["secondary"] = secondary
     if third is not None:
         inputs["third"] = third
+    if fourth is not None:
+        inputs["fourth"] = fourth
     folder.mkdir(exist_ok=True, parents=True)
     (folder / "inputs.json").write_text(json.dumps(inputs, ensure_ascii=False))
     answer = {"input": digest(inputs), "gold": key}
@@ -131,6 +133,8 @@ def write_study(folder, seed, train, pairs, cases, extra_case, secondary, third,
         if len(works) != len(pairs):
             raise ValueError("missing provenance")
         answer.update(works=works, indices=indices)
+    if articles is not None:
+        answer["articles"] = articles
     (folder / "key.json").write_text(json.dumps(answer))
 
 

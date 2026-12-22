@@ -140,9 +140,9 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 :is(#boundaryTrace,#cutTrace,#lexicalTrace,#replicaTrace,#alternativeTrace,#preserveTrace) .cutBar.expected span:first-child{background:var(--ok)}
 :is(#boundaryTrace,#cutTrace,#lexicalTrace,#replicaTrace,#alternativeTrace,#preserveTrace) .cutBar.miss span:first-child{background:var(--bad)}
 :is(#boundary,#cut,#lexical,#replica,#alternative,#preserve) label{min-width:0;max-width:100%}:is(#boundary,#cut,#lexical,#replica,#alternative,#preserve) select{min-width:0;width:100%}
-#books{border-top:2px solid var(--line);padding:28px 0;margin:30px 0}
-#books label,#books select{min-width:0;max-width:100%}
-#books .contextCards{margin:14px 0}
+#moved,#books{border-top:2px solid var(--line);padding:28px 0;margin:30px 0}
+#moved label,#moved select,#books label,#books select{min-width:0;max-width:100%}
+#moved .contextCards,#books .contextCards{margin:14px 0}
 #books .bookRate{display:grid;gap:4px 16px;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 #books .bookRate .bar{grid-column:1/-1}
 #books .bookRate .bar i{background:var(--ok)}
@@ -150,4 +150,4 @@ pre{white-space:pre-wrap;word-break:break-word;font-size:13px}
 #books details{margin:12px 0}
 #books summary{cursor:pointer;color:var(--accent);font-weight:600}
 #booksTrace{margin-top:12px}
-@media(max-width:520px){#books .bookRate{grid-template-columns:1fr}#books label{width:100%}}
+@media(max-width:520px){#books .bookRate{grid-template-columns:1fr}#moved label,#books label{width:100%}}

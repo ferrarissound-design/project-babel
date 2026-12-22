@@ -52,15 +52,19 @@ def save(phase, name, data):
 
 def archive(phase):
     name = "-".join(sorted(phase.split("-"))) + ".txt.zip"
-    path = CACHE / name
+    return verified_archive(CACHE, URL, name, HASHES[phase])
+
+
+def verified_archive(cache, url, name, expected):
+    path = cache / name
     if not path.exists():
-        CACHE.mkdir(parents=True, exist_ok=True)
-        with urllib.request.urlopen(URL + name, timeout=120) as response:
+        cache.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(url + name, timeout=120) as response:
             data = response.read()
-        if hashlib.sha256(data).hexdigest() != HASHES[phase]:
+        if hashlib.sha256(data).hexdigest() != expected:
             raise ValueError("OPUS download mismatch")
         path.write_bytes(data)
-    if hashlib.sha256(path.read_bytes()).hexdigest() != HASHES[phase]:
+    if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
         raise ValueError("OPUS archive mismatch")
     return path
 
